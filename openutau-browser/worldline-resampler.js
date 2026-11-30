@@ -56,7 +56,7 @@
         !Number.isFinite(Number(item.tone)) || !Number.isFinite(Number(item.velocity ?? 100))) {
       throw new RangeError("Invalid Worldline resampler timing or pitch.");
     }
-    const features = await dsp.analyze(samples, {
+    const features = item.features || await dsp.analyze(samples, {
       sampleRate: FS, hopSize: HOP, fftSize: FFT, method: 2
     });
     const frameMs = HOP * 1000 / FS;
