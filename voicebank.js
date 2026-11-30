@@ -292,13 +292,14 @@ async function playNotes(notes,options={}){
   analyze:(samples,config)=>client.analyze(samples,config),
   synthesize:(features,curves)=>client.synthesize(features,curves)
  };
- const featuresByPath=new Map(),rendered=[];
- // Analyze each distinct source recording only once per playback pass.
- for(const plan of plans){
-  const {buffer,row,n,start,beats,playPitch}=plan;
+ const featuresByPath=new Map(),lastUse=new Map(),rendered=[];
+ plans.forEach((plan,index)=>lastUse.set(plan.row.file,index));
+ // Reuse analysis for repeated aliases, then release feature arrays after their last use.
+ for(let planIndex=0;planIndex<plans.length;planIndex++){
+  const plan=plans[planIndex],{buffer,row,n,start,beats,playPitch}=plan;
+  const mono=audioBufferToMono44100(buffer);
   let features=featuresByPath.get(row.file);
   if(!features){
-   const mono=audioBufferToMono44100(buffer);
    features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
    featuresByPath.set(row.file,features);
   }
@@ -308,7 +309,7 @@ async function playNotes(notes,options={}){
   const endAt=Math.min(nominalEnd,nextStart),duration=Math.max(.02,endAt-startAt);
   const midi=pitchNumber(playPitch);
   const result=await window.VBSOpenUtauWorldline.resampleWorldline(
-   audioBufferToMono44100(buffer),
+   mono,
    {offset:row.offset,cutoff:row.cutoff,consonant:row.consonant,
     durRequired:duration*1000,velocity:Number(n.velocity)||100,tone:midi,
     pitches:Array(2).fill(0),tempo:bpm,volume:100,flags:{P:86},
@@ -316,6 +317,7 @@ async function playNotes(notes,options={}){
    {...dsp,analyze:async()=>features}
   );
   rendered.push({plan,result,startAt,duration});
+  if(lastUse.get(row.file)===planIndex)featuresByPath.delete(row.file);
  }
  // Keep the worker alive for later notes; output is entirely synthesized locally.
  for(const {result,startAt,duration} of rendered){
