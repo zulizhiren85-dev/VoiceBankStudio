@@ -6,7 +6,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   class WorldlineWorkerClient {
-    constructor(url = "openutau-browser/worldline-worker.js") {
+    constructor(url = "openutau-browser/worldline-worker.js?v=20261130-03") {
       if (typeof Worker !== "function") throw new Error("Web Worker is not supported.");
       this.worker = new Worker(url);
       this.nextId = 1;
