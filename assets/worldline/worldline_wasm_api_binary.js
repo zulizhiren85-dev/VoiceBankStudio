@@ -1337,6 +1337,7 @@ var _vbs_worldline_analysis_frame_capacity = Module['_vbs_worldline_analysis_fra
 var _vbs_worldline_analyze = Module['_vbs_worldline_analyze'] = createExportWrapper('vbs_worldline_analyze', 11);
 var _vbs_worldline_synthesis_sample_capacity = Module['_vbs_worldline_synthesis_sample_capacity'] = createExportWrapper('vbs_worldline_synthesis_sample_capacity', 3);
 var _vbs_worldline_synthesize = Module['_vbs_worldline_synthesize'] = createExportWrapper('vbs_worldline_synthesize', 9);
+var _vbs_worldline_synthesize_with_curves = Module['_vbs_worldline_synthesize_with_curves'] = createExportWrapper('vbs_worldline_synthesize_with_curves', 13);
 var _vbs_worldline_render_pitch_shift = Module['_vbs_worldline_render_pitch_shift'] = createExportWrapper('vbs_worldline_render_pitch_shift', 6);
 var _free = Module['_free'] = createExportWrapper('free', 1);
 var _malloc = Module['_malloc'] = createExportWrapper('malloc', 1);
