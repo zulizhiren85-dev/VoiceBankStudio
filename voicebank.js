@@ -302,10 +302,15 @@ async function playNotes(notes,options={}){
  };
  const featuresByPath=new Map(),lastUse=new Map(),aliases=[];
  plans.forEach((plan,index)=>lastUse.set(plan.row.file,index));
- const totalSeconds=Math.max(...plans.map((p,index)=>{
-  const next=plans[index+1],end=next?Math.min(p.start+p.beats,next.start):p.start+p.beats;
-  return end*unit;
- }));
+ const overlapSeconds=(index)=>{
+  const current=plans[index],next=plans[index+1];
+  if(!next)return 0;
+  const gap=(next.start-(current.start+current.beats))*unit;
+  return Math.abs(gap)<=.05?Math.min(.025,Math.max(.008,current.beats*unit*.08)):0;
+ };
+ const totalSeconds=Math.max(...plans.map((p,index)=>
+  (p.start+p.beats)*unit+overlapSeconds(index)
+ ));
  const mix=new Float32Array(Math.max(1,Math.ceil(totalSeconds*44100)));
  // Render locally first. Then schedule one finished buffer so long WASM jobs
  // cannot push note start times into the past on Safari.
@@ -318,8 +323,11 @@ async function playNotes(notes,options={}){
    featuresByPath.set(row.file,features);
   }
   const next=plans[planIndex+1];
+  const contiguousOverlap=overlapSeconds(planIndex);
   const endBeat=next?Math.min(start+beats,next.start):start+beats;
-  const duration=Math.max(.02,(endBeat-start)*unit),midi=pitchNumber(playPitch);
+  // Keep a short tail beyond the next note onset. This lets the two notes
+  // overlap and crossfade instead of fading the previous note to silence.
+  const duration=Math.max(.02,(endBeat-start)*unit+contiguousOverlap),midi=pitchNumber(playPitch);
   const result=await window.VBSOpenUtauWorldline.resampleWorldline(
    mono,
    {offset:row.offset,cutoff:row.cutoff,consonant:row.consonant,
@@ -330,8 +338,8 @@ async function playNotes(notes,options={}){
   );
   const offset=Math.max(0,Math.round(start*unit*44100));
   const count=Math.min(result.samples.length,mix.length-offset);
-  const fadeIn=Math.max(1,Math.round(Math.min(.012,duration*.08)*44100));
-  const fadeOut=Math.max(1,Math.round(Math.min(.025,duration*.12)*44100));
+  const fadeIn=Math.max(1,Math.round(Math.min(.018,duration*.08)*44100));
+  const fadeOut=Math.max(1,Math.round(Math.min(contiguousOverlap?0.025:0.008,duration*.12)*44100));
   for(let i=0;i<count;i++){
    const envelope=noteEdgeEnvelope(i,count,fadeIn,fadeOut);
    mix[offset+i]+=result.samples[i]*volume*envelope;
