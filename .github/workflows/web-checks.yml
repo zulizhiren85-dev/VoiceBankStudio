@@ -6,6 +6,10 @@ on:
       - "index.html"
       - "voicebank.js"
       - "voicebank-create.js"
+      - "openutau-browser/**"
+      - "tests/openutau-browser/**"
+      - "ipad-test.html"
+      - "assets/worldline/**"
       - ".github/workflows/web-checks.yml"
   pull_request:
     paths:
@@ -32,6 +36,11 @@ jobs:
           node --check openutau-browser/worldline-worker.js
           node --check openutau-browser/worldline-worker-client.js
           node --check openutau-browser/worldline-resampler.js
+      - name: Test browser-side OpenUtau audio engine
+        run: node --test tests/openutau-browser/*.test.cjs
+      - name: Verify Worldline WASM binary signature
+        run: |
+          node -e "const fs=require('node:fs');const b=fs.readFileSync('assets/worldline/worldline_wasm_api_binary.wasm');if(b.length<8||!b.subarray(0,4).equals(Buffer.from([0,97,115,109])))throw new Error('Invalid WASM binary');console.log('Worldline WASM magic and size verified:',b.length,'bytes')"
       - name: Check inline app JavaScript
         run: |
           python - <<'PY'
