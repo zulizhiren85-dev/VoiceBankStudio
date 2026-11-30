@@ -288,8 +288,8 @@ async function playNotes(notes,options={}){
   const first=start-previousEnd>.05,playPitch=transposePitch(n.pitch),row=chooseRow(n.lyric,first?"":previous,first,playPitch);
   previous=n.lyric;previousEnd=start+beats;
   if(!row||!row.valid){missing.push(String(n.lyric||"（空欄）"));continue;}
-  try{const buffer=await sampleBuffer(row.file);plans.push({n,row,buffer,start,beats,playPitch});}
-  catch(e){missing.push(String(n.lyric||"（WAV読込失敗）"));}
+  if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
+  else missing.push(String(n.lyric||"（WAV読込失敗）"));
  }
  if(missing.length)throw Error("対応する原音が見つからない音符があります: "+[...new Set(missing)].slice(0,8).join("、"));
  if(!plans.length)throw Error("再生できる原音がありません。");
@@ -301,7 +301,7 @@ async function playNotes(notes,options={}){
   analyze:(samples,config)=>client.analyze(samples,config),
   synthesize:(features,curves)=>client.synthesize(features,curves)
  };
- const featuresByPath=new Map(),lastUse=new Map(),aliases=[];
+ const featuresByPath=new Map(),monoByPath=new Map(),lastUse=new Map(),aliases=[];
  plans.forEach((plan,index)=>lastUse.set(plan.row.file,index));
  const timeline=window.VBSOpenUtauPhraseTimeline?.createPhraseTimeline(plans,bpm,44100);
  if(!timeline)throw Error("フレーズタイミング処理が読み込まれていません。ページを再読み込みしてください。");
@@ -309,8 +309,13 @@ async function playNotes(notes,options={}){
  // Render locally first. Then schedule one finished buffer so long WASM jobs
  // cannot push note start times into the past on Safari.
  for(let planIndex=0;planIndex<plans.length;planIndex++){
-  const plan=plans[planIndex],{buffer,row,n,start,beats,playPitch}=plan;
-  const mono=audioBufferToMono44100(buffer);
+  const plan=plans[planIndex],{row,n,start,beats,playPitch}=plan;
+  let mono=monoByPath.get(row.file);
+  if(!mono){
+   const buffer=await sampleBuffer(row.file);
+   mono=audioBufferToMono44100(buffer);
+   monoByPath.set(row.file,mono);
+  }
   let features=featuresByPath.get(row.file);
   if(!features){
    features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
@@ -335,7 +340,11 @@ async function playNotes(notes,options={}){
    mix[offset+i]+=result.samples[i]*volume*envelope;
   }
   aliases.push(row.alias);
-  if(lastUse.get(row.file)===planIndex)featuresByPath.delete(row.file);
+  if(lastUse.get(row.file)===planIndex){
+   featuresByPath.delete(row.file);
+   monoByPath.delete(row.file);
+   decodedCache.delete(row.file);
+  }
  }
  for(let i=0;i<mix.length;i++)mix[i]=Math.max(-1,Math.min(1,mix[i]));
  const audio=synthContext.createBuffer(1,mix.length,44100);
