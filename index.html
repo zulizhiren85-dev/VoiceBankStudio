@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<header><h1>VoiceBankStudio — 曲作成・解析テスト</h1><p>音源をサーバーで一時変換・解析する試作版（送信前に確認 / 処理後に削除）</p></header>
+<header><h1>VoiceBankStudio — 曲作成・解析テスト</h1><p>UTAU音源の読み込み・解析・初期歌唱を端末内で行う試作版（音源・歌声はサーバーへ送信しません）</p></header>
 <main class="wrap">
 <section class="panel"><h2>曲の基本設定</h2><div class="settings">
 <label>BPM<input id="bpm" type="number" min="40" max="240" value="120"></label>
@@ -21,7 +21,7 @@
 
 </div></section>
 <section class="panel"><h2>① メロディ・歌唱</h2>
-<div class="toolbar"><button id="play">▶ テスト再生</button><label>発音方式<select id="phonemizer"><option value="ja-vcv">自動判定：日本語 VCV / CV</option><option value="ja-cvvc">自動判定：日本語 CVVC</option></select></label><label style="display:flex;align-items:center;gap:8px;min-height:44px"><input id="confirmVoicePlay" type="checkbox" style="width:20px;height:20px;min-height:20px">歌唱を開始することを確認</label><button class="primary" id="voicePlay" type="button" disabled>UTAU音源で歌う（確認後に有効）</button><span id="voicePlayReadyHint" class="small" role="status" aria-live="polite">歌唱ボタンは確認チェック後に有効になります。</span><button id="playRender" type="button" disabled>▶ 生成した歌声を再生（歌唱後に有効）</button><button id="downloadRender" type="button" disabled>WAVを保存（歌唱後に有効）</button><button id="cancelVoiceRender" type="button" class="hidden" style="background:#762f3a;border-color:#ff7884;font-weight:700">■ 歌唱処理を強制終了</button><button id="stop">■ 停止</button><button id="reset">きらきら星に戻す</button></div>
+<div class="toolbar"><button id="play">▶ テスト再生</button><label>発音方式<select id="phonemizer"><option value="ja-vcv">自動判定：日本語 VCV / CV</option><option value="ja-cvvc">自動判定：日本語 CVVC</option></select></label><label style="display:flex;align-items:center;gap:8px;min-height:44px"><input id="confirmVoicePlay" type="checkbox" style="width:20px;height:20px;min-height:20px">歌唱を開始することを確認</label><button class="primary" id="voicePlay" type="button" disabled>端末内でUTAU音源を歌わせる（確認後に有効）</button><span id="voicePlayReadyHint" class="small" role="status" aria-live="polite">歌唱ボタンは確認チェック後に有効になります。</span><button id="playRender" type="button" disabled>▶ 生成した歌声を再生（歌唱後に有効）</button><button id="downloadRender" type="button" disabled>WAVを保存（歌唱後に有効）</button><button id="cancelVoiceRender" type="button" class="hidden" style="background:#762f3a;border-color:#ff7884;font-weight:700">■ 歌唱処理を強制終了</button><button id="stop">■ 停止</button><button id="reset">きらきら星に戻す</button></div>
 <div id="voicePlayStatus" class="status" style="margin-top:8px" role="status" aria-live="polite">再生待機中。UTAU音源を読み込んでから歌唱ボタンを押してください。</div>
 
 
@@ -63,10 +63,10 @@
 <section class="panel"><h2>④ プロジェクト保存・読み込み</h2><div class="toolbar"><button class="primary" id="save">プロジェクトを保存</button><label class="filebtn">プロジェクトを読み込む<input id="load" type="file" accept=".json,application/json" class="hidden"></label></div><p class="small">音符・BPM・拍子をJSON形式で保存します。音声ファイル自体は含みません。</p><div id="msg" class="muted" aria-live="polite"></div></section>
 
 <section class="panel" id="voicebankBeta"><h2>⑤ UTAU音源ベータ 0.1</h2>
-<p class="muted">ZIPまたは音源フォルダを選択。oto.iniを解析し、エイリアス・原音設定を表示してWAVを個別試聴します。読み込み・個別試聴は端末内で行います。OpenUtau歌唱の初回だけ800MB以下のZIP音源を歌唱サーバーへ登録します。2回目以降は譜面だけを送信するため、音源ZIPの再送信は不要です。サーバー側の一時登録は最長24時間で期限切れになります（利用中は延長されます）。</p>
+<p class="muted">ZIPまたは音源フォルダを選択。oto.ini・prefix.mapを端末内で解析し、エイリアスと原音設定を表示してWAVを個別試聴します。初期版のVCV/CV歌唱も端末内のWeb Worker・WASMで処理します。音源ZIPや歌声データをサーバーへ送信しません。</p>
 <div class="toolbar"><label class="filebtn">ZIP音源を読み込む<input id="vbZip" type="file" accept=".zip,application/zip" class="hidden"></label><label class="filebtn">音源フォルダを読み込む<input id="vbFolder" type="file" webkitdirectory directory multiple class="hidden"></label><button id="vbClear" type="button">読み込み解除</button></div>
 <div id="vbSummary" class="muted" style="margin-top:10px">音源はまだ読み込まれていません。</div><div id="vbStatus" class="status" style="margin-top:8px">ZIPまたはフォルダを選択してください。</div><audio id="vbAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><div id="vbRows" class="vb-list"></div>
-<p class="small">歌唱エンジンはOpenUtau Coreの日本語VCV/CV/CVVC phonemizerとWorldline-Rを使用します。oto.ini・prefix.map・多音階サブバンクはOpenUtau側で読み込みます。現在は単旋律ベータ版で、重ねた音符、ピッチベンド、ビブラート、特殊なresampler設定は未対応です。OpenUtau歌唱にはZIP読み込みが必要です。初回登録後は音源を一時保存して再利用します。フォルダ読み込みは端末内の原音試聴用です。</p></section>
+<p class="small">初期移植は日本語VCV/CVの単旋律が対象です。oto.ini・prefix.mapを参照して原音を選び、Worldline WASMで音程・長さを加工します。CVVCの連続音素処理、多音符の重なり、ピッチベンド、ビブラート、特殊なresampler設定はまだ未対応です。ZIP・フォルダのどちらも端末内で読み込めます。</p></section>
 <section class="panel" id="diagnostics"><details><summary style="cursor:pointer;color:var(--accent);font-size:15px;padding:4px 0">接続テスト・開発者向け診断を開く</summary>
 <p class="muted">普段の曲作りでは使用しません。接続不良や歌唱エンジンの確認が必要なときだけ開いてください。</p>
 <div class="toolbar"><button id="engineStatusCheck" type="button">歌唱サーバー状態を確認</button><button id="inspectVoicebank" type="button">OpenUtauで音源を確認</button><button id="worldlineWasmTest" type="button">端末内Worldline WASMテスト</button></div>
@@ -343,7 +343,6 @@ async function inspectLoadedVoicebank(){
  const status=$('voicePlayStatus'),api=window.VoiceBankStudioVoicebank;
  if(!api||!api.isReady())throw Error('先に⑤からUTAU音源を読み込んでください。');
  const archive=api.getArchiveFile();
- if(!archive)throw Error('OpenUtau歌唱には音源ZIPが必要です。フォルダ読み込みは端末内の原音試聴用です。');
  if(inspectedArchive===archive&&window.voiceBankDetectedPhonemizer)return window.voiceBankDetectedPhonemizer;
  status.textContent='端末内のoto.iniエイリアスを調べ、発音方式を自動判定しています…';
  const detected=detectLocalPhonemizer(api.getAliases?api.getAliases():[]);
@@ -373,7 +372,7 @@ confirmVoicePlay.addEventListener('change',()=>{
  const ready=confirmVoicePlay.checked;
  setButtonReady(voicePlayButton,ready);
  voicePlayButton.textContent=ready?'▶ UTAU音源で歌う（押せます）':'UTAU音源で歌う（確認後に有効）';
- $('voicePlayReadyHint').textContent=ready?'準備完了：歌唱ボタンが押せます。押すとOpenUtauで歌唱を開始します。':'歌唱ボタンは確認チェック後に有効になります。';
+ $('voicePlayReadyHint').textContent=ready?'準備完了：歌唱ボタンが押せます。押すと端末内で歌唱を開始します。':'歌唱ボタンは確認チェック後に有効になります。';
 });
 $('playRender').onclick=async()=>{
  if(!renderedAudioUrl)return;
@@ -464,94 +463,71 @@ window.addEventListener('pagehide',()=>{
 window.addEventListener('beforeunload',()=>{
  if(activeVoiceRenderXhr){voiceRenderCancelled=true;voiceRenderGeneration++;const xhr=activeVoiceRenderXhr;activeVoiceRenderXhr=null;try{xhr.abort();}catch(_){}}
 });
+function encodePcm16Wav(samples,sampleRate=44100){
+ const buffer=new ArrayBuffer(44+samples.length*2),view=new DataView(buffer);
+ const write=(offset,value)=>{for(let i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i));};
+ write(0,'RIFF');view.setUint32(4,36+samples.length*2,true);write(8,'WAVE');write(12,'fmt ');
+ view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+ view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);
+ view.setUint16(32,2,true);view.setUint16(34,16,true);write(36,'data');view.setUint32(40,samples.length*2,true);
+ for(let i=0;i<samples.length;i++){
+  const value=Math.max(-1,Math.min(1,Number(samples[i])||0));
+  view.setInt16(44+i*2,value<0?Math.round(value*32768):Math.round(value*32767),true);
+ }
+ return new Blob([buffer],{type:'audio/wav'});
+}
 $('voicePlay').addEventListener('click',async()=>{
  stop();invalidateRenderedAudio();
- const generation=++voiceRenderGeneration;
- voiceRenderCancelled=false;
  const btn=$('voicePlay'),status=$('voicePlayStatus'),api=window.VoiceBankStudioVoicebank;
  btn.disabled=true;
- $('cancelVoiceRender').classList.remove('hidden');
  const report=message=>{status.textContent=message;$('msg').textContent=message;};
  try{
-  report('OpenUtauエンジンを起動しています…');
+  report('端末内の歌唱エンジンを準備しています…');
   if(!api)throw Error('UTAU音源モジュールが未読込です。ページを再読み込みしてください。');
-  if(!api.isReady())throw Error('UTAU音源が未読込です。⑤で音源を読み込んでください。');
-  const archive=api.getArchiveFile();
-  if(!archive)throw Error('OpenUtauエンジンで歌わせるには、⑤から音源ZIPを読み込んでください。フォルダ読み込みはローカル試聴用です。');
-  if(archive.size>800*1024*1024)throw Error('音源ZIPは800MB以下にしてください。');
-  if(inspectedArchive!==archive)await inspectLoadedVoicebank();
+  if(!api.isReady())throw Error('UTAU音源が未読込です。⑤でZIPまたは音源フォルダを読み込んでください。');
+  if(inspectedArchive!==api.getArchiveFile())await inspectLoadedVoicebank();
+  if($('phonemizer').value==='ja-cvvc')throw Error('ローカルCVVCの連続音素処理は移植中です。今回は日本語VCV/CV音源で実験してください。');
   const bpm=Math.max(40,Math.min(240,Number($('bpm').value)||120));
-   const midiFromPitch=p=>{const hz=freq(p);return hz>0?Math.round(69+12*Math.log2(hz/440)):null;};
-  let normalizedLongVowelCount=0;
-  let previousLyric='';
+  const transpose=Math.max(-6,Math.min(6,Number($('keyShift').value)||0));
+  let previousLyric='',normalizedLongVowelCount=0;
   const songNotes=[...notes].sort((a,b)=>Number(a.start)-Number(b.start)).map(n=>{
    const originalLyric=String(n.lyric||'').trim();
    const lyric=normalizeLongVowelLyric(originalLyric,previousLyric);
    if(lyric!==originalLyric)normalizedLongVowelCount++;
    previousLyric=lyric;
-   return {lyric,tone:(midiFromPitch(n.pitch)===null?null:midiFromPitch(n.pitch)+Number($('keyShift').value||0)),position:Math.round(Math.max(0,Number(n.start)||0)*480),duration:Math.round(Math.max(.0625,Number(n.beats)||1)*480)};
+   return {lyric,pitch:n.pitch,start:Math.max(0,Number(n.start)||0),beats:Math.max(.0625,Number(n.beats)||1)};
   });
-  if(songNotes.some(n=>!n.lyric||n.tone===null))throw Error('歌詞または音程を確認してください。');
-  if(songNotes.some(n=>n.tone<24||n.tone>108||n.duration<30||n.duration>7680||n.position>200000))throw Error('音程・長さ・開始位置が歌唱エンジンの対応範囲外です。');
-  const orderedNotes=[...songNotes].sort((a,b)=>a.position-b.position);
-  for(let i=1;i<orderedNotes.length;i++){if(orderedNotes[i].position<orderedNotes[i-1].position+orderedNotes[i-1].duration)throw Error('現在は音符の重なりに未対応です。開始拍をずらして単旋律にしてください。');}
-  if(registeredArchiveObject!==archive||!registeredArchiveId){
-   let savedServerArchiveId=null;
-   try{savedServerArchiveId=await api.getSavedServerArchiveId();}catch(_){}
-   if(savedServerArchiveId){registeredArchiveObject=archive;registeredArchiveId=savedServerArchiveId;}
-   else if(!restoreRegisteredVoicebank(archive))await registerVoicebankArchive(archive,report);
+  if(songNotes.some(n=>!n.lyric||!freq(n.pitch)))throw Error('歌詞または音程を確認してください。');
+  if(songNotes.some(n=>{
+   const midi=Math.round(69+12*Math.log2(freq(n.pitch)/440))+transpose;
+   return midi<24||midi>108||n.beats>16||n.start>200000;
+  }))throw Error('音程・長さ・開始位置が歌唱エンジンの対応範囲外です。');
+  const ordered=[...songNotes].sort((a,b)=>a.start-b.start);
+  for(let i=1;i<ordered.length;i++){
+   if(ordered[i].start<ordered[i-1].start+ordered[i-1].beats)throw Error('現在は音符の重なりに未対応です。開始拍をずらして単旋律にしてください。');
   }
-  report(songNotes.length+' 音の譜面をOpenUtauへ送信しています（音源ZIPの再送信なし）…'+(normalizedLongVowelCount?'\n長音記号「ー」を母音に変換：'+normalizedLongVowelCount+'箇所':''));
-  const sendRenderRequest=(form)=>{
-   return new Promise((resolve,reject)=>{
-    const xhr=new XMLHttpRequest();
-    activeVoiceRenderXhr=xhr;
-    xhr.open('POST',OPENUTAU_ENGINE_API+'/api/v1/render');
-    xhr.responseType='blob';
-    // Allow up to two hours for long renders; server-side memory and platform limits still apply.
-    xhr.timeout=2*60*60*1000;
-    xhr.onload=()=>{if(activeVoiceRenderXhr===xhr)activeVoiceRenderXhr=null;resolve({status:xhr.status,blob:xhr.response});};
-    xhr.onerror=()=>{if(activeVoiceRenderXhr===xhr)activeVoiceRenderXhr=null;reject(new Error('歌唱サーバーとの通信に失敗しました。CORS設定またはネットワーク接続を確認してください。'));};
-    xhr.ontimeout=()=>{if(activeVoiceRenderXhr===xhr)activeVoiceRenderXhr=null;reject(new Error('歌唱処理が2時間でタイムアウトしました。サーバー側の処理時間・メモリ状況を確認してください。'));};
-    xhr.onabort=()=>{if(activeVoiceRenderXhr===xhr)activeVoiceRenderXhr=null;reject(new Error('歌唱リクエストが中断されました。'));};
-    xhr.send(form);
-   });
-  };
-  report('OpenUtauが42音などの譜面を処理しています。音源の大きさや音符数によって数分かかる場合があります。画面を閉じずにお待ちください…');
-  let renderResult=await sendRenderRequest(createRenderForm(registeredArchiveId,songNotes,bpm));
-  if(renderResult.status===404){
-   try{sessionStorage.removeItem(voicebankSessionKey(archive));}catch(_){}
-   try{await api.setSavedServerArchiveId(null);}catch(_){}
-   registeredArchiveId=null;registeredArchiveObject=null;
-   await registerVoicebankArchive(archive,report);
-   report('音源を再登録しました。譜面をレンダリングしています…');
-   renderResult=await sendRenderRequest(createRenderForm(registeredArchiveId,songNotes,bpm));
-  }
-  if(renderResult.status<200||renderResult.status>=300){
-   let detail='HTTP '+renderResult.status;
-   try{const body=JSON.parse(await renderResult.blob.text());detail=body.detail||body.error||detail;}catch(_){}
-   throw Error(detail);
-  }
-  const blob=renderResult.blob;
-  if(blob.size<44)throw Error('サーバーから有効なWAVが返りませんでした。');
+  report('端末内で原音を解析し、Worldline WASMで歌声を合成しています…\n音符数：'+songNotes.length+(normalizedLongVowelCount?' / 長音記号を母音に変換：'+normalizedLongVowelCount+'箇所':''));
+  const result=await api.playNotes(songNotes,{bpm,volume:Number($('volume').value)||35,transpose});
+  if(!result||!(result.samples instanceof Float32Array)||!result.samples.length)throw Error('端末内エンジンから有効な歌声データが返りませんでした。');
+  const blob=encodePcm16Wav(result.samples,result.sampleRate||44100);
+  if(blob.size<44)throw Error('WAVの生成に失敗しました。');
   if(renderedAudio){renderedAudio.pause();renderedAudio.src='';renderedAudio=null;}
   if(renderedAudioUrl)URL.revokeObjectURL(renderedAudioUrl);
   renderedAudioUrl=URL.createObjectURL(blob);
   renderedAudio=new Audio(renderedAudioUrl);
-  updateRenderButtons();
   renderedAudio.preload='auto';
-  renderedAudio.volume=Math.max(0,Math.min(100,Number($('volume').value)||35))/100;
-  renderedAudio.onended=()=>{status.textContent='歌唱が完了しました。WAV生成済みです。';$('msg').textContent=status.textContent;};
-  report('歌声の生成が完了しました。iPadのSafariでは自動再生が制限されるため、「生成した歌声を再生」を押してください。');
+  renderedAudio.volume=1;
+  renderedAudio.onended=()=>{status.textContent='端末内歌唱が完了しました。WAVを保存できます。';$('msg').textContent=status.textContent;};
+  updateRenderButtons();
+  report('端末内歌唱が完了しました！\n生成音符：'+result.scheduled+' / 使用エイリアス：'+result.aliases.slice(0,8).join('、')+(result.aliases.length>8?' …':'')+'\n音声データはこのiPad内で生成され、サーバーへ送信されていません。');
  }catch(err){
-  if(!voiceRenderCancelled&&generation===voiceRenderGeneration)report('歌唱エラー：'+(err&&err.message?err.message:String(err)));
- }
- finally{
-  if(generation===voiceRenderGeneration){
-   activeVoiceRenderXhr=null;
-   $('cancelVoiceRender').classList.add('hidden');
-   confirmVoicePlay.checked=false;setButtonReady(btn,false);btn.textContent='UTAU音源で歌う（確認後に有効）';$('voicePlayReadyHint').textContent='歌唱ボタンは確認チェック後に有効になります。';
-  }
+  report('ローカル歌唱エラー：'+(err&&err.message?err.message:String(err)));
+ }finally{
+  btn.disabled=false;
+  confirmVoicePlay.checked=false;
+  setButtonReady(btn,false);
+  btn.textContent='端末内でUTAU音源を歌わせる（確認後に有効）';
+  $('voicePlayReadyHint').textContent='歌唱ボタンは確認チェック後に有効になります。';
  }
 });
 $('worldlineWasmTest').addEventListener('click',async()=>{
