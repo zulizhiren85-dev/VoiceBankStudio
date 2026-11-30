@@ -271,8 +271,9 @@ async function playNotes(notes,options={}){
  if(!window.VBSOpenUtauWorldline?.resampleWorldline)throw Error("Worldlineリサンプラーが読み込まれていません。");
  synthContext=synthContext||new AC();await synthContext.resume();
  synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];
- const octave=Math.max(-2,Math.min(2,Number(options.octave)||0));
- const transposePitch=p=>{const midi=pitchNumber(p);if(midi===null)return p;const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],value=midi+octave*12;return names[((value%12)+12)%12]+(Math.floor(value/12)-1);};
+ const transposeRaw=options.transpose!==undefined?Number(options.transpose):Number(options.octave||0)*12;
+ const transpose=Math.max(-24,Math.min(24,Number.isFinite(transposeRaw)?Math.round(transposeRaw):0));
+ const transposePitch=p=>{const midi=pitchNumber(p);if(midi===null)return p;const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],value=midi+transpose;return names[((value%12)+12)%12]+(Math.floor(value/12)-1);};
  const ordered=notes.slice().sort((a,b)=>Number(a.start)-Number(b.start)),plans=[],missing=[];let previous="",previousEnd=-Infinity;
  for(const n of ordered){
   const start=Math.max(0,Number(n.start)||0),beats=Math.max(.05,Number(n.beats)||1);
@@ -337,7 +338,7 @@ async function playNotes(notes,options={}){
  const source=synthContext.createBufferSource();source.buffer=audio;
  source.connect(synthContext.destination);
  source.start(synthContext.currentTime+.12);synthSources.push(source);
- return {scheduled:aliases.length,aliases,engine:"worldline-wasm-local"};
+ return {scheduled:aliases.length,aliases,engine:"worldline-wasm-local",samples:mix,sampleRate:44100};
 }
 function stopSinging(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
 window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stop:stopSinging,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
