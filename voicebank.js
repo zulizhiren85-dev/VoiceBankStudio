@@ -265,6 +265,12 @@ async function sampleBuffer(path){
  if(decodedCache.size>48)decodedCache.delete(decodedCache.keys().next().value);
  return buffer;
 }
+function noteEdgeEnvelope(index,count,fadeIn,fadeOut){
+ if(count<=0)return 0;
+ const inProgress=fadeIn<=1?1:Math.max(0,Math.min(1,index/(fadeIn-1)));
+ const outProgress=fadeOut<=1?1:Math.max(0,Math.min(1,(count-1-index)/(fadeOut-1)));
+ return Math.min(1,Math.sin(inProgress*Math.PI*.5),Math.sin(outProgress*Math.PI*.5));
+}
 async function playNotes(notes,options={}){
  if(!state.rows.length)throw Error("先にUTAU音源を読み込んでください。");
  if(!Array.isArray(notes)||!notes.length)throw Error("曲に音符がありません。");
@@ -327,8 +333,8 @@ async function playNotes(notes,options={}){
   const fadeIn=Math.max(1,Math.round(Math.min(.012,duration*.08)*44100));
   const fadeOut=Math.max(1,Math.round(Math.min(.025,duration*.12)*44100));
   for(let i=0;i<count;i++){
-   const envelope=Math.min(1,i/fadeIn,(count-i)/fadeOut);
-   mix[offset+i]+=result.samples[i]*volume*Math.max(0,envelope);
+   const envelope=noteEdgeEnvelope(i,count,fadeIn,fadeOut);
+   mix[offset+i]+=result.samples[i]*volume*envelope;
   }
   aliases.push(row.alias);
   if(lastUse.get(row.file)===planIndex)featuresByPath.delete(row.file);
@@ -342,7 +348,7 @@ async function playNotes(notes,options={}){
  return {scheduled:aliases.length,aliases,engine:"worldline-wasm-local",samples:mix,sampleRate:44100};
 }
 function stopSinging(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stop:stopSinging,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stop:stopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
