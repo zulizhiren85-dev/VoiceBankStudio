@@ -286,7 +286,7 @@ async function playNotes(notes,options={}){
  const ordered=notes.slice().sort((a,b)=>Number(a.start)-Number(b.start)),plans=[],missing=[];let previous="",previousEnd=-Infinity;
  for(const n of ordered){
   const start=Math.max(0,Number(n.start)||0),beats=Math.max(.05,Number(n.beats)||1);
-  const first=start-previousEnd>.05,playPitch=transposePitch(n.pitch),row=chooseRow(n.lyric,first?"":previous,first,playPitch);
+  const first=!!n.cutBefore||start-previousEnd>.05,playPitch=transposePitch(n.pitch),row=chooseRow(n.lyric,first?"":previous,first,playPitch);
   previous=n.lyric;previousEnd=start+beats;
   if(!row||!row.valid){missing.push(String(n.lyric||"（空欄）"));continue;}
   if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
