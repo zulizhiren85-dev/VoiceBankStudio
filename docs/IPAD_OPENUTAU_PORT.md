@@ -44,7 +44,7 @@ The pinned upstream revision is `08222cb7c48c4ab47faa34a6efc34e2c00898a1e`. The 
 - An initial Japanese CVVC browser adaptation exists at `openutau-browser/japanese-cvvc.js`. It implements phoneme/alias decisions and VC transition selection, with tick conversion injected by the caller. It is loaded by the app but is not yet connected to note playback/rendering.
 - VCV/CVVC Node regression tests are configured in GitHub Actions. The latest workflow result has not yet been confirmed; do not describe these additions as passing until CI reports success.
 - The browser currently has a Worldline WASM smoke test.
-- `scripts/worldline-wasm-api.cpp` currently exports only a basic F0-median pitch-shift primitive. It is not a UTAU resampler and does not load oto.ini or a voicebank.
+- `scripts/worldline-wasm-api.cpp` now exposes upstream Worldline F0/spectral analysis and WORLD synthesis through a caller-owned-buffer C ABI, as well as the earlier pitch-shift primitive. The expanded WASM build/test is pending. This is still a DSP building block, not a UTAU resampler and not a voicebank/oto.ini renderer.
 - `engine-dotnet/service/HeadlessOpenUtauHost.cs` hosts OpenUtau on the server. It is not a browser engine and must not be treated as the target runtime.
 - The full OpenUtau Core project has a broad desktop-oriented dependency set. A reduced browser-targeted Core subset or a careful source-preserving fork is more realistic than compiling the entire project unchanged.
 - Existing app UI still contains server upload/render calls. They must be replaced only after the local implementation works; do not claim local singing until then.
