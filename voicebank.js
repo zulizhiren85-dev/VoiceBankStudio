@@ -216,7 +216,7 @@ function chooseRow(lyric,previous,first,pitch){
  const target=String(lyric||"").trim().normalize("NFC"),prev=vowelOf(previous);
  if(!target)return null;
  const candidates=prev?[prev+" "+target,"* "+target,target,"- "+target,prev+target,prev+"-"+target,prev+"_"+target]:["- "+target,target,"-"+target,"_ "+target,"_"+target];
- const midi=pitchNumber(pitch),mapped=midi===null?null:state.prefixMap.get(midi);
+ const mapped=midi===null?null:state.prefixMap.get(midi);
  const lookup=new Map();
  for(const row of state.rows){const key=aliasKey(row.alias);if(!lookup.has(key))lookup.set(key,[]);lookup.get(key).push(row);}
  const variants=[];
