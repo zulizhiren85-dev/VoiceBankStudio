@@ -136,7 +136,7 @@ jobs:
                   "-sENVIRONMENT=web,worker,node",
                   "-sMODULARIZE=1",
                   "-sEXPORT_NAME=WorldlineApiModule",
-                  "-sEXPORTED_FUNCTIONS=['_malloc','_free','_vbs_worldline_output_capacity','_vbs_worldline_render_pitch_shift']",
+                  "-sEXPORTED_FUNCTIONS=['_malloc','_free','_vbs_worldline_output_capacity','_vbs_worldline_render_pitch_shift','_vbs_worldline_analysis_frame_capacity','_vbs_worldline_analyze','_vbs_worldline_synthesis_sample_capacity','_vbs_worldline_synthesize']",
                   "-sEXPORTED_RUNTIME_METHODS=['cwrap']",
               ],
           )
