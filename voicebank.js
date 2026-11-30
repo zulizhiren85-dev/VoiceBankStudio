@@ -270,7 +270,8 @@ function noteEdgeEnvelope(index,count,fadeIn,fadeOut){
  const inProgress=fadeIn<=1?1:Math.max(0,Math.min(1,index/(fadeIn-1)));
  const outProgress=fadeOut<=1?1:Math.max(0,Math.min(1,(count-1-index)/(fadeOut-1)));
  // Sine fade-in + cosine fade-out form an equal-power pair for legato overlaps.
- return Math.min(1,Math.sin(inProgress*Math.PI*.5),Math.cos((1-outProgress)*Math.PI*.5));
+ const value=Math.min(1,Math.sin(inProgress*Math.PI*.5),Math.sin(outProgress*Math.PI*.5));
+ return value<1e-12?0:value;
 }
 async function playNotes(notes,options={}){
  if(!state.rows.length)throw Error("先にUTAU音源を読み込んでください。");
