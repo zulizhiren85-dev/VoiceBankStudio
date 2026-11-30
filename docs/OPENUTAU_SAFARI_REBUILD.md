@@ -1,154 +1,129 @@
-# VoiceBankStudio — OpenUtau-based Safari Rebuild
+# VoiceBankStudio — OpenUtau browser-local port
 
-## Goal
+## Goal and fixed architecture
 
-Build an iPad Safari singing editor that reuses OpenUtau's proven data model, voicebank handling, phonemizers, and rendering pipeline where technically and legally practical. This is not an attempt to run the OpenUtau desktop application inside Safari.
+Build a Safari-first UTAU editor that uses Wi-Fi to load the hosted web app and fetch versioned assets, while doing voicebank handling, phonemizing, singing synthesis, audio analysis, playback preparation, and WAV generation on the iPad itself.
 
-The guiding principle is:
+This is **not** an offline-first requirement. The app may require an internet connection to open or update. The requirement is that normal singing and analysis work does not upload voicebanks/audio or depend on a remote compute server.
 
 ```
-Safari editor (JavaScript)
-        |
-   versioned API
-        |
-.NET service using reusable OpenUtau Core components
-        |
-       WAV
+Wi-Fi -> hosted Safari app + versioned JS/WASM assets
+                         |
+                 iPad Safari runtime
+                 ├─ UI (main thread)
+                 ├─ Web Worker(s): phonemize / render / analyze
+                 ├─ WASM: portable DSP and synthesis
+                 ├─ IndexedDB / OPFS: projects, voicebanks, cache
+                 └─ Web Audio API: playback / monitoring
 ```
 
-Keep the existing `main` branch and audio-analysis engine intact while the replacement is developed on a separate branch.
+Keep all work on `feature/openutau-safari-rebuild`. Do not change `main`, the production analysis service, or deploy a remote singing engine. Existing server code may remain temporarily as a reference for compatibility tests, but it must not be the runtime dependency of the finished app.
 
-## Architecture decisions
+## Porting principle
 
-### 1. Safari client — JavaScript / HTML / CSS
+Preserve OpenUtau behavior and source as much as practical. Do not rewrite the whole synthesizer from scratch and do not attempt to run the Avalonia desktop application inside Safari.
 
-The browser owns the editing experience:
+Keep portable OpenUtau logic where possible:
+- USTX project/note data and timing semantics.
+- Voicebank metadata, oto.ini, prefix.map, alias resolution and pitch mapping.
+- Japanese CV, VCV and CVVC phonemizer behavior.
+- Phrase scheduling, oto timing, envelopes, overlap and renderer semantics.
+- Upstream Worldline C++ DSP, compiled as WebAssembly.
 
-- Touch-friendly piano roll, timeline, track controls, lyric and note editing.
-- Project save/load, undo/redo, tempo, and voicebank selection.
-- Waveform display and playback using Web Audio API.
-- JSON-based communication with the backend.
-- Render-job status, progress, cancellation, and result playback.
+Replace platform-specific boundaries with browser adapters:
+- Desktop UI / Avalonia -> existing touch-friendly Safari UI.
+- Desktop filesystem and absolute paths -> virtual voicebank file provider over IndexedDB/OPFS.
+- Native DLL/P/Invoke -> a narrow JS-to-WASM bridge.
+- Windows/Linux executable resampler or wavtool process launch -> supported in-process WASM/JS implementation; unsupported external executables must be reported as unsupported.
+- Desktop audio-device APIs -> Web Audio API for playback/monitoring; offline WAV rendering stays deterministic in Worker/WASM.
+- Desktop plugin discovery/global managers -> explicit browser-compatible registration and isolated render state.
 
-The editor UI will be implemented for Safari rather than porting OpenUtau's Avalonia desktop UI. React, Canvas, WebGL, and Tone.js are candidates, not mandatory dependencies; choose them only where they solve a concrete need. Start with the smallest reliable JavaScript stack.
+## Current findings
 
-### 2. .NET singing service — reuse OpenUtau Core
+The feature branch pins OpenUtau source revision `08222cb7c48c4ab47faa34a6efc34e2c00898a1e`.
 
-Keep the desktop UI and desktop-only layers out of the server design. Investigate and isolate the smallest reusable Core components behind a service boundary.
+Existing browser-side code already includes:
+- ZIP voicebank import and oto.ini parsing in `voicebank.js`.
+- IndexedDB persistence for the selected voicebank archive.
+- Local audio preview of source WAV files.
+- A browser Worldline WASM smoke test.
 
-Priority components to evaluate:
+Existing OpenUtau code already proves, in Linux CI, that the pinned Core/Builtin projects can load synthetic voicebanks, run Japanese VCV/CVVC phonemizers, and render through Worldline-R. Keep this as a behavioral reference while building the local port.
 
-- USTX project and note/track data model.
-- Voicebank/singer loading and oto.ini parsing.
-- Existing Japanese CV, VCV, CVVC, and other applicable phonemizers.
-- Resampler, wavtool, and phrase-rendering interfaces.
+Important gaps:
+- `engine-dotnet/service/HeadlessOpenUtauHost.cs` is a server-side host, not an iPad engine. Do not treat it as portable to Safari.
+- OpenUtau Core has desktop-oriented dependencies and process/filesystem assumptions. The full Core project must not be blindly compiled for the browser.
+- `OpenUtau.Core/Render/Worldline.cs` uses native P/Invoke. Safari cannot load the desktop native library; these calls need a browser WASM adapter.
+- The current `scripts/worldline-wasm-api.cpp` exports only a basic F0-median pitch-shift primitive. It is not the full UTAU resampler or a complete OpenUtau renderer.
+- The existing smoke WASM checks basic WORLD analysis/synthesis. Passing it does not prove voicebank-based singing.
+- External Windows UTAU resampler/wavtool executables cannot run in Safari's sandbox. Support them only if a portable WASM/JS implementation and redistribution rights are established.
 
-Expose narrow APIs for project validation/conversion, singer and voicebank information, phonemizer results, render-job creation/status/cancellation, and WAV retrieval.
+## Implementation plan
 
-Do not rewrite OpenUtau phonemizers in Python or JavaScript unless a specific compatibility gap makes it unavoidable. Do not assume the entire Core can be hosted unchanged: isolate dependencies and verify runtime compatibility first.
+### 1. Portability inventory and adapter boundaries
+- Audit the pinned Core/Builtin source for P/Invoke, Process.Start, desktop audio, absolute paths, UI dispatchers, plugin discovery and global mutable managers.
+- Categorize each dependency: reusable as-is, needs a small adapter, needs a browser implementation, or unsupported.
+- Create a minimal browser-targeted Core subset rather than importing the complete desktop Core dependency graph.
+- Keep upstream source revision and license notices pinned; document every local patch.
 
-### 3. Python FastAPI — orchestration and audio analysis
+### 2. Local voicebank filesystem
+- Keep ZIP import local; never send the archive to a singing server.
+- Read character metadata, oto.ini, prefix.map and referenced WAVs through a virtual file provider.
+- Persist voicebanks and projects in IndexedDB; use OPFS for large temporary/render files where Safari supports it, with tested fallbacks.
+- Avoid expanding a large multi-pitch archive fully into RAM. Extract/read files on demand and enforce archive/file-size limits.
+- Handle CP932/Shift-JIS text and ZIP filename encodings correctly.
 
-Keep Python responsible for the existing audio-analysis service and suitable API/orchestration tasks:
+### 3. Browser phonemizer
+- Port or isolate the existing Japanese CV/VCV/CVVC phonemizer code and only the minimal dependent data structures.
+- Replace filesystem access with the virtual voicebank provider.
+- Compare aliases, prefix-map selection and timing against the pinned OpenUtau reference fixtures.
+- Do not infer phonemizer mode from a rough count of aliases when the actual OpenUtau logic can be reused.
 
-- Upload validation and metadata inspection.
-- Audio analysis and conversion workflows.
-- Job coordination if it can be done cleanly without duplicating the .NET renderer.
-- Stable API boundary between Safari and backend services.
+### 4. Worldline WASM and renderer
+- Build the upstream Worldline C++ and WORLD dependencies with Emscripten.
+- Expose narrow, versioned C ABI functions and publish both JS and WASM artifacts.
+- Expand beyond the current pitch-shift proof: implement the actual per-phoneme render path used by the selected OpenUtau renderer, including WORLD analysis/synthesis inputs, timing and output.
+- Compare browser WASM output against native OpenUtau reference fixtures: sample rate, frame count, duration, non-silence, pitch and waveform tolerances.
+- Do not label a primitive pitch-shift test as an OpenUtau singing engine.
 
-The .NET singing service should own OpenUtau-dependent singer, phonemizer, and rendering behavior. Avoid making FastAPI a second implementation of the singing engine.
+### 5. Local render coordinator
+- Run phonemizing and render scheduling in a Web Worker, never on the UI thread.
+- Render one phoneme/phrase at a time initially; release temporary buffers promptly.
+- Add cancellation, progress, resumable phrase checkpoints and bounded memory.
+- Encode the completed PCM output to WAV and save it locally.
+- Use AudioWorklet only for realtime playback/monitoring if needed; full-song offline rendering can run in a Worker/WASM module.
+- Detect Safari capabilities and provide fallbacks. Do not make SharedArrayBuffer a hard dependency.
 
-### 4. Rendering strategy
+### 6. iPad validation
+- Test on actual iPad Safari, not only Node or desktop browsers.
+- Verify small Japanese VCV voicebank import, alias conversion, one phoneme render, one phrase render, WAV playback and save.
+- Then test the user's multi-pitch voicebank and long songs under memory pressure.
+- Handle Safari tab suspension/backgrounding: save progress between chunks and clearly report when a render was interrupted.
+- Keep network use for app delivery/updates only; inspect requests to ensure voicebank and render payloads are not uploaded.
 
-For the first working version, prefer server-side rendering through the reusable OpenUtau-compatible .NET pipeline. Safari submits a render job and later retrieves the WAV; it should not attempt to render a full song on the iPad.
+## Acceptance milestones
 
-Treat rendering as an asynchronous job, not a long synchronous HTTP request. Include progress/status, cancellation, timeouts, temporary-file cleanup, and limits for concurrent jobs.
+1. **Voicebank-local:** import and persist a ZIP, parse oto.ini/prefix.map and preview WAVs without network upload.
+2. **Phonemizer-local:** reproduce OpenUtau Japanese CV/VCV/CVVC aliases from fixtures in the browser.
+3. **WASM phoneme render:** render a real voicebank WAV segment through the browser DSP path.
+4. **Single phrase:** phonemize and render a short phrase locally and save a valid WAV.
+5. **Full song:** render multiple phrases with rests, oto timing and envelopes, chunked memory use and cancellation.
+6. **iPad stability:** validate long renders, background suspension, persistence and memory behavior on the target iPad.
 
-Investigate the available OpenUtau rendering paths before choosing a permanent backend:
-- Reuse compatible OpenUtau resampler/wavtool interfaces where they are required for voicebank compatibility.
-- Evaluate the WORLD-based or other modern rendering path as a future option, rather than committing to a custom renderer before a baseline can sing.
-- Do not assume Windows `.exe` resamplers can run on a Linux Render service. Each resampler and wavtool must be checked for platform support, license, and packaging requirements.
+No milestone is complete merely because a WASM smoke test passes. Real voicebank audio must be rendered and listened to before claiming singing support.
 
-A first milestone is one correctly timed note/phrase rendered from a supported voicebank. Full-song rendering comes later.
+## Current status (honest)
 
-### 5. C/C++ and WebAssembly — defer
+- Browser-side ZIP/oto parsing and IndexedDB archive persistence exist.
+- Server-side OpenUtau Core/Builtin tests exist and can serve as compatibility references.
+- A Worldline WASM smoke build and a separate experimental pitch-shift API build exist.
+- Local browser OpenUtau phonemizing and voicebank-based singing are **not yet implemented**.
+- The app UI still contains server-render requests; these must be replaced only after local rendering works. Do not silently leave a remote fallback that uploads user voicebanks.
+- This document is the target architecture, not a claim that the port is finished.
 
-WebAssembly is not a requirement for the initial release. Do not port DSP code to WASM merely because the client is Safari.
+## Upstream and license references
 
-The existing CPython native extension is not directly usable in a browser. If a later requirement justifies browser-local DSP or offline operation, evaluate portable C/C++ modules compiled with Emscripten and integrated through JavaScript/Web Audio API. AudioWorklet/WASM is a later optimization, not a foundation dependency.
-
-## Voicebank compatibility
-
-Use OpenUtau's existing phonemizer behavior wherever possible. Do not create a parallel VoiceBankStudio phonemizer for supported formats.
-
-Implement and test in this order:
-
-1. Load voicebank metadata and oto.ini.
-2. Resolve aliases and pitch mapping and use the oto parameters during phoneme/render preparation.
-3. Support the relevant Japanese CV/VCV/CVVC workflows through reusable OpenUtau phonemizers.
-4. Add oto.ini editing and assistance only after loading and playback are reliable.
-5. Consider automatic oto generation as a later feature.
-
-Keep voicebank loading/usage separate from the audio-analysis and oto-editing tools. Validate offset, consonant, cutoff, preutterance, overlap, alias selection, and pitch mapping.
-
-## Licensing and dependency audit
-
-Before copying or shipping code, record the exact upstream OpenUtau revision and review its license and notices. Audit dependencies individually, including transitive dependencies and any external resamplers/wavtools. Do not assume that every dependency has the same license as OpenUtau.
-
-Preserve required copyright and license notices. Confirm whether each component can be redistributed and hosted in the intended server environment. In particular, do not bundle UTAU's original resampler or other third-party executables without verifying their license and redistribution terms.
-
-## Deployment constraints
-
-- Safari cannot run a desktop .NET application or native CPython extension directly.
-- OpenUtau's Avalonia desktop UI is not a Safari UI.
-- A server-side .NET service is the initial rendering target, subject to Linux/runtime/dependency compatibility checks.
-- Render free/small server plans may not handle many simultaneous or long renders. Add job limits and measure memory/CPU before promising multi-track or real-time performance.
-- Keep audio responses as WAV initially; optimize transport and caching after correctness is established.
-
-## Development sequence
-
-### Phase 0 — inventory and licensing
-- Preserve `main` and the current analysis implementation.
-- Record OpenUtau source revision, Core dependencies, licenses, and Linux compatibility.
-- Identify the smallest Core components needed for a first render.
-
-### Phase 1 — file and voicebank foundation
-- Read and validate USTX.
-- Load voicebank metadata and oto.ini.
-- Resolve aliases and pitch mapping.
-- Add synthetic-fixture tests; a user voicebank archive is not required for this phase.
-
-### Phase 2 — Safari editor foundation
-- Build the new editor shell separately from the current prototype.
-- Add project state, tracks, piano roll, note/lyric editing, and save/load.
-- Use mock render responses while the real engine is not connected.
-
-### Phase 3 — first real render
-- Host the selected OpenUtau Core components in a .NET service.
-- Connect singer loading and Japanese phonemizer output.
-- Render a single note/phrase and verify sample boundaries and timing.
-- Add asynchronous render jobs and WAV playback.
-
-### Phase 4 — full-song rendering and editing
-- Add phrase rendering, caching, cancellation, multi-note and multi-track handling.
-- Improve editing controls and project compatibility.
-- Measure server resource use and enforce sensible limits.
-
-### Phase 5 — iPad/Safari validation
-- Test touch interactions, audio playback, long projects, backgrounding, and network failures on actual Safari/iPad.
-- Switch the public Pages entry point only after the replacement is usable.
-
-### Phase 6 — advanced tools
-- Add oto editing assistance, audio analysis integration, optional DSP/WASM acceleration, and automatic oto generation as separate later milestones.
-
-## Testing rules
-
-- Test each feature before moving to the next.
-- Separate unit tests, .NET service integration tests, browser tests, and actual iPad/Safari listening tests.
-- Synthetic fixtures can validate parsing, alias selection, timing calculations, API contracts, and render scheduling.
-- Never claim real voicebank singing is validated until an actual voicebank has been loaded and the resulting audio has been listened to.
-- Record known limitations, especially unsupported resamplers, voicebank formats, and server resource limits.
-
-## Current status
-
-The feature branch now contains a separate .NET 10 HTTP service referencing the pinned OpenUtau Core/Builtin source, health/engine-status endpoints, and a ZIP voicebank inspection endpoint. The inspection path uses OpenUtau's `VoicebankLoader` and `ClassicSinger`, then invokes the built-in Japanese VCV and CVVC phonemizers across two notes to verify a VCV transition and CVVC's inserted VC transition. GitHub Actions is configured to build the service, exercise the endpoints with a synthetic CP932 voicebank, and reject ZIP path traversal. The service now has a headless OpenUtau host and `POST /api/v1/render`, which builds a note project, uses the built-in Worldline-R renderer, and returns PCM16 WAV. CI has verified a non-silent single-note WAV from a synthetic voicebank. CI now verifies single-note WAV output, multi-phrase VCV rendering across a rest, two-note CVVC rendering, CV fallback, and C4/C5 prefix.map selection. The Docker image builds and has rendered WAV successfully under a 512 MiB memory limit. The Safari editor now sends the loaded ZIP and note list to the separate OpenUtau API, plays the returned WAV, and exposes a WAV save button. The next validation target is a real user voicebank and the deployed Render service; no production branch or public deployment has been changed. The existing browser editor and public Pages deployment have not been replaced.
+- OpenUtau: https://github.com/openutau/OpenUtau
+- Pinned revision: `08222cb7c48c4ab47faa34a6efc34e2c00898a1e`
+- OpenUtau license: MIT; audit transitive dependencies, native assets, resamplers, voicebanks and model assets separately.
+- Preserve upstream copyright and license notices. Do not bundle third-party resamplers or voicebanks without confirming redistribution rights.
