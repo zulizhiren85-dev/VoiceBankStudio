@@ -255,133 +255,60 @@ test("video URL registration validates service and enables preview", async ({ pa
 
 
 
-test("singing can be force-cancelled while the voicebank upload is active", async ({ page }) => {
+test("local singing renders a VCV note to WAV without uploading the voicebank", async ({ page }) => {
   const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
-  let registrationStartedResolve;
-  const registrationStarted = new Promise(resolve => { registrationStartedResolve = resolve; });
-  await page.route("**/api/v1/voicebanks/register", async route => {
-    registrationStartedResolve();
-    await new Promise(resolve => setTimeout(resolve, 5000));
-    try {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({ archiveId: "cancel-test-voicebank" }),
-      });
-    } catch (_) {}
-  });
-  await page.locator("#vbZip").setInputFiles(zipPath);
-  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
-  await page.locator("#confirmVoicePlay").check();
-  await page.locator("#voicePlay").click();
-  await registrationStarted;
-  await expect(page.locator("#cancelVoiceRender")).toBeVisible();
-  await page.locator("#cancelVoiceRender").click();
-  await expect(page.locator("#voicePlayStatus")).toContainText("ブラウザからの通信を切断しました");
-  await expect(page.locator("#confirmVoicePlay")).not.toBeChecked();
-  await expect(page.locator("#voicePlay")).toBeDisabled();
-});
-
-
-test("singing render request can be force-cancelled", async ({ page }) => {
-  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
-  let renderStartedResolve, releaseRenderResolve;
-  const renderStarted = new Promise(resolve => { renderStartedResolve = resolve; });
-  const renderHeld = new Promise(resolve => { releaseRenderResolve = resolve; });
-  await page.route("**/api/v1/voicebanks/register", route => route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: JSON.stringify({ archiveId: "render-cancel-voicebank" }),
-  }));
-  await page.route("**/api/v1/render", async route => {
-    renderStartedResolve();
-    await renderHeld;
-    try {
-      await route.fulfill({ status: 200, contentType: "audio/wav", body: Buffer.alloc(128) });
-    } catch (_) {}
-  });
-  await page.locator("#vbZip").setInputFiles(zipPath);
-  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
-  await page.locator("#confirmVoicePlay").check();
-  await page.locator("#voicePlay").click();
-  await renderStarted;
-  await expect(page.locator("#cancelVoiceRender")).toBeVisible();
-  await page.locator("#cancelVoiceRender").click();
-  releaseRenderResolve();
-  await expect(page.locator("#voicePlayStatus")).toContainText("ブラウザからの通信を切断しました");
-  await expect(page.locator("#confirmVoicePlay")).not.toBeChecked();
-  await expect(page.locator("#voicePlay")).toBeDisabled();
-});
-
-test("singing UI registers a voicebank and sends the edited score to OpenUtau", async ({ page }) => {
-  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
-  const wavPath = path.join(__dirname, "fixtures", "test-tone.wav");
-  const renderRequests = [];
-  let registerRequests = 0;
-
-  await page.route("**/api/v1/voicebanks/register", async route => {
-    registerRequests++;
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ archiveId: "browser-e2e-voicebank" }),
-    });
-  });
-
-  await page.route("**/api/v1/render", async route => {
-    renderRequests.push(route.request().postData() || "");
-    await route.fulfill({
-      status: 200,
-      contentType: "audio/wav",
-      body: fs.readFileSync(wavPath),
-    });
+  const serverRequests = [];
+  page.on("request", request => {
+    if (request.url().includes("voicebankstudio-openutau-engine-539e.onrender.com")) {
+      serverRequests.push(request.url());
+    }
   });
 
   await page.locator("#vbZip").setInputFiles(zipPath);
   await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
-
-  await expect(page.locator("#voicePlay")).toBeDisabled();
-  await page.locator("#confirmVoicePlay").check();
-  await expect(page.locator("#voicePlay")).toBeEnabled();
-  await page.locator("#confirmVoicePlay").uncheck();
-  await expect(page.locator("#voicePlay")).toBeDisabled();
+  await expect(page.locator("#vbRows .vb-entry")).toHaveCount(2);
 
   await page.locator("details.song-editor summary").click();
-  await page.locator("#keyShift").selectOption("0"); // Keep this test focused on the entered MIDI pitch.
-  const firstPitch = page.locator("#notes .note").first().locator('input[aria-label="pitch"]');
-  await firstPitch.fill("D4");
-  await firstPitch.dispatchEvent("change");
+  const rows = page.locator("#notes .note");
+  for (let i = await rows.count() - 1; i > 0; i--) {
+    await rows.nth(i).locator('button[title="この音符を削除"]').click();
+  }
+  const first = page.locator("#notes .note").first();
+  await first.locator('input[aria-label="pitch"]').fill("C4");
+  await first.locator('input[aria-label="pitch"]').dispatchEvent("change");
+  await first.locator('input[aria-label="lyric"]').fill("あ");
+  await first.locator('input[aria-label="lyric"]').dispatchEvent("change");
+  await page.locator("#keyShift").selectOption("0");
 
   await page.locator("#confirmVoicePlay").check();
   await page.locator("#voicePlay").click();
-  await expect(page.locator("#voicePlayStatus")).toContainText("歌声の生成が完了しました", {
-    timeout: 15000,
+  await expect(page.locator("#voicePlayStatus")).toContainText("端末内歌唱が完了しました", {
+    timeout: 90000,
   });
   await expect(page.locator("#playRender")).toBeEnabled();
   await expect(page.locator("#downloadRender")).toBeEnabled();
+  await expect(page.locator("#voicePlayStatus")).toContainText("サーバーへ送信されていません");
+  expect(serverRequests).toEqual([]);
 
-  expect(renderRequests).toHaveLength(1);
-  expect(renderRequests[0]).toContain("browser-e2e-voicebank");
-  expect(renderRequests[0]).toContain("notesJson");
-  expect(renderRequests[0]).toContain('"lyric":"き"');
-  const notesField = renderRequests[0].match(/name="notesJson"\r\n\r\n([^\r]+)/)?.[1];
-  expect(notesField).toBeTruthy();
-  const sentNotes = JSON.parse(notesField);
-  expect(sentNotes[0].tone).toBe(62); // D4 remains MIDI 62; no octave offset is applied.
-  expect(await page.locator("#octave").count()).toBe(0);
-  expect(renderRequests[0]).toContain("phonemizer");
-  expect(registerRequests).toBe(1);
-  expect(await page.evaluate(() => window.VoiceBankStudioVoicebank.getSavedServerArchiveId()))
-    .toBe("browser-e2e-voicebank");
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#downloadRender").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("VoiceBankStudio-render.wav");
+  const wavPath = await download.path();
+  const wav = fs.readFileSync(wavPath);
+  expect(wav.subarray(0, 4).toString("ascii")).toBe("RIFF");
+  expect(wav.subarray(8, 12).toString("ascii")).toBe("WAVE");
+  expect(wav.length).toBeGreaterThan(44);
+  expect(serverRequests).toEqual([]);
+});
 
-  await page.reload();
-  await expect(page.locator("#vbStatus")).toContainText("保存済み音源を復元しました", { timeout: 15000 });
-  await expect(page.locator("#confirmVoicePlay")).not.toBeChecked();
+test("local singing clearly blocks CVVC until sequence phonemizing is ported", async ({ page }) => {
+  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
+  await page.locator("#vbZip").setInputFiles(zipPath);
+  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
+  await page.locator("#phonemizer").selectOption("ja-cvvc");
   await page.locator("#confirmVoicePlay").check();
   await page.locator("#voicePlay").click();
-  await expect(page.locator("#voicePlayStatus")).toContainText("歌声の生成が完了しました", {
-    timeout: 15000,
-  });
-  expect(registerRequests).toBe(1);
-  expect(renderRequests).toHaveLength(2);
+  await expect(page.locator("#voicePlayStatus")).toContainText("ローカルCVVCの連続音素処理は移植中です");
+  await expect(page.locator("#voicePlay")).toBeDisabled();
 });
