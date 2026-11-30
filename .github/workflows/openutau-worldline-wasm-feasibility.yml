@@ -168,6 +168,8 @@ jobs:
           grep -q "WORLDLINE_WASM_NODE_SMOKE_OK" "$RUNNER_TEMP/worldline-probe/wasm-smoke-output.txt"
           cp "$WASM_JS" "$RUNNER_TEMP/worldline-probe/"
           cp "$WASM_DIR/worldline_wasm_smoke_binary.wasm" "$RUNNER_TEMP/worldline-probe/"
+          cp "$API_JS" "$RUNNER_TEMP/worldline-probe/worldline_wasm_api_binary.js"
+          cp "$API_DIR/worldline_wasm_api_binary.wasm" "$RUNNER_TEMP/worldline-probe/worldline_wasm_api_binary.wasm"
 
       - name: Publish validated Worldline WASM bundle to the feature branch
         if: success()
@@ -176,9 +178,11 @@ jobs:
           mkdir -p assets/worldline
           cp "$RUNNER_TEMP/worldline-probe/worldline_wasm_smoke_binary.js" assets/worldline/
           cp "$RUNNER_TEMP/worldline-probe/worldline_wasm_smoke_binary.wasm" assets/worldline/
+          cp "$RUNNER_TEMP/worldline-probe/worldline_wasm_api_binary.js" assets/worldline/
+          cp "$RUNNER_TEMP/worldline-probe/worldline_wasm_api_binary.wasm" assets/worldline/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/worldline/worldline_wasm_smoke_binary.js assets/worldline/worldline_wasm_smoke_binary.wasm
+          git add assets/worldline/worldline_wasm_smoke_binary.js assets/worldline/worldline_wasm_smoke_binary.wasm assets/worldline/worldline_wasm_api_binary.js assets/worldline/worldline_wasm_api_binary.wasm
           if git diff --cached --quiet; then
             echo "Worldline WASM bundle is already up to date."
             exit 0
