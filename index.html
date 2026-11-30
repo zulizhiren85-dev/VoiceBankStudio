@@ -334,7 +334,7 @@ $('voicePlay').addEventListener('click',async()=>{
    const lyric=normalizeLongVowelLyric(originalLyric,previousLyric);
    if(lyric!==originalLyric)normalizedLongVowelCount++;
    previousLyric=lyric;
-   return {lyric,pitch:n.pitch,start:Math.max(0,Number(n.start)||0),beats:Math.max(.0625,Number(n.beats)||1)};
+   return {lyric,pitch:n.pitch,start:Math.max(0,Number(n.start)||0),beats:Math.max(.0625,Number(n.beats)||1),cutBefore:n.cutBefore===true};
   });
   if(songNotes.some(n=>!n.lyric||!freq(n.pitch)))throw Error('歌詞または音程を確認してください。');
   if(songNotes.some(n=>{
