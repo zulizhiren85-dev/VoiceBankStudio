@@ -24,9 +24,9 @@ Use OpenUtau Core and its existing phonemizers/rendering behavior as the primary
 
 ## Current development direction
 
-The current active work is the **song-creation pillar**, with an iPad Safari/browser implementation and an OpenUtau-based singing engine port. A Worldline WebAssembly proof of concept has successfully run F0 analysis and WORLD analysis/synthesis in the browser test path. This is a DSP milestone only; it does not yet prove complete local UTAU voicebank singing in Safari.
+The current active work is the **song-creation pillar**, with an iPad Safari/browser implementation. The first local singing path is now wired into the app: ZIP/folder voicebank import, oto.ini and prefix.map lookup, Japanese VCV/CV alias selection, Worldline WASM resampling/synthesis in a Web Worker, and local PCM/WAV output. Semitone key shift is applied before source selection.
 
-The existing server-side OpenUtau engine remains a fallback and a behavioral reference while local browser rendering is developed. Keep the fallback working.
+This is an initial porting experiment, not full OpenUtau Core parity. Real voicebank singing in Safari has not yet been validated. CVVC sequence phonemizing, overlapping notes, pitch bends, vibrato, and advanced resampler expressions remain incomplete. The legacy server-side OpenUtau engine is retained as a reference/fallback and is not used by the default local singing button.
 
 ## Development principles
 
