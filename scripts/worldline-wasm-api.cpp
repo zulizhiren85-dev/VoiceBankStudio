@@ -82,6 +82,31 @@ int vbs_worldline_synthesize(
       nullptr, nullptr, nullptr, nullptr);
 }
 
+// Worldline resampler variant with OpenUtau's per-frame expression curves.
+int vbs_worldline_synthesize_with_curves(
+    const double* f0, int frames, const double* sp, const double* ap,
+    const double* gender, const double* tension, const double* breathiness,
+    const double* voicing, int fft_size, int sample_rate, int hop_size,
+    double* output, int output_capacity) {
+  if (!f0 || !sp || !ap || !gender || !tension || !breathiness ||
+      !voicing || !output || frames <= 0 || sample_rate < 8000 ||
+      sample_rate > 192000 || hop_size <= 0 || hop_size > 2048 ||
+      fft_size < 256 || fft_size > 8192) return -1;
+  AnalysisConfig config{};
+  InitAnalysisConfig(&config, sample_rate, hop_size, fft_size);
+  const int required =
+      WorldSynthesisSampleCount(frames, config.frame_ms, sample_rate);
+  if (required <= 0) return -3;
+  if (output_capacity < required) return -2;
+  return WorldSynthesis(
+      const_cast<double*>(f0), frames,
+      const_cast<double*>(sp), false, fft_size / 2 + 1,
+      const_cast<double*>(ap), false, fft_size,
+      config.frame_ms, sample_rate, output,
+      const_cast<double*>(gender), const_cast<double*>(tension),
+      const_cast<double*>(breathiness), const_cast<double*>(voicing));
+}
+
 // Returns rendered sample count, or a negative error code:
 // -1 invalid arguments, -2 insufficient output capacity, -3 no voiced frames,
 // -4 analysis/synthesis failure.
