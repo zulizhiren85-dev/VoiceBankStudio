@@ -44,6 +44,80 @@ async function main() {
     if (estimatedHz < 390 || estimatedHz > 490) {
       throw new Error("Expected pitch near A4 (440 Hz), got " + estimatedHz.toFixed(1) + " Hz.");
     }
+    // Exercise the same analysis -> WORLD synthesis primitives used by
+    // OpenUtau's Worldline phrase renderer, independently of the pitch-shift helper.
+    const sampleCount2 = sampleRate / 2;
+    const hop = 441;
+    const fftSize = 2048;
+    const method = 0; // upstream WORLD default: DIO
+    const frameCapacity = module.cwrap("vbs_worldline_analysis_frame_capacity", "number",
+      ["number", "number", "number", "number", "number"]);
+    const analyze = module.cwrap("vbs_worldline_analyze", "number",
+      ["number", "number", "number", "number", "number", "number",
+       "number", "number", "number", "number", "number"]);
+    const synthesisCapacity = module.cwrap("vbs_worldline_synthesis_sample_capacity", "number",
+      ["number", "number", "number"]);
+    const synthesize = module.cwrap("vbs_worldline_synthesize", "number",
+      ["number", "number", "number", "number", "number", "number", "number", "number", "number"]);
+    const framesCapacity = frameCapacity(sampleCount2, sampleRate, hop, fftSize, method);
+    const bins = fftSize / 2 + 1;
+    if (!framesCapacity) throw new Error("Worldline analysis capacity is zero.");
+    const input2Ptr = module._malloc(sampleCount2 * Float32Array.BYTES_PER_ELEMENT);
+    const f0Ptr = module._malloc(framesCapacity * Float64Array.BYTES_PER_ELEMENT);
+    const spPtr = module._malloc(framesCapacity * bins * Float64Array.BYTES_PER_ELEMENT);
+    const apPtr = module._malloc(framesCapacity * bins * Float64Array.BYTES_PER_ELEMENT);
+    if (!input2Ptr || !f0Ptr || !spPtr || !apPtr) throw new Error("WORLD analysis allocation failed.");
+    let output2Ptr = 0;
+    try {
+      const input2 = new Float32Array(module.HEAPF32.buffer, input2Ptr, sampleCount2);
+      for (let i = 0; i < sampleCount2; i++) {
+        input2[i] = 0.2 * Math.sin(2 * Math.PI * 220 * i / sampleRate);
+      }
+      const analyzedFrames = analyze(input2Ptr, sampleCount2, sampleRate, hop, fftSize, method,
+        f0Ptr, framesCapacity, spPtr, apPtr, framesCapacity * bins);
+      if (analyzedFrames <= 0 || analyzedFrames > framesCapacity) {
+        throw new Error("Worldline analysis failed: " + analyzedFrames);
+      }
+      const f0 = new Float64Array(module.HEAPF64.buffer, f0Ptr, analyzedFrames);
+      for (let i = 0; i < analyzedFrames; i++) {
+        f0[i] = Number.isFinite(f0[i]) && f0[i] >= 40 ? 440 : 0;
+      }
+      const output2Capacity = synthesisCapacity(analyzedFrames, sampleRate, hop);
+      output2Ptr = module._malloc(output2Capacity * Float64Array.BYTES_PER_ELEMENT);
+      if (!output2Capacity || !output2Ptr) throw new Error("WORLD synthesis allocation failed.");
+      const synthesized = synthesize(f0Ptr, analyzedFrames, spPtr, apPtr, fftSize,
+        sampleRate, hop, output2Ptr, output2Capacity);
+      if (synthesized <= 0 || synthesized > output2Capacity) {
+        throw new Error("Worldline synthesis failed: " + synthesized);
+      }
+      const synthesizedPcm = new Float64Array(module.HEAPF64.buffer, output2Ptr, synthesized);
+      let synthPeak = 0;
+      let synthCrossings = 0;
+      let synthPrevious = synthesizedPcm[0];
+      for (let i = 0; i < synthesized; i++) {
+        const value = synthesizedPcm[i];
+        if (!Number.isFinite(value)) throw new Error("Non-finite WORLD synthesis PCM.");
+        synthPeak = Math.max(synthPeak, Math.abs(value));
+        if (i > sampleRate / 20 && i < synthesized - sampleRate / 20 &&
+            synthPrevious <= 0 && value > 0) synthCrossings++;
+        synthPrevious = value;
+      }
+      const synthDuration = (synthesized - 2 * (sampleRate / 20)) / sampleRate;
+      const synthHz = synthCrossings / synthDuration;
+      if (synthPeak <= 1e-8 || synthHz < 390 || synthHz > 490) {
+        throw new Error("WORLD analysis/synthesis check failed: peak=" +
+          synthPeak.toFixed(6) + " estimatedHz=" + synthHz.toFixed(1));
+      }
+      process.stdout.write("WORLDLINE_WASM_ANALYSIS_SYNTHESIS_OK frames=" + analyzedFrames +
+        " samples=" + synthesized + " peak=" + synthPeak.toFixed(6) +
+        " estimatedHz=" + synthHz.toFixed(1) + "\\n");
+    } finally {
+      if (output2Ptr) module._free(output2Ptr);
+      module._free(apPtr);
+      module._free(spPtr);
+      module._free(f0Ptr);
+      module._free(input2Ptr);
+    }
     process.stdout.write("WORLDLINE_WASM_API_OK samples=" + rendered +
       " peak=" + peak.toFixed(6) + " estimatedHz=" + estimatedHz.toFixed(1) + "\n");
   } finally {
