@@ -30,7 +30,7 @@ int vbs_worldline_analysis_frame_capacity(
 }
 
 int vbs_worldline_analyze(
-    const float* input, int sample_count, int sample_rate, int hop_size,
+    float* input, int sample_count, int sample_rate, int hop_size,
     int fft_size, int method, double* f0, int f0_capacity,
     double* sp, double* ap, int feature_capacity) {
   if (!input || !f0 || !sp || !ap || sample_count <= 0 ||
@@ -47,7 +47,7 @@ int vbs_worldline_analyze(
   const int frames = F0(input, sample_count, sample_rate, config.frame_ms,
                         method, f0);
   if (frames <= 0 || frames > f0_capacity) return -3;
-  WorldAnalysisF0In(&config, const_cast<float*>(input), sample_count, f0,
+  WorldAnalysisF0In(&config, input, sample_count, f0,
                     frames, sp, ap);
   return frames;
 }
