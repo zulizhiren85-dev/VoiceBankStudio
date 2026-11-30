@@ -115,7 +115,9 @@ No milestone is complete merely because a WASM smoke test passes. Real voicebank
 ## Current status (honest)
 
 - Browser-side ZIP/oto parsing and IndexedDB archive persistence exist.
-- A first source-preserving JavaScript adaptation of OpenUtau Japanese VCV alias selection is in `openutau-browser/japanese-vcv.js`; six Node unit tests cover initial aliases, VCV transitions, small kana, phonetic hints, fallback and pitch subbank prefixes. The module is loaded by the Safari app and used by local voicebank preview alias selection. A dedicated GitHub Actions workflow runs the unit tests.
+- A JavaScript adaptation of OpenUtau Japanese VCV alias selection is in `openutau-browser/japanese-vcv.js`; it is loaded by the app and used by local source-WAV preview alias selection. Alternate-alias precedence was corrected to match upstream `if/else-if` behavior, with a regression test added.
+- A first JavaScript adaptation of OpenUtau Japanese CVVC phoneme/alias decisions is in `openutau-browser/japanese-cvvc.js`, loaded by the app. It covers initial aliases, wildcard/CV fallback, phonetic hints, VC alias selection, substitutions, oto preutterance/overlap and stretch. Tick conversion is injected by the caller; this module is not yet connected to note playback/rendering.
+- Node unit tests cover the VCV and CVVC adapters. The GitHub Actions workflow is configured to run all `tests/openutau-browser/*.test.cjs`; the newest run has not yet been verified, so do not treat the new CVVC port as validated.
 - Server-side OpenUtau Core/Builtin tests exist and can serve as compatibility references.
 - A Worldline WASM smoke build and a separate experimental pitch-shift API build exist.
 - Japanese VCV alias selection now has an isolated browser-side implementation and is connected to local source-WAV preview alias selection. This is not yet the complete OpenUtau playback/render pipeline. Full browser phonemizing (including CVVC and complete singer mapping) and voicebank-based singing synthesis are **not yet implemented**.
