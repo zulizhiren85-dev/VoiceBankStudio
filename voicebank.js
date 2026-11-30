@@ -273,6 +273,23 @@ function noteEdgeEnvelope(index,count,fadeIn,fadeOut){
  const value=Math.min(1,Math.sin(inProgress*Math.PI*.5),Math.sin(outProgress*Math.PI*.5));
  return value<1e-12?0:value;
 }
+function spokenLyricForNote(note,index,ordered){
+ const text=String(note.lyric||"").trim().normalize("NFC");
+ if(!text)return text;
+ if(note.pronunciation)return String(note.pronunciation).trim().normalize("NFC");
+ // 「を」は助詞としての発音が常に「お」。
+ if(text==="を")return "お";
+ const previous=ordered[index-1];
+ const next=ordered[index+1];
+ const isPhraseEnd=!next||!!next.cutBefore||
+  Math.abs((Number(next.start)||0)-(Number(note.start)||0)-(Number(note.beats)||1))>.05;
+ // 「しては」のように、動詞の連用形＋ての後ろに来る「は」は助詞の「わ」。
+ if(text==="は"&&previous&&["て","で"].includes(String(previous.lyric||"").trim()))return "わ";
+ // フレーズ末尾の単独助詞は「わ」「え」として歌う。
+ if(isPhraseEnd&&text==="は")return "わ";
+ if(isPhraseEnd&&text==="へ")return "え";
+ return text;
+}
 async function playNotes(notes,options={}){
  if(!state.rows.length)throw Error("先にUTAU音源を読み込んでください。");
  if(!Array.isArray(notes)||!notes.length)throw Error("曲に音符がありません。");
@@ -286,7 +303,7 @@ async function playNotes(notes,options={}){
  const ordered=notes.slice().sort((a,b)=>Number(a.start)-Number(b.start)),plans=[],missing=[];let previous="",previousEnd=-Infinity;
  for(const n of ordered){
   const start=Math.max(0,Number(n.start)||0),beats=Math.max(.05,Number(n.beats)||1);
-  const first=!!n.cutBefore||start-previousEnd>.05,playPitch=transposePitch(n.pitch),row=chooseRow(n.lyric,first?"":previous,first,playPitch);
+  const first=!!n.cutBefore||start-previousEnd>.05,playPitch=transposePitch(n.pitch),spokenLyric=spokenLyricForNote(n,ordered.indexOf(n),ordered),row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
   previous=n.lyric;previousEnd=start+beats;
   if(!row||!row.valid){missing.push(String(n.lyric||"（空欄）"));continue;}
   if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
