@@ -29,6 +29,7 @@ jobs:
           node --check openutau-browser/worldline-dsp.js
           node --check openutau-browser/japanese-vcv.js
           node --check openutau-browser/japanese-cvvc.js
+          node --check openutau-browser/worldline-worker.js
       - name: Check inline app JavaScript
         run: |
           python - <<'PY'
