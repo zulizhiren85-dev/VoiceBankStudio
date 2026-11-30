@@ -1,0 +1,85 @@
+/* Promise-based main-thread client for the Worldline DSP worker. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.VBSWorldlineWorkerClient = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  class WorldlineWorkerClient {
+    constructor(url = "openutau-browser/worldline-worker.js") {
+      if (typeof Worker !== "function") throw new Error("Web Worker is not supported.");
+      this.worker = new Worker(url);
+      this.nextId = 1;
+      this.pending = new Map();
+      this.worker.onmessage = event => {
+        const message = event.data || {};
+        const task = this.pending.get(message.id);
+        if (!task) return;
+        this.pending.delete(message.id);
+        if (!message.ok) {
+          task.reject(new Error(message.error || "Worldline worker failed."));
+        } else if (message.type === "analysis") {
+          const result = message.result;
+          task.resolve({
+            frames: result.frames, bins: result.bins, sampleRate: result.sampleRate,
+            hopSize: result.hopSize, fftSize: result.fftSize,
+            f0: new Float64Array(result.f0),
+            spectralEnvelope: new Float64Array(result.spectralEnvelope),
+            aperiodicity: new Float64Array(result.aperiodicity)
+          });
+        } else if (message.type === "pcm") {
+          task.resolve(new Float64Array(message.pcm));
+        } else {
+          task.reject(new Error("Unknown Worldline worker response."));
+        }
+      };
+      this.worker.onerror = event => {
+        const error = new Error(event.message || "Worldline worker crashed.");
+        for (const task of this.pending.values()) task.reject(error);
+        this.pending.clear();
+      };
+    }
+    request(type, payload, transfer = []) {
+      const id = this.nextId++;
+      return new Promise((resolve, reject) => {
+        this.pending.set(id, { resolve, reject });
+        try {
+          this.worker.postMessage({ id, type, ...payload }, transfer);
+        } catch (error) {
+          this.pending.delete(id);
+          reject(error);
+        }
+      });
+    }
+    analyze(samples, config = {}) {
+      if (!(samples instanceof Float32Array) || !samples.length) {
+        return Promise.reject(new TypeError("samples must be a non-empty Float32Array."));
+      }
+      const copy = new Float32Array(samples);
+      return this.request("analyze", { samples: copy.buffer, config }, [copy.buffer]);
+    }
+    synthesize(features) {
+      if (!features || !(features.f0 instanceof Float64Array) ||
+          !(features.spectralEnvelope instanceof Float64Array) ||
+          !(features.aperiodicity instanceof Float64Array)) {
+        return Promise.reject(new TypeError("Valid Worldline features are required."));
+      }
+      const f0 = new Float64Array(features.f0);
+      const spectralEnvelope = new Float64Array(features.spectralEnvelope);
+      const aperiodicity = new Float64Array(features.aperiodicity);
+      const transferable = {
+        frames: features.frames, bins: features.bins, sampleRate: features.sampleRate,
+        hopSize: features.hopSize, fftSize: features.fftSize,
+        f0: f0.buffer, spectralEnvelope: spectralEnvelope.buffer, aperiodicity: aperiodicity.buffer
+      };
+      return this.request("synthesize", { features: transferable },
+        [f0.buffer, spectralEnvelope.buffer, aperiodicity.buffer]);
+    }
+    terminate(reason = "Worldline worker was terminated.") {
+      this.worker.terminate();
+      for (const task of this.pending.values()) task.reject(new Error(reason));
+      this.pending.clear();
+    }
+  }
+  return { WorldlineWorkerClient };
+});
