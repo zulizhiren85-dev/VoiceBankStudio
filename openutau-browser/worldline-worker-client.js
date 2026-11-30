@@ -58,7 +58,7 @@
       const copy = new Float32Array(samples);
       return this.request("analyze", { samples: copy.buffer, config }, [copy.buffer]);
     }
-    synthesize(features) {
+    synthesize(features, curves = {}) {
       if (!features || !(features.f0 instanceof Float64Array) ||
           !(features.spectralEnvelope instanceof Float64Array) ||
           !(features.aperiodicity instanceof Float64Array)) {
@@ -72,8 +72,18 @@
         hopSize: features.hopSize, fftSize: features.fftSize,
         f0: f0.buffer, spectralEnvelope: spectralEnvelope.buffer, aperiodicity: aperiodicity.buffer
       };
-      return this.request("synthesize", { features: transferable },
-        [f0.buffer, spectralEnvelope.buffer, aperiodicity.buffer]);
+      const curveNames = ["gender", "tension", "breathiness", "voicing"];
+      const supplied = curveNames.map(name => curves[name]);
+      const hasAny = supplied.some(value => value !== undefined && value !== null);
+      const hasAll = supplied.every(value => value instanceof Float64Array && value.length === features.frames);
+      if (hasAny && !hasAll) return Promise.reject(new Error("All four expression curves must match the frame count."));
+      const transfer = [f0.buffer, spectralEnvelope.buffer, aperiodicity.buffer];
+      if (hasAll) curveNames.forEach((name, i) => {
+        const copy = new Float64Array(supplied[i]);
+        transferable[name] = copy.buffer;
+        transfer.push(copy.buffer);
+      });
+      return this.request("synthesize", { features: transferable }, transfer);
     }
     terminate(reason = "Worldline worker was terminated.") {
       this.worker.terminate();
