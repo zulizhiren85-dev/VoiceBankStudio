@@ -40,7 +40,9 @@ The pinned upstream revision is `08222cb7c48c4ab47faa34a6efc34e2c00898a1e`. The 
 ## Existing implementation inventory
 
 - `voicebank.js` already reads UTAU ZIP central directories in the browser, parses oto.ini, reads prefix.map, previews source WAVs and stores the selected ZIP in IndexedDB.
-- A first JavaScript adaptation of OpenUtau's Japanese VCV alias-selection algorithm now exists at `openutau-browser/japanese-vcv.js`. It is loaded by the Safari app and used for local source-WAV preview alias selection. Six Node tests pass locally; a dedicated GitHub Actions workflow runs them. It is not yet the full singer/renderer pipeline.
+- A JavaScript adaptation of OpenUtau's Japanese VCV alias-selection algorithm exists at `openutau-browser/japanese-vcv.js` and is used for local source-WAV preview alias selection. Alternate-alias precedence now follows the upstream `if/else-if` behavior.
+- An initial Japanese CVVC browser adaptation exists at `openutau-browser/japanese-cvvc.js`. It implements phoneme/alias decisions and VC transition selection, with tick conversion injected by the caller. It is loaded by the app but is not yet connected to note playback/rendering.
+- VCV/CVVC Node regression tests are configured in GitHub Actions. The latest workflow result has not yet been confirmed; do not describe these additions as passing until CI reports success.
 - The browser currently has a Worldline WASM smoke test.
 - `scripts/worldline-wasm-api.cpp` currently exports only a basic F0-median pitch-shift primitive. It is not a UTAU resampler and does not load oto.ini or a voicebank.
 - `engine-dotnet/service/HeadlessOpenUtauHost.cs` hosts OpenUtau on the server. It is not a browser engine and must not be treated as the target runtime.
