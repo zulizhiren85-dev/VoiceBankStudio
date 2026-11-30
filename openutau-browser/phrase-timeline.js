@@ -32,7 +32,7 @@
    return {
     offsetSamples:Math.max(0,Math.round((item.startMs-originMs)*rate/1000)),
     durationMs:safeEnd-item.startMs,
-    fadeInMs:index===0?Math.min(8,safeEnd-item.startMs):Math.max(0,raw[index-1].overlap),
+    fadeInMs:index===0?Math.min(8,safeEnd-item.startMs):(Math.abs(item.noteStart-raw[index-1].noteEnd)<=50?Math.min(raw[index-1].overlap,Math.max(0,raw[index-1].noteEnd-raw[index-1].noteStart)*.25):Math.min(8,safeEnd-item.startMs)),
     fadeOutMs:overlapMs||Math.min(8,safeEnd-item.startMs),
     overlapMs
    };
