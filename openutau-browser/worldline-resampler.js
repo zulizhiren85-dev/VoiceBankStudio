@@ -51,7 +51,9 @@
     if (!dsp || typeof dsp.analyze !== "function" || typeof dsp.synthesize !== "function") {
       throw new TypeError("Worldline DSP adapter is required.");
     }
-    if (item.tempo <= 0 || item.durRequired <= 0 || item.tone < 0) {
+    if (!Number.isFinite(Number(item.tempo)) || Number(item.tempo) <= 0 ||
+        !Number.isFinite(Number(item.durRequired)) || Number(item.durRequired) <= 0 ||
+        !Number.isFinite(Number(item.tone)) || !Number.isFinite(Number(item.velocity ?? 100))) {
       throw new RangeError("Invalid Worldline resampler timing or pitch.");
     }
     const features = await dsp.analyze(samples, {
@@ -87,9 +89,9 @@
     const dstFrames = Math.ceil(Number(item.durRequired) / frameMs);
     if (dstFrames <= 0 || dstFrames > 60000) throw new RangeError("Worldline output duration is out of range.");
     const srcLengthMs = srcFrames * frameMs - offsetFracMs;
-    const velocity = clamp(Number(item.velocity ?? 100), 1, 200);
+    const velocity = Number(item.velocity ?? 100);
     const consonantSpeed = Math.pow(0.5, 1 - velocity / 100);
-    const srcConsonantMs = Math.max(0, Number(item.consonant || 0));
+    const srcConsonantMs = Number(item.consonant || 0);
     const srcVowelMs = srcLengthMs - srcConsonantMs;
     const dstLengthMs = dstFrames * frameMs;
     const dstConsonantMs = srcConsonantMs / consonantSpeed;
