@@ -306,6 +306,8 @@ test("local singing clearly blocks CVVC until sequence phonemizing is ported", a
   const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
   await page.locator("#vbZip").setInputFiles(zipPath);
   await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
+  await page.locator("#diagnostics summary").click();
+  await page.locator("#inspectVoicebank").click();
   await page.locator("#phonemizer").selectOption("ja-cvvc");
   await page.locator("#confirmVoicePlay").check();
   await page.locator("#voicePlay").click();
