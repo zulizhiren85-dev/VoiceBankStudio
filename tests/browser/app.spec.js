@@ -255,6 +255,24 @@ test("video URL registration validates service and enables preview", async ({ pa
 
 
 
+test("note-edge envelope reaches exact silence without a hard cutoff", async ({ page }) => {
+  const values = await page.evaluate(() => {
+    const envelope = window.VoiceBankStudioVoicebank.noteEdgeEnvelope;
+    return {
+      start: envelope(0, 100, 12, 25),
+      middle: envelope(50, 100, 12, 25),
+      end: envelope(99, 100, 12, 25),
+      shortStart: envelope(0, 3, 2, 2),
+      shortEnd: envelope(2, 3, 2, 2),
+    };
+  });
+  expect(values.start).toBe(0);
+  expect(values.middle).toBe(1);
+  expect(values.end).toBe(0);
+  expect(values.shortStart).toBe(0);
+  expect(values.shortEnd).toBe(0);
+});
+
 test("local singing renders a VCV note to WAV without uploading the voicebank", async ({ page }) => {
   const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
   const serverRequests = [];
