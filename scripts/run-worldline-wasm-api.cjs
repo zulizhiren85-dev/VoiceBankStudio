@@ -108,6 +108,34 @@ async function main() {
         throw new Error("WORLD analysis/synthesis check failed: peak=" +
           synthPeak.toFixed(6) + " estimatedHz=" + synthHz.toFixed(1));
       }
+      const synthesizeCurves = module.cwrap("vbs_worldline_synthesize_with_curves", "number",
+        ["number", "number", "number", "number", "number", "number", "number", "number",
+         "number", "number", "number", "number", "number"]);
+      const curvePtrs = Array.from({ length: 4 }, () =>
+        module._malloc(analyzedFrames * Float64Array.BYTES_PER_ELEMENT));
+      if (curvePtrs.some(ptr => !ptr)) throw new Error("WORLD curve allocation failed.");
+      try {
+        for (const ptr of curvePtrs) new Float64Array(module.HEAPF64.buffer, ptr, analyzedFrames).fill(0.5);
+        const voicedPtr = curvePtrs[3];
+        new Float64Array(module.HEAPF64.buffer, voicedPtr, analyzedFrames).fill(1.0);
+        const curvedSamples = synthesizeCurves(f0Ptr, analyzedFrames, spPtr, apPtr,
+          curvePtrs[0], curvePtrs[1], curvePtrs[2], curvePtrs[3],
+          fftSize, sampleRate, hop, output2Ptr, output2Capacity);
+        if (curvedSamples <= 0 || curvedSamples > output2Capacity) {
+          throw new Error("Worldline expression-curve synthesis failed: " + curvedSamples);
+        }
+        const curvedPcm = new Float64Array(module.HEAPF64.buffer, output2Ptr, curvedSamples);
+        let curvedPeak = 0;
+        for (const value of curvedPcm) {
+          if (!Number.isFinite(value)) throw new Error("Non-finite expression-curve PCM.");
+          curvedPeak = Math.max(curvedPeak, Math.abs(value));
+        }
+        if (curvedPeak <= 1e-8) throw new Error("Expression-curve synthesis returned silence.");
+        process.stdout.write("WORLDLINE_WASM_CURVES_OK samples=" + curvedSamples +
+          " peak=" + curvedPeak.toFixed(6) + "\\n");
+      } finally {
+        for (const ptr of curvePtrs) module._free(ptr);
+      }
       process.stdout.write("WORLDLINE_WASM_ANALYSIS_SYNTHESIS_OK frames=" + analyzedFrames +
         " samples=" + synthesized + " peak=" + synthPeak.toFixed(6) +
         " estimatedHz=" + synthHz.toFixed(1) + "\\n");
