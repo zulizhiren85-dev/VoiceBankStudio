@@ -26,6 +26,11 @@ function fakeModule() {
         return 2;
       };
       if (name === 'vbs_worldline_synthesis_sample_capacity') return () => 4;
+      if (name === 'vbs_worldline_synthesize_with_curves') return (...args) => {
+        const outputPtr = args[11];
+        new Float64Array(memory, outputPtr, 4).fill(0.75);
+        return 4;
+      };
       if (name === 'vbs_worldline_synthesize') return (...args) => {
         const outputPtr = args[7];
         new Float64Array(memory, outputPtr, 4).fill(0.25);
@@ -57,6 +62,14 @@ test('Worldline DSP adapter copies analysis features and synthesizes PCM', async
   assert.equal(features.aperiodicity.length, 2050);
   const pcm = dsp.synthesize(features);
   assert.deepEqual([...pcm], [0.25, 0.25, 0.25, 0.25]);
+  const curves = {
+    gender: new Float64Array([0.5, 0.5]),
+    tension: new Float64Array([0.5, 0.5]),
+    breathiness: new Float64Array([0.5, 0.5]),
+    voicing: new Float64Array([1, 1])
+  };
+  const curvedPcm = dsp.synthesize(features, curves);
+  assert.deepEqual([...curvedPcm], [0.75, 0.75, 0.75, 0.75]);
   const shifted = dsp.renderPitchShift(samples, 69);
   assert.deepEqual([...shifted], [0.5, 0.5, 0.5, 0.5]);
   delete global.WorldlineApiModule;
