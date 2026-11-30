@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<header><h1>VoiceBankStudio — 曲作成・解析テスト</h1><p>UTAU音源の読み込み・初期歌唱は端末内で行う試作版（歌唱データはサーバーへ送信しません）</p></header>
+<header><h1>VoiceBankStudio — 歌声制作</h1><p>UTAU音源の読み込み・初期歌唱は端末内で行う試作版（歌唱データはサーバーへ送信しません）</p></header>
 <main class="wrap">
 <section class="panel"><h2>曲の基本設定</h2><div class="settings">
 <label>BPM<input id="bpm" type="number" min="40" max="240" value="120"></label>
@@ -31,13 +31,9 @@
 <div class="toolbar" style="margin-top:12px"><button class="primary" id="add">＋ 音符を追加</button></div>
 <p class="small">音程は C4、D#4、F♯3 など。拍数は 0.25〜8。開始拍を変えると休符を作れます。歌詞の句読点・文節と休符をもとに、音のつなぎ／切りを自動調整します。重ねた音符は現在未対応です。歌詞の表記は「は」のまま、助詞の「は」は「わ」、「を」は「お」、「へ」は「え」として歌います（単語中の「は」は変換しません）。</p>
 </details></section>
-<section class="panel"><h2>② 音源を読み込んで解析する</h2><p class="muted">WAVなどの音声を端末内で簡易解析できます。端末内解析は通信なし。サーバー解析を使う場合のみ、確認後に音源を送信します（100MB以下・10分以内）。</p>
-<div class="toolbar"><label for="audioFile">音源ファイル（複数選択可）</label><input id="audioFile" type="file" multiple accept=".wav,.wave,.mp3,.flac,.m4a,.aac,.aiff,.aif,.ogg,.opus,.wma,audio/*" aria-label="音源ファイルを複数選択" style="display:block;width:100%;min-height:52px;padding:10px"><button id="checkAudio" type="button">選択状態を確認</button><button id="loadAudio" type="button">先頭の音源を読み込む</button><button id="analyze" disabled>端末内で簡易解析（通信なし）</button><button id="serverAnalyze" disabled>サーバー解析（通信あり）</button><button id="serverAnalyzeBatch" type="button" disabled>複数音源をまとめて解析</button></div>
-<div id="batchInfo" class="muted" style="margin-top:8px">複数ファイルを選ぶと、ここに一覧が表示されます。</div><div id="batchResults" class="status" style="margin-top:8px" aria-live="polite"></div>
-<div id="fileInfo" class="muted" style="margin-top:8px">まだ音源は選択されていません。</div><canvas id="wave" width="900" height="84"></canvas><audio id="audio" controls class="hidden"></audio>
-<div id="analysis" class="status" style="margin-top:10px">解析結果はここに表示されます。まずは音源を読み込んでください。</div><div class="toolbar" style="margin-top:8px"><button id="analysisToSong" disabled>解析結果からメロディを作る</button></div><p class="small">ベータ版：音程・Peak・RMS・テンポを簡易推定します。端末内解析は通信しません。サーバー解析は別途アップロード確認が必要です。</p></section>
 
-<section class="panel" id="voicebankCreate"><h2>③ 原音作成ベータ 0.1</h2>
+
+<section class="panel" id="voicebankCreate"><h2>② 原音作成ベータ 0.1</h2>
 <p class="muted">iPadのマイクで録音、または既存の録音WAVを読み込み、原音ファイルとoto.iniの基本行を作成します。録音データはこの端末内で処理します。現段階は単独音の録音・手動原音設定が中心で、自動oto推定・連続音リスト録音・ZIP一括出力は未実装です。</p>
 <div class="toolbar"><label>エイリアス<input id="vbCreateAlias" type="text" maxlength="80" value="あ" placeholder="例：あ / a か"></label><label>WAVファイル名<input id="vbCreateFilename" type="text" maxlength="100" value="あ.wav"></label></div>
 <div class="toolbar"><button id="vbCreateRecord" type="button">● 録音開始</button><button id="vbCreateStop" type="button" disabled>■ 録音停止</button><label class="filebtn">録音済み音声を読み込む<input id="vbCreateImport" type="file" accept=".wav,.wave,audio/*" class="hidden"></label></div>
@@ -54,9 +50,9 @@
 <div id="vbCreateList" class="status" style="margin-top:8px" aria-live="polite">登録した原音はここに表示されます。</div>
 <p class="small">oto.iniの並びは「ファイル名=エイリアス,オフセット,固定範囲,右ブランク,先行発声,オーバーラップ」です。値はミリ秒。数値は手動調整が必要です。原音リストは現在ページ内だけに一時保持されるため、再読み込み前にWAVとoto.iniを保存してください。OpenUtauで読み込んで発音確認する工程は今後追加します。</p>
 </section>
-<section class="panel"><h2>④ プロジェクト保存・読み込み</h2><div class="toolbar"><button class="primary" id="save">プロジェクトを保存</button><label class="filebtn">プロジェクトを読み込む<input id="load" type="file" accept=".json,application/json" class="hidden"></label></div><p class="small">音符・BPM・拍子をJSON形式で保存します。音声ファイル自体は含みません。</p><div id="msg" class="muted" aria-live="polite"></div></section>
+<section class="panel"><h2>③ プロジェクト保存・読み込み</h2><div class="toolbar"><button class="primary" id="save">プロジェクトを保存</button><label class="filebtn">プロジェクトを読み込む<input id="load" type="file" accept=".json,application/json" class="hidden"></label></div><p class="small">音符・BPM・拍子をJSON形式で保存します。音声ファイル自体は含みません。</p><div id="msg" class="muted" aria-live="polite"></div></section>
 
-<section class="panel" id="voicebankBeta"><h2>⑤ UTAU音源ベータ 0.1</h2>
+<section class="panel" id="voicebankBeta"><h2>④ UTAU音源ベータ 0.1</h2>
 <p class="muted">ZIPまたは音源フォルダを選択。oto.ini・prefix.mapを端末内で解析し、エイリアスと原音設定を表示してWAVを個別試聴します。初期版のVCV/CV歌唱も端末内のWeb Worker・WASMで処理します。音源ZIPや歌声データをサーバーへ送信しません。</p>
 <div class="toolbar"><label class="filebtn">ZIP音源を読み込む<input id="vbZip" type="file" accept=".zip,application/zip" class="hidden"></label><label class="filebtn">音源フォルダを読み込む<input id="vbFolder" type="file" webkitdirectory directory multiple class="hidden"></label><button id="vbClear" type="button">読み込み解除</button></div>
 <div id="vbSummary" class="muted" style="margin-top:10px">音源はまだ読み込まれていません。</div><div id="vbStatus" class="status" style="margin-top:8px">ZIPまたはフォルダを選択してください。</div><audio id="vbAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><div id="vbRows" class="vb-list"></div>
@@ -104,7 +100,7 @@ const twinkleLines=[
  [['F4','お'],['F4','そ'],['E4','ら'],['E4','の'],['D4','ほ'],['D4','し'],['C4','よ']]
 ];
 const seed=twinkleLines.flatMap((line,lineIndex)=>line.map(([pitch,lyric],i)=>[pitch,lyric,(i===6?2:1),lineIndex*8+i]));
-let notes=seed.map((n,i)=>({id:i+1,pitch:n[0],lyric:n[1],beats:n[2],start:n[3],cutBefore:i>0&&i%7===0})),nextId=43,ctx=null,active=[],decoded=null,objectURL=null,lastAnalysisFrames=[],lastAnalysisTempo=null;
+let notes=seed.map((n,i)=>({id:i+1,pitch:n[0],lyric:n[1],beats:n[2],start:n[3],cutBefore:i>0&&i%7===0})),nextId=43,ctx=null,active=[];
 let renderedAudio=null,renderedAudioUrl=null;
 function invalidateRenderedAudio(){if(renderedAudio){renderedAudio.pause();renderedAudio.removeAttribute('src');renderedAudio.load();renderedAudio=null;}if(renderedAudioUrl){URL.revokeObjectURL(renderedAudioUrl);renderedAudioUrl=null;}updateRenderButtons();}
 function render(){invalidateRenderedAudio();const root=$('notes');root.innerHTML='';notes.sort((a,b)=>a.start-b.start).forEach(n=>{const row=document.createElement('div');row.className='note';[['pitch',n.pitch,'text'],['lyric',n.lyric,'text'],['beats',n.beats,'number'],['start',n.start,'number']].forEach(([key,val,type])=>{const inp=document.createElement('input');inp.type=type;inp.value=val;inp.setAttribute('aria-label',key);if(key==='beats'){inp.min='.25';inp.max='8';inp.step='.25'}if(key==='start'){inp.min='0';inp.step='.25'}inp.addEventListener('change',()=>{const previous=n[key],next=type==='number'?Number(inp.value):inp.value;if(type==='number'&&!Number.isFinite(next)){inp.value=previous;return;}if(key==='beats'&&(next<.25||next>8)){inp.value=previous;return;}if(key==='start'&&next<0){inp.value=previous;return;}n[key]=next;invalidateRenderedAudio();if(key==='pitch')inp.value=n.pitch;});row.append(inp)});const del=document.createElement('button');del.textContent='×';del.title='この音符を削除';del.onclick=()=>{notes=notes.filter(x=>x.id!==n.id);render()};row.append(del);root.append(row)})}
@@ -146,152 +142,6 @@ $('reset').onclick=()=>{notes=seed.map((n,i)=>({id:i+1,pitch:n[0],lyric:n[1],bea
 $('save').onclick=()=>{const data={app:'VoiceBankStudio',version:1,bpm:Number($('bpm').value),meter:$('meter').value,keyShift:Number($('keyShift').value)||0,notes};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});download(blob,'VoiceBankStudio-project.json');$('msg').textContent='プロジェクトを保存しました。'};
 function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 $('load').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.notes))throw Error('notes');notes=d.notes.map((n,i)=>({id:Number(n.id)||i+1,pitch:String(n.pitch||'C4'),lyric:String(n.lyric||''),beats:Number(n.beats)||1,start:Number(n.start)||0,cutBefore:false}));nextId=Math.max(0,...notes.map(n=>n.id))+1;$('bpm').value=d.bpm||120;$('meter').value=d.meter||'4/4';$('keyShift').value=String(Math.max(-6,Math.min(6,Number(d.keyShift)||0)));render();$('msg').textContent='プロジェクトを読み込みました。'}catch(err){$('msg').textContent='読み込めませんでした。VoiceBankStudioで保存したJSONか確認してください。'}e.target.value=''};
-const audioPicker=$('audioFile');
-const ANALYSIS_API='https://voicebankstudio-analysis-zulizhiren85.onrender.com';
-let uploadInProgress=false;
-async function uploadAudioFile(f,ask=true,onComplete=null){
-  if(!f){$('analysis').textContent='ファイルが選択されていません。';if(onComplete)onComplete({ok:false,error:'ファイルが選択されていません。'});return}
-  if(!/\.(wav|wave|mp3|flac|m4a|aac|aiff|aif|ogg|opus|wma)$/i.test(f.name)){$('analysis').textContent='対応形式は WAV / MP3 / FLAC / M4A / AAC / AIFF / OGG / OPUS / WMA です。';if(onComplete)onComplete({ok:false,error:'対応していない形式です。'});return}
-  if(f.size>100*1024*1024){$('analysis').textContent='サーバーへ送れる音源は100MB以下です。';if(onComplete)onComplete({ok:false,error:'100MBを超えています。'});return}
-  if(f.size===0){$('analysis').textContent='ファイルサイズが0バイトです。別のファイルを選んでください。';if(onComplete)onComplete({ok:false,error:'ファイルサイズが0バイトです。'});return}
-  if(uploadInProgress){if(onComplete)onComplete({ok:false,error:'別の解析が実行中です。'});return}
-  if(ask&&!window.confirm('選択した音源を解析サーバーへ送信します。通信量が発生します。音源は解析後にサーバーの一時ファイルから削除されます。送信しますか？'))return;
-  uploadInProgress=true;
-  const btn=$('serverAnalyze');btn.disabled=true;
-  $('fileInfo').textContent='選択済み: '+f.name+' / '+(f.size/1024/1024).toFixed(1)+' MB';
-  $('analysis').textContent='サーバーへ接続しています…';
-  const data=new FormData();
-  // Work around iPadOS Safari disk-backed File upload issue by sending a sliced Blob.
-  const safeBlob=f.slice(0,f.size,f.type||'application/octet-stream');
-  data.append('file',safeBlob,f.name);
-  const xhr=new XMLHttpRequest();xhr.open('POST',ANALYSIS_API+'/analyze');xhr.timeout=600000;
-  xhr.upload.onprogress=e=>{if(e.lengthComputable)$('analysis').textContent='サーバーへ送信中… '+Math.round(e.loaded/e.total*100)+'%';};
-  xhr.onload=()=>{
-    try{
-      const r=JSON.parse(xhr.responseText||'{}');
-      if(xhr.status<200||xhr.status>=300)throw new Error(r.detail||('HTTP '+xhr.status));
-      const frames=(r.pitch_frames||[]).filter(x=>x.note);lastAnalysisFrames=frames.map(x=>({time_seconds:Number(x.time_seconds)||0,note:String(x.note)}));lastAnalysisTempo=Number(r.tempo_bpm)||null;$('analysisToSong').disabled=!lastAnalysisFrames.length;
-      const noteSummary=frames.slice(0,24).map(x=>x.time_seconds+'秒: '+x.note).join(' / ')||'有声音程を検出できませんでした';
-      $('analysis').textContent='サーバー解析完了！\n長さ: '+r.duration_seconds+'秒\nサンプルレート: '+r.sample_rate+' Hz / '+r.channels+'ch\n推定BPM: '+(r.tempo_bpm||'未検出')+'（信頼度 '+r.tempo_confidence+'）\nPeak: '+r.peak+' / RMS: '+r.rms+'\n音程検出: '+(r.pitch_detected_frame_count||0)+' / '+(r.pitch_frame_count||0)+' 点\n音程サンプル: '+noteSummary+'\n\n'+r.analysis_note+'\n\nサーバー上の一時ファイルは処理終了後に削除されます。';
-      $('fileInfo').textContent=f.name+' / サーバー解析済み';
-      if(onComplete)onComplete({ok:true,result:r});
-    }catch(err){$('analysis').textContent='サーバー解析エラー: '+(err.message||String(err))+'。別の対応形式の音源でも試せます。';if(onComplete)onComplete({ok:false,error:err.message||String(err)});}
-    uploadInProgress=false;btn.disabled=false;
-  };
-  xhr.onerror=()=>{$('analysis').textContent='サーバーに接続できませんでした。通信環境またはサーバーの状態を確認してください。';if(onComplete)onComplete({ok:false,error:'サーバーに接続できませんでした。'});uploadInProgress=false;btn.disabled=false};
-  xhr.ontimeout=()=>{$('analysis').textContent='送信がタイムアウトしました。100MB以下・10分以内の対応音源で再度お試しください。';if(onComplete)onComplete({ok:false,error:'送信がタイムアウトしました。'});uploadInProgress=false;btn.disabled=false};
-  xhr.send(data);
-}
-$('serverAnalyze').addEventListener('click',()=>{const f=audioPicker.files&&audioPicker.files[0];uploadAudioFile(f,true)});
-function selectedAudioFiles(){return Array.from(audioPicker.files||[])}
-function refreshBatchPicker(){
- const files=selectedAudioFiles(),list=$('batchInfo'),btn=$('serverAnalyzeBatch');
- btn.disabled=!files.length;
- if(!files.length){list.textContent='複数ファイルを選ぶと、ここに一覧が表示されます。';return}
- const total=files.reduce((n,f)=>n+f.size,0);
- list.textContent='選択数：'+files.length+'件 / 合計 '+(total/1024/1024).toFixed(1)+' MB\n'+files.map((f,i)=>(i+1)+'. '+f.name+' / '+(f.size/1024/1024).toFixed(1)+' MB').join('\n')+'\n※複数解析は1ファイルずつ順番に送信します。通信量にご注意ください。';
- $('serverAnalyze').disabled=false;
-}
-audioPicker.addEventListener('change',refreshBatchPicker);
-$('serverAnalyzeBatch').addEventListener('click',async()=>{
- const files=selectedAudioFiles();
- if(!files.length)return;
- if(files.length>10){$('batchResults').textContent='一度に解析できるのは10ファイルまでです。ファイルを分けて選択してください。';return}
- const total=files.reduce((n,f)=>n+f.size,0);
- if(!window.confirm(files.length+'個の音源を1つずつサーバーへ送信します。合計 '+(total/1024/1024).toFixed(1)+' MB です。通信量が発生します。各ファイルは100MB以下・10分以内である必要があります。続けますか？'))return;
- const batchBtn=$('serverAnalyzeBatch'),singleBtn=$('serverAnalyze');
- batchBtn.disabled=true;singleBtn.disabled=true;
- const summaries=[];
- $('batchResults').textContent='複数音源の解析を開始します…';
- for(let i=0;i<files.length;i++){
-   const f=files[i];
-   $('batchResults').textContent='解析中 '+(i+1)+' / '+files.length+'：'+f.name+'\n'+summaries.join('\n');
-   const outcome=await new Promise(resolve=>uploadAudioFile(f,false,resolve));
-   if(outcome.ok){
-     const r=outcome.result;
-     const pitch=(r.pitch_frames||[]).filter(x=>x.note).slice(0,8).map(x=>x.note).join(', ')||'音程未検出';
-     summaries.push('✓ '+f.name+' — '+r.duration_seconds+'秒 / BPM '+(r.tempo_bpm||'未検出')+' / Peak '+r.peak+' / RMS '+r.rms+' / 音程 '+pitch);
-   }else summaries.push('× '+f.name+' — '+outcome.error);
-   $('batchResults').textContent='進捗 '+(i+1)+' / '+files.length+'\n'+summaries.join('\n');
- }
- $('batchResults').textContent='複数音源の解析が完了しました。\n'+summaries.join('\n')+'\n\n各ファイルの詳しい音程データは、個別に選択して解析すると確認できます。';
- batchBtn.disabled=false;singleBtn.disabled=false;
-});
-
-$('checkAudio').onclick=()=>{const ok=syncAudioPicker();if(!ok){$('fileInfo').textContent='iPadからファイル情報が届いていません。ファイル選択ボタンからWAVを選び直してください。';$('analysis').textContent='確認結果：audioFile.files が空です。';}else{$('analysis').textContent='確認結果：ファイル情報を受け取りました。送信または読み込みができます。';}};
-$('loadAudio').onclick=()=>{const f=(audioPicker.files&&audioPicker.files.length)?audioPicker.files[0]:null;$('fileInfo').textContent='読み込みボタンを押しました。ファイルを確認しています…';if(!f){$('fileInfo').textContent='ファイルがまだ渡されていません。上のファイル欄から選び直してください。';$('analysis').textContent='ファイル選択情報が見つかりません。';return}$('analysis').textContent='読み込み処理を開始しました: '+f.name;handleAudioSelection(f).catch(err=>{$('analysis').textContent='読み込み処理エラー: '+(err&&err.message?err.message:String(err));});};
-function syncAudioPicker(){const f=audioPicker.files&&audioPicker.files.length?audioPicker.files[0]:null;if(!f)return false;$('fileInfo').textContent='選択済み: '+f.name+' / '+(f.size/1024/1024).toFixed(1)+' MB。「選択した音源を読み込む」または「サーバーへ送って解析」を押してください。';$('analysis').textContent='ファイルを選択しました。';$('serverAnalyze').disabled=false;return true}
-audioPicker.addEventListener('change',(event)=>{
-  const selected=event.currentTarget.files && event.currentTarget.files.length ? event.currentTarget.files[0] : null;
-  if(!selected){
-    $('fileInfo').textContent='ファイルが選択されていません。';
-    $('analysis').textContent='確認待ち：ファイルが選択されていません。';
-    return;
-  }
-  $('fileInfo').textContent='選択確認OK: '+selected.name+' / '+selected.size.toLocaleString()+' bytes / '+(selected.type||'形式情報なし');
-  $('analysis').textContent='段階1/4 成功：ファイル情報を取得しました。次に「選択した音源を読み込む」を押すと、本体データを確認します。';
-  $('serverAnalyze').disabled=false;
-});
-// iPad Safariではファイル選択画面から戻った直後に反映が遅れる場合があるため再確認
-window.addEventListener('focus',()=>{setTimeout(syncAudioPicker,300)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(syncAudioPicker,300)});
-async function handleAudioSelection(f){
-  if(!f)return;
-  decoded=null;
-  $('analyze').disabled=true;
-  $('fileInfo').textContent='段階1/4：ファイル情報を確認中…';
-  $('analysis').textContent='ファイル名・容量・形式を確認しています。';
-  try{
-    if(!f.size)throw Error('ファイルサイズが0バイトです');
-    $('fileInfo').textContent='段階1/4 成功：'+f.name+' / '+f.size.toLocaleString()+' bytes / '+(f.type||'形式情報なし');
-    $('analysis').textContent='段階2/4：ファイル本体を読み取り中…';
-    const raw=await f.arrayBuffer();
-    if(raw.byteLength!==f.size)throw Error('読み取りサイズが一致しません（選択情報 '+f.size+' bytes / 実データ '+raw.byteLength+' bytes）');
-    if(raw.byteLength<16)throw Error('読み取ったデータが短すぎます（'+raw.byteLength+' bytes）');
-    $('fileInfo').textContent='段階2/4 成功：本体データ '+raw.byteLength.toLocaleString()+' bytes を読み取りました';
-    $('analysis').textContent='段階3/4：ファイル内部の形式情報を確認中…';
-    const head=new Uint8Array(raw,0,Math.min(12,raw.byteLength));
-    const signature=Array.from(head).map(v=>v.toString(16).padStart(2,'0')).join(' ');
-    const ascii=String.fromCharCode(...head).replace(/[^\x20-\x7e]/g,'.');
-    const isWave=ascii.startsWith('RIFF')||ascii.startsWith('RF64')||ascii.startsWith('RIFX');
-    $('fileInfo').textContent='段階3/4：先頭データ '+signature;
-    if((f.name.toLowerCase().endsWith('.wav')||f.name.toLowerCase().endsWith('.wave'))&&!isWave)throw Error('WAVの拡張子ですが、内部ヘッダーがWAV形式ではありません（先頭: '+ascii+'）');
-    $('analysis').textContent='段階3/4 成功：ファイル本体を確認しました。音声デコードを開始します。';
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)throw Error('このブラウザでは音声解析機能を利用できません');
-    ctx=ctx||new AC();
-    if(ctx.state==='suspended'){try{await ctx.resume()}catch(resumeError){}}
-    if(objectURL)URL.revokeObjectURL(objectURL);
-    objectURL=URL.createObjectURL(f);
-    const audio=$('audio');
-    audio.src=objectURL;
-    audio.classList.remove('hidden');
-    audio.load();
-    decoded=await ctx.decodeAudioData(raw.slice(0));
-    $('fileInfo').textContent='段階4/4 成功：'+f.name+' / '+decoded.duration.toFixed(2)+'秒 / '+decoded.sampleRate+' Hz / '+decoded.numberOfChannels+'ch';
-    $('analyze').disabled=false;
-    drawWave(decoded);
-    $('analysis').textContent='読み込み完了：ファイル本体の読み取りと音声デコードの両方に成功しました。簡易解析を実行できます。';
-  }catch(err){
-    decoded=null;
-    $('analysis').textContent='読み込み停止：'+(err&&err.name?err.name+': ':'')+(err&&err.message?err.message:String(err));
-    $('analyze').disabled=true;
-  }
-}
-function drawWave(b){const c=$('wave'),g=c.getContext('2d'),d=b.getChannelData(0);g.clearRect(0,0,c.width,c.height);g.strokeStyle='#83d6c4';g.beginPath();const step=Math.max(1,Math.floor(d.length/c.width));for(let x=0;x<c.width;x++){let lo=1,hi=-1;for(let j=0;j<step;j++){const v=d[x*step+j]||0;lo=Math.min(lo,v);hi=Math.max(hi,v)}g.moveTo(x,(1+lo)*c.height/2);g.lineTo(x,(1+hi)*c.height/2)}g.stroke()}
-function detectPitch(data,sr){let x=data,mean=0;for(let i=0;i<x.length;i++)mean+=x[i];mean/=x.length;let rms=0;for(let i=0;i<x.length;i++){x[i]-=mean;rms+=x[i]*x[i]}rms=Math.sqrt(rms/x.length);if(rms<.012)return null;let best=-1,bestCorr=0,previousCorr=-1,previousLag=-1;const min=Math.floor(sr/1000),max=Math.min(Math.floor(sr/65),x.length-2);for(let lag=min;lag<=max;lag++){let corr=0,energyA=0,energyB=0,n=x.length-lag;for(let i=0;i<n;i++){const a=x[i],b=x[i+lag];corr+=a*b;energyA+=a*a;energyB+=b*b}const norm=Math.sqrt(energyA*energyB);corr=norm>0?corr/norm:0;if(previousLag>0&&previousCorr>=corr&&previousCorr>=.25){best=previousLag;bestCorr=previousCorr;break}previousCorr=corr;previousLag=lag}if(best<1||bestCorr<.25)return null;return {hz:sr/best,confidence:bestCorr}}
-$('analyze').onclick=async()=>{if(!decoded){$('analysis').textContent='先に音源ファイルを読み込んでください。';return}const btn=$('analyze');btn.disabled=true;$('analysis').textContent='解析中です。音源の長さによって少し時間がかかります…';await new Promise(resolve=>setTimeout(resolve,30));try{const channels=Array.from({length:decoded.numberOfChannels},(_,i)=>decoded.getChannelData(i)),sampleCount=channels[0].length,sampleAt=index=>{let sum=0;for(const channel of channels)sum+=channel[index]||0;return sum/channels.length},sr=decoded.sampleRate,duration=decoded.duration;const pitches=[],pitchFrames=[];const stride=4,effectiveRate=sr/stride,frameSize=Math.floor(effectiveRate*.05),count=Math.min(600,Math.max(1,Math.ceil(duration/.1)));let peak=0,levelSum=0,levelCount=0;const levelStride=Math.max(1,Math.floor(sampleCount/250000));for(let i=0;i<sampleCount;i+=levelStride){const v=sampleAt(i);peak=Math.max(peak,Math.abs(v));levelSum+=v*v;levelCount++;}const rms=Math.sqrt(levelSum/Math.max(1,levelCount));for(let k=0;k<count;k++){const t=Math.min(Math.max(0,duration-.05),(k+.5)*duration/count);const pos=Math.floor(t*sr);if(pos+frameSize*stride>=sampleCount)continue;const frame=new Float32Array(frameSize);for(let i=0;i<frameSize;i++)frame[i]=sampleAt(pos+i*stride);const p=detectPitch(frame,effectiveRate);if(p&&p.hz>65&&p.hz<1000){pitches.push(p.hz);const midi=Math.round(69+12*Math.log2(p.hz/440)),names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];pitchFrames.push({time_seconds:t,note:names[(midi%12+12)%12]+(Math.floor(midi/12)-1),frequency_hz:Number(p.hz.toFixed(2)),confidence:Number(p.confidence.toFixed(3))});}}let pitchText='有声音程を十分に検出できませんでした';if(pitches.length){const sorted=pitches.slice().sort((a,b)=>a-b),median=sorted[Math.floor(sorted.length/2)],midi=Math.round(69+12*Math.log2(median/440)),names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];pitchText='代表的な音高：約'+median.toFixed(1)+' Hz（'+names[(midi%12+12)%12]+(Math.floor(midi/12)-1)+'付近）。検出 '+pitches.length+'点'}const hop=Math.max(1,Math.floor(sr*.01)),win=hop,envelope=[];for(let pos=0;pos+win<=sampleCount;pos+=hop){let sum=0;for(let i=0;i<win;i+=4){const v=sampleAt(pos+i);sum+=v*v}envelope.push(Math.sqrt(sum/Math.max(1,Math.ceil(win/4))))}const onset=[];for(let i=1;i<envelope.length;i++)onset.push(Math.max(0,envelope[i]-envelope[i-1]));const onsetMean=onset.reduce((sum,value)=>sum+value,0)/Math.max(1,onset.length);for(let i=0;i<onset.length;i++)onset[i]-=onsetMean;const onsetEnergy=onset.reduce((sum,value)=>sum+value*value,0);let bpmText='BPMは未確定（音源の種類によって推定できない場合があります）',detectedBpm=null,tempoConfidence=0;if(onsetEnergy>1e-8){const hopSeconds=hop/sr,minLag=Math.max(1,Math.floor(60/(200*hopSeconds))),maxLag=Math.min(Math.floor(onset.length/2),Math.ceil(60/(60*hopSeconds)));let bestLag=0,bestScore=0;for(let lag=minLag;lag<=maxLag;lag++){let score=0;for(let i=0;i<onset.length-lag;i++)score+=onset[i]*onset[i+lag];if(score>bestScore){bestScore=score;bestLag=lag}}if(bestLag){let bpm=60/(bestLag*hopSeconds);while(bpm<60)bpm*=2;while(bpm>180)bpm/=2;detectedBpm=Math.round(bpm);tempoConfidence=Math.max(0,Math.min(1,bestScore/onsetEnergy));bpmText='リズム候補：約'+detectedBpm+' BPM（信頼度 '+Math.round(tempoConfidence*100)+'%・簡易推定）'}}lastAnalysisFrames=pitchFrames;lastAnalysisTempo=detectedBpm;$('analysisToSong').disabled=!pitchFrames.length;const pitchList=pitchFrames.slice(0,24).map(x=>x.time_seconds.toFixed(2)+'秒 '+x.note+' ('+Math.round(x.confidence*100)+'%)').join(' / ');$('analysis').textContent='解析ベータ完了（端末内処理・通信なし）\n長さ：'+duration.toFixed(2)+'秒\nPeak：'+peak.toFixed(3)+' / RMS：'+rms.toFixed(3)+'\n'+pitchText+'\n'+bpmText+'\n音程サンプル：'+(pitchList||'なし')+'\n検出点数：'+pitchFrames.length+'点 / 音程サンプル最大600点（長尺は間隔を自動調整）\n入力チャンネル：'+channels.length+'ch（全チャンネルをモノラル化して解析）\n\n解析結果は目安です。単音程の簡易推定のため、伴奏・和音・息成分では誤判定します。歌詞認識・ボーカル分離は未対応です。';}catch(err){$('analysis').textContent='解析中にエラーが発生しました：'+(err&&err.message?err.message:'不明なエラー')+'\n音源を短くするか、対応形式の音源で再度お試しください。'}finally{btn.disabled=false}};
-
-function importAnalysisToSong(){
- const frames=lastAnalysisFrames.filter(x=>Number.isFinite(x.time_seconds)&&x.note).sort((a,b)=>a.time_seconds-b.time_seconds);
- if(!frames.length){$('msg').textContent='先に音源を解析してください。音程を検出できなかった場合は取り込めません。';return}
- if(lastAnalysisTempo&&lastAnalysisTempo>=40&&lastAnalysisTempo<=240)$('bpm').value=lastAnalysisTempo;
- const bpm=Math.max(40,Math.min(240,Number($('bpm').value)||120)),unit=60/bpm,groups=[];
- for(const f of frames){const prev=groups[groups.length-1];if(prev&&prev.pitch===f.note&&f.time_seconds-prev.lastTime<.55){prev.lastTime=f.time_seconds;prev.count++;}else groups.push({pitch:f.note,time:f.time_seconds,lastTime:f.time_seconds,count:1});}
- notes=groups.map((g,i)=>{const start=Math.round(g.time/unit*4)/4,next=groups[i+1],end=next?Math.round(next.time/unit*4)/4:start+.5;return{id:nextId++,pitch:g.pitch,lyric:'あ',beats:Math.max(.25,Math.min(4,end-start)),start:Math.max(0,start)};});
- render();$('msg').textContent='解析結果から '+notes.length+' 音の仮メロディを作りました。音程・歌詞・長さを確認して調整してください。';
-}
-$('analysisToSong').addEventListener('click',importAnalysisToSong);
 const OPENUTAU_ENGINE_API = "https://voicebankstudio-openutau-engine-539e.onrender.com";
 
 $('engineStatusCheck').addEventListener('click',async()=>{
