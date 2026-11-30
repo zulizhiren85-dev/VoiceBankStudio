@@ -6,7 +6,14 @@ importScripts("../assets/worldline/worldline_wasm_api_binary.js", "worldline-dsp
 
 let adapterPromise = null;
 function getAdapter() {
-  if (!adapterPromise) adapterPromise = VBSWorldlineDSP.create();
+  if (!adapterPromise) {
+    // importScripts() does not reliably populate Emscripten's scriptDirectory.
+    // Resolve the companion .wasm from the worker URL explicitly; otherwise
+    // Safari may request /worldline_wasm_api_binary.wasm at the site root and
+    // receive the app's HTML fallback instead of the binary module.
+    const locateFile = path => new URL("../assets/worldline/" + path, self.location.href).toString();
+    adapterPromise = VBSWorldlineDSP.create({ locateFile });
+  }
   return adapterPromise;
 }
 self.addEventListener("message", async event => {
