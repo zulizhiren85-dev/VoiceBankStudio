@@ -54,7 +54,7 @@ Important gaps:
 - `engine-dotnet/service/HeadlessOpenUtauHost.cs` is a server-side host, not an iPad engine. Do not treat it as portable to Safari.
 - OpenUtau Core has desktop-oriented dependencies and process/filesystem assumptions. The full Core project must not be blindly compiled for the browser.
 - `OpenUtau.Core/Render/Worldline.cs` uses native P/Invoke. Safari cannot load the desktop native library; these calls need a browser WASM adapter.
-- `scripts/worldline-wasm-api.cpp` now exposes upstream Worldline F0/spectral analysis and WORLD synthesis through a caller-owned-buffer C ABI, alongside the earlier pitch-shift primitive. A GitHub Actions build/test is pending for the expanded API. These DSP primitives are still not the full UTAU resampler or a complete OpenUtau phrase renderer.
+- `scripts/worldline-wasm-api.cpp` exposes upstream Worldline F0/spectral analysis, WORLD synthesis and expression-curve synthesis through a caller-owned-buffer C ABI. The pinned Emscripten build, 440 Hz analysis/synthesis check and expression-curve check passed in GitHub Actions; the generated JS/WASM bundle is published under `assets/worldline/`. This is a verified DSP foundation, not a full phrase renderer.
 - The existing smoke WASM checks basic WORLD analysis/synthesis. Passing it does not prove voicebank-based singing.
 - External Windows UTAU resampler/wavtool executables cannot run in Safari's sandbox. Support them only if a portable WASM/JS implementation and redistribution rights are established.
 
@@ -117,10 +117,11 @@ No milestone is complete merely because a WASM smoke test passes. Real voicebank
 - Browser-side ZIP/oto parsing and IndexedDB archive persistence exist.
 - A JavaScript adaptation of OpenUtau Japanese VCV alias selection is in `openutau-browser/japanese-vcv.js`; it is loaded by the app and used by local source-WAV preview alias selection. Alternate-alias precedence was corrected to match upstream `if/else-if` behavior, with a regression test added.
 - A first JavaScript adaptation of OpenUtau Japanese CVVC phoneme/alias decisions is in `openutau-browser/japanese-cvvc.js`, loaded by the app. It covers initial aliases, wildcard/CV fallback, phonetic hints, VC alias selection, substitutions, oto preutterance/overlap and stretch. Tick conversion is injected by the caller; this module is not yet connected to note playback/rendering.
-- Node unit tests cover the VCV and CVVC adapters. The GitHub Actions workflow is configured to run all `tests/openutau-browser/*.test.cjs`; the newest run has not yet been verified, so do not treat the new CVVC port as validated.
+- Node regression tests for Japanese VCV/CVVC and the Worldline browser adapter/resampler pass in GitHub Actions. The browser adapter and Worker client use transferable typed-array buffers, keeping DSP work off the UI thread.
 - Server-side OpenUtau Core/Builtin tests exist and can serve as compatibility references.
-- A Worldline WASM smoke build and a separate experimental pitch-shift API build exist.
-- Japanese VCV alias selection now has an isolated browser-side implementation and is connected to local source-WAV preview alias selection. This is not yet the complete OpenUtau playback/render pipeline. Full browser phonemizing (including CVVC and complete singer mapping) and voicebank-based singing synthesis are **not yet implemented**.
+- `openutau-browser/worldline-dsp.js`, `worldline-worker.js`, and `worldline-worker-client.js` expose the compiled Worldline APIs to the app and a dedicated Worker.
+- `openutau-browser/worldline-resampler.js` is an initial browser port of the non-HNSEP `Worldline.Resample` / `SynthSegment` path: 44.1 kHz mono input, source F0/spectral analysis, oto offset/cutoff trimming, consonant/vowel time mapping, pitch curve, expression curves, WORLD synthesis, duration trimming and gain. Its unit tests pass with deterministic DSP fixtures.
+- Japanese VCV alias selection is connected to local source-WAV preview selection; CVVC alias/VC selection is implemented and loaded. The Worldline per-phoneme resampler is not yet connected to the app's note/phoneme timing pipeline. Remaining work: map OpenUtau `PhonemeSource`/`RenderPhone` timing and oto preutterance/overlap into resampler items, mix adjacent phonemes/phrases, produce WAV, and compare real voicebank renders against upstream fixtures. No real voicebank has yet been rendered by the browser port.
 - The app UI still contains server-render requests; these must be replaced only after local rendering works. Do not silently leave a remote fallback that uploads user voicebanks.
 - This document is the target architecture, not a claim that the port is finished.
 
