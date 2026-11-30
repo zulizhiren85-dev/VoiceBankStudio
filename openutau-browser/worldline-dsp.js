@@ -40,6 +40,9 @@
       ["number", "number", "number"]);
     const synthesizeCall = module.cwrap("vbs_worldline_synthesize", "number",
       ["number", "number", "number", "number", "number", "number", "number", "number", "number"]);
+    const synthesizeCurvesCall = module.cwrap("vbs_worldline_synthesize_with_curves", "number",
+      ["number", "number", "number", "number", "number", "number", "number", "number",
+       "number", "number", "number", "number", "number"]);
     const pitchShiftCall = module.cwrap("vbs_worldline_render_pitch_shift", "number",
       ["number", "number", "number", "number", "number", "number"]);
 
@@ -101,8 +104,25 @@
         new Float64Array(module.HEAPF64.buffer, f0Ptr, frames).set(features.f0);
         new Float64Array(module.HEAPF64.buffer, spPtr, frames * bins).set(features.spectralEnvelope);
         new Float64Array(module.HEAPF64.buffer, apPtr, frames * bins).set(features.aperiodicity);
-        const rendered = synthesizeCall(f0Ptr, frames, spPtr, apPtr, fftSize,
-          sampleRate, hopSize, outputPtr, capacity);
+        const curveNames = ["gender", "tension", "breathiness", "voicing"];
+        const suppliedCurves = curveNames.map(name => curves[name]);
+        const hasAnyCurve = suppliedCurves.some(value => value !== undefined && value !== null);
+        const hasAllCurves = suppliedCurves.every(value => value instanceof Float64Array && value.length === frames);
+        if (hasAnyCurve && !hasAllCurves) throw new Error("All four Worldline expression curves must match the frame count.");
+        let rendered;
+        if (hasAllCurves) {
+          const curvePtrs = suppliedCurves.map(values => {
+            const ptr = alloc(module, frames * 8, owned);
+            new Float64Array(module.HEAPF64.buffer, ptr, frames).set(values);
+            return ptr;
+          });
+          rendered = synthesizeCurvesCall(f0Ptr, frames, spPtr, apPtr,
+            curvePtrs[0], curvePtrs[1], curvePtrs[2], curvePtrs[3],
+            fftSize, sampleRate, hopSize, outputPtr, capacity);
+        } else {
+          rendered = synthesizeCall(f0Ptr, frames, spPtr, apPtr, fftSize,
+            sampleRate, hopSize, outputPtr, capacity);
+        }
         if (rendered <= 0 || rendered > capacity) {
           throw new Error("Worldline synthesis failed with code " + rendered + ".");
         }
