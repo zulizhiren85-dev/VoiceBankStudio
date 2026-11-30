@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<header><h1>VoiceBankStudio — 曲作成・解析テスト</h1><p>UTAU音源の読み込み・解析・初期歌唱を端末内で行う試作版（音源・歌声はサーバーへ送信しません）</p></header>
+<header><h1>VoiceBankStudio — 曲作成・解析テスト</h1><p>UTAU音源の読み込み・初期歌唱は端末内で行う試作版（歌唱データはサーバーへ送信しません）</p></header>
 <main class="wrap">
 <section class="panel"><h2>曲の基本設定</h2><div class="settings">
 <label>BPM<input id="bpm" type="number" min="40" max="240" value="120"></label>
@@ -343,7 +343,7 @@ async function inspectLoadedVoicebank(){
  const status=$('voicePlayStatus'),api=window.VoiceBankStudioVoicebank;
  if(!api||!api.isReady())throw Error('先に⑤からUTAU音源を読み込んでください。');
  const archive=api.getArchiveFile();
- if(inspectedArchive===archive&&window.voiceBankDetectedPhonemizer)return window.voiceBankDetectedPhonemizer;
+ if(archive&&inspectedArchive===archive&&window.voiceBankDetectedPhonemizer)return window.voiceBankDetectedPhonemizer;
  status.textContent='端末内のoto.iniエイリアスを調べ、発音方式を自動判定しています…';
  const detected=detectLocalPhonemizer(api.getAliases?api.getAliases():[]);
  $('phonemizer').value=detected.mode;
@@ -371,7 +371,7 @@ function updateRenderButtons(){
 confirmVoicePlay.addEventListener('change',()=>{
  const ready=confirmVoicePlay.checked;
  setButtonReady(voicePlayButton,ready);
- voicePlayButton.textContent=ready?'▶ UTAU音源で歌う（押せます）':'UTAU音源で歌う（確認後に有効）';
+ voicePlayButton.textContent=ready?'▶ 端末内で歌わせる（押せます）':'端末内でUTAU音源を歌わせる（確認後に有効）';
  $('voicePlayReadyHint').textContent=ready?'準備完了：歌唱ボタンが押せます。押すと端末内で歌唱を開始します。':'歌唱ボタンは確認チェック後に有効になります。';
 });
 $('playRender').onclick=async()=>{
@@ -452,7 +452,7 @@ function finishVoiceRenderCancellation(reason){
  $('msg').textContent=status.textContent;
  $('cancelVoiceRender').classList.add('hidden');
  confirmVoicePlay.checked=false;setButtonReady($('voicePlay'),false);
- $('voicePlay').textContent='UTAU音源で歌う（確認後に有効）';
+ $('voicePlay').textContent='端末内でUTAU音源を歌わせる（確認後に有効）';
  $('voicePlayReadyHint').textContent='歌唱ボタンは確認チェック後に有効になります。';
  return true;
 }
