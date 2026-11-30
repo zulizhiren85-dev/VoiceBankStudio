@@ -66,13 +66,13 @@
 <p class="muted">ZIPまたは音源フォルダを選択。oto.ini・prefix.mapを端末内で解析し、エイリアスと原音設定を表示してWAVを個別試聴します。初期版のVCV/CV歌唱も端末内のWeb Worker・WASMで処理します。音源ZIPや歌声データをサーバーへ送信しません。</p>
 <div class="toolbar"><label class="filebtn">ZIP音源を読み込む<input id="vbZip" type="file" accept=".zip,application/zip" class="hidden"></label><label class="filebtn">音源フォルダを読み込む<input id="vbFolder" type="file" webkitdirectory directory multiple class="hidden"></label><button id="vbClear" type="button">読み込み解除</button></div>
 <div id="vbSummary" class="muted" style="margin-top:10px">音源はまだ読み込まれていません。</div><div id="vbStatus" class="status" style="margin-top:8px">ZIPまたはフォルダを選択してください。</div><audio id="vbAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><div id="vbRows" class="vb-list"></div>
-<p class="small">初期移植は日本語VCV/CVの単旋律が対象です。oto.ini・prefix.mapを参照して原音を選び、Worldline WASMで音程・長さを加工します。CVVCの連続音素処理、多音符の重なり、ピッチベンド、ビブラート、特殊なresampler設定はまだ未対応です。ZIP・フォルダのどちらも端末内で読み込めます。</p></section>
+<p class="small">初期移植は日本語VCV/CVの単旋律が対象です。oto.ini・prefix.mapを参照して原音を選び、独自処理で音程・長さを加工します。CVVCの連続音素処理、多音符の重なり、ピッチベンド、ビブラート、特殊なresampler設定はまだ未対応です。ZIP・フォルダのどちらも端末内で読み込めます。</p></section>
 <section class="panel" id="diagnostics"><details><summary style="cursor:pointer;color:var(--accent);font-size:15px;padding:4px 0">接続テスト・開発者向け診断を開く</summary>
 <p class="muted">普段の曲作りでは使用しません。接続不良や歌唱エンジンの確認が必要なときだけ開いてください。</p>
-<div class="toolbar"><button id="engineStatusCheck" type="button">歌唱サーバー状態を確認</button><button id="inspectVoicebank" type="button">OpenUtauで音源を確認</button><button id="worldlineWasmTest" type="button">端末内Worldline WASMテスト</button></div>
+<div class="toolbar"><button id="engineStatusCheck" type="button">歌唱サーバー状態を確認</button><button id="inspectVoicebank" type="button">OpenUtauで音源を確認</button><button id="worldlineWasmTest" type="button">端末内独自処理テスト</button></div>
 <div id="engineStatus" class="status" style="margin-top:8px" role="status" aria-live="polite">歌唱サーバーの状態は未確認です。音源ZIPを送る前に接続状態を確認できます。</div>
 <div id="worldlineWasmStatus" class="status" style="margin-top:8px" role="status" aria-live="polite">iPad内でF0解析とWORLD合成を行う基礎テストです。音源ZIPの読み込みは不要です。</div>
-<p class="small">Worldline WASMテストは合成エンジンの端末内動作確認です。UTAU音源の発音・音符処理を含む完全なローカル歌唱とは別のテストです。</p>
+<p class="small">独自処理テストは合成エンジンの端末内動作確認です。UTAU音源の発音・音符処理を含む完全なローカル歌唱とは別のテストです。</p>
 </details></section>
 </main>
 <script>
@@ -506,7 +506,7 @@ $('voicePlay').addEventListener('click',async()=>{
   for(let i=1;i<ordered.length;i++){
    if(ordered[i].start<ordered[i-1].start+ordered[i-1].beats)throw Error('現在は音符の重なりに未対応です。開始拍をずらして単旋律にしてください。');
   }
-  report('端末内で原音を解析し、Worldline WASMで歌声を合成しています…\n音符数：'+songNotes.length+(normalizedLongVowelCount?' / 長音記号を母音に変換：'+normalizedLongVowelCount+'箇所':''));
+  report('端末内で原音を解析し、独自処理で歌声を合成しています…\n音符数：'+songNotes.length+(normalizedLongVowelCount?' / 長音記号を母音に変換：'+normalizedLongVowelCount+'箇所':''));
   const result=await api.playNotes(songNotes,{bpm,volume:Number($('volume').value)||35,transpose});
   if(!result||!(result.samples instanceof Float32Array)||!result.samples.length)throw Error('端末内エンジンから有効な歌声データが返りませんでした。');
   const blob=encodePcm16Wav(result.samples,result.sampleRate||44100);
@@ -533,7 +533,7 @@ $('voicePlay').addEventListener('click',async()=>{
 $('worldlineWasmTest').addEventListener('click',async()=>{
  const btn=$('worldlineWasmTest'),status=$('worldlineWasmStatus');
  btn.disabled=true;
- status.textContent='iPad内でWorldline WASMを起動し、F0解析とWORLD合成を実行しています…';
+ status.textContent='iPad内で独自処理を起動し、F0解析とWORLD合成を実行しています…';
  try{
   if(typeof window.WorldlineModule!=='function')throw Error('WASMモジュールを読み込めません。ページの読み込み完了後に再試行してください。');
   const output=[];
