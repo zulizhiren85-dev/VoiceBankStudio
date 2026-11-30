@@ -151,7 +151,22 @@ $("vbClear").addEventListener("click",async()=>{
  }finally{$("vbClear").disabled=false;}
 });
 
-const decodedCache=new Map();let synthContext=null,synthSources=[];
+const decodedCache=new Map();let synthContext=null,synthSources=[],worldlineClient=null;
+function getWorldlineClient(){
+ if(!window.VBSWorldlineWorkerClient?.WorldlineWorkerClient)throw Error("端末内WASM音声エンジンが読み込まれていません。ページを再読み込みしてください。");
+ if(!worldlineClient)worldlineClient=new window.VBSWorldlineWorkerClient.WorldlineWorkerClient();
+ return worldlineClient;
+}
+function audioBufferToMono44100(buffer){
+ const channels=buffer.numberOfChannels,ratio=buffer.sampleRate/44100,length=Math.max(1,Math.ceil(buffer.length/ratio));
+ const source=Array.from({length:channels},(_,i)=>buffer.getChannelData(i)),mono=new Float32Array(length);
+ for(let i=0;i<length;i++){
+  const pos=i*ratio,lo=Math.min(buffer.length-1,Math.floor(pos)),hi=Math.min(buffer.length-1,lo+1),t=pos-lo;
+  let sum=0;for(let c=0;c<channels;c++)sum+=source[c][lo]*(1-t)+source[c][hi]*t;
+  mono[i]=sum/channels;
+ }
+ return mono;
+}
 function noteHz(p){const m=String(p||"").trim().toUpperCase().match(/^([A-G])([#B]?)(-?\d)$/);if(!m)return 0;const sem={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==="#"?1:m[2]==="B"?-1:0);return 440*Math.pow(2,((Number(m[3])+1)*12+sem-69)/12);}
 function vowelOf(s){
  const t=String(s||"").trim().normalize("NFC").toLowerCase();
@@ -253,6 +268,7 @@ async function playNotes(notes,options={}){
  if(!state.rows.length)throw Error("先にUTAU音源を読み込んでください。");
  if(!Array.isArray(notes)||!notes.length)throw Error("曲に音符がありません。");
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("音声再生に対応していません。");
+ if(!window.VBSOpenUtauWorldline?.resampleWorldline)throw Error("Worldlineリサンプラーが読み込まれていません。");
  synthContext=synthContext||new AC();await synthContext.resume();
  synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];
  const octave=Math.max(-2,Math.min(2,Number(options.octave)||0));
@@ -263,33 +279,60 @@ async function playNotes(notes,options={}){
   const first=start-previousEnd>.05,playPitch=transposePitch(n.pitch),row=chooseRow(n.lyric,first?"":previous,first,playPitch);
   previous=n.lyric;previousEnd=start+beats;
   if(!row||!row.valid){missing.push(String(n.lyric||"（空欄）"));continue;}
-  try{const buffer=await sampleBuffer(row.file);plans.push({n,row,buffer,start,beats,playPitch});}catch(e){missing.push(String(n.lyric||"（WAV読込失敗）"));}
+  try{const buffer=await sampleBuffer(row.file);plans.push({n,row,buffer,start,beats,playPitch});}
+  catch(e){missing.push(String(n.lyric||"（WAV読込失敗）"));}
  }
  if(missing.length)throw Error("対応する原音が見つからない音符があります: "+[...new Set(missing)].slice(0,8).join("、"));
  if(!plans.length)throw Error("再生できる原音がありません。");
- const bpm=Math.max(40,Math.min(240,Number(options.bpm)||120)),unit=60/bpm,volume=Math.max(0,Math.min(100,Number(options.volume??35)))/100*.65,now=synthContext.currentTime+.08;
- const invalidPitch=plans.filter(p=>!noteHz(p.n.pitch)).map(p=>String(p.n.pitch||"（空欄）"));
- if(invalidPitch.length)throw Error("音程の形式を確認してください: "+[...new Set(invalidPitch)].slice(0,8).join("、")+"。例：C4 / D#4 / F#3");
- if(!plans.length)throw Error("再生できる原音がありません。歌詞とoto.iniのエイリアスを確認してください。");
- for(let i=0;i<plans.length;i++){
-  const {n,row,buffer,start,beats,playPitch}=plans[i],next=plans[i+1],hz=noteHz(playPitch);
-  const folderPitch=row.file.split("/").find(part=>/^[A-G](?:#|b)?-?\d$/i.test(part));
-  const root=folderPitch?noteHz(folderPitch):noteHz("C4"),rate=Math.max(.5,Math.min(2.0,hz/(root||noteHz("C4"))));
-  const offset=Math.min(Math.max(0,row.offset/1000),Math.max(0,buffer.duration-.02)),tail=Math.max(0,Math.abs(row.cutoff)/1000),available=Math.max(.02,buffer.duration-offset-tail);
-  // Beta playback is monophonic: do not let preutterance/overlap start the next
-  // pitch early or extend the previous pitch into it. Full UTAU VCV crossfading
-  // needs a resampler/phonemizer and otherwise sounds like simultaneous singers.
-  const noteStart=now+start*unit,startAt=noteStart;
-  const nominalEnd=noteStart+beats*unit,nextStart=next?now+next.start*unit:nominalEnd;
-  const endAt=next?Math.min(nominalEnd,nextStart):nominalEnd;
-  const targetDuration=Math.max(.02,endAt-startAt),sourceDuration=Math.min(available,targetDuration*rate);
-  const actualEnd=startAt+sourceDuration/rate,fadeIn=Math.min(.025,targetDuration*.12),fadeOut=Math.min(.045,targetDuration*.2);
-  const source=synthContext.createBufferSource(),gain=synthContext.createGain();source.buffer=buffer;source.playbackRate.setValueAtTime(rate,startAt);
-  gain.gain.setValueAtTime(0,startAt);gain.gain.linearRampToValueAtTime(volume,startAt+fadeIn);
-  gain.gain.setValueAtTime(volume,Math.max(startAt+fadeIn,actualEnd-fadeOut));gain.gain.linearRampToValueAtTime(0,actualEnd);
-  source.connect(gain).connect(synthContext.destination);source.start(startAt,offset,sourceDuration);synthSources.push(source);
+ const bpm=Math.max(40,Math.min(240,Number(options.bpm)||120)),unit=60/bpm;
+ const volume=Math.max(0,Math.min(100,Number(options.volume??35)))/100*.65;
+ const now=synthContext.currentTime+.12,invalidPitch=plans.filter(p=>pitchNumber(p.playPitch)===null);
+ if(invalidPitch.length)throw Error("音程の形式を確認してください。例：C4 / D#4 / F#3");
+ const client=getWorldlineClient(),dsp={
+  analyze:(samples,config)=>client.analyze(samples,config),
+  synthesize:(features,curves)=>client.synthesize(features,curves)
+ };
+ const featuresByPath=new Map(),rendered=[];
+ // Analyze each distinct source recording only once per playback pass.
+ for(const plan of plans){
+  const {buffer,row,n,start,beats,playPitch}=plan;
+  let features=featuresByPath.get(row.file);
+  if(!features){
+   const mono=audioBufferToMono44100(buffer);
+   features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
+   featuresByPath.set(row.file,features);
+  }
+  const startAt=now+start*unit;
+  const next=plans.find(p=>p.start>start+1e-6);
+  const nominalEnd=startAt+beats*unit,nextStart=next?now+next.start*unit:nominalEnd;
+  const endAt=Math.min(nominalEnd,nextStart),duration=Math.max(.02,endAt-startAt);
+  const midi=pitchNumber(playPitch);
+  const result=await window.VBSOpenUtauWorldline.resampleWorldline(
+   audioBufferToMono44100(buffer),
+   {offset:row.offset,cutoff:row.cutoff,consonant:row.consonant,
+    durRequired:duration*1000,velocity:Number(n.velocity)||100,tone:midi,
+    pitches:Array(2).fill(0),tempo:bpm,volume:100,flags:{P:86},
+    phone:{direct:false}},
+   {...dsp,analyze:async()=>features}
+  );
+  rendered.push({plan,result,startAt,duration});
  }
- return {scheduled:plans.length,aliases:plans.map(p=>p.row.alias)};
+ // Keep the worker alive for later notes; output is entirely synthesized locally.
+ for(const {result,startAt,duration} of rendered){
+  const audio=synthContext.createBuffer(1,result.samples.length,44100);
+  audio.copyToChannel(result.samples,0);
+  const source=synthContext.createBufferSource(),gain=synthContext.createGain();
+  source.buffer=audio;
+  const fadeIn=Math.min(.012,duration*.08),fadeOut=Math.min(.025,duration*.12);
+  const endAt=startAt+Math.min(duration,audio.duration);
+  gain.gain.setValueAtTime(0,startAt);
+  gain.gain.linearRampToValueAtTime(volume,startAt+fadeIn);
+  gain.gain.setValueAtTime(volume,Math.max(startAt+fadeIn,endAt-fadeOut));
+  gain.gain.linearRampToValueAtTime(0,endAt);
+  source.connect(gain).connect(synthContext.destination);
+  source.start(startAt);synthSources.push(source);
+ }
+ return {scheduled:rendered.length,aliases:rendered.map(p=>p.plan.row.alias),engine:"worldline-wasm-local"};
 }
 function stopSinging(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
 window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stop:stopSinging,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
