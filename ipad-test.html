@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182238">
+<title>VoiceBankStudio iPad実機テスト</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1b2940;--line:#3a4b66;--text:#f3f6fb;--muted:#aab8cc;--accent:#83d6c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,sans-serif}header{padding:18px 16px;background:#182238;border-bottom:1px solid var(--line)}h1{font-size:21px;margin:0 0 5px}header p,.muted{color:var(--muted);font-size:13px}.wrap{max-width:760px;margin:auto;padding:14px;display:grid;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.panel h2{font-size:17px;margin:0 0 10px}button,.file{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px solid #398d80;border-radius:10px;background:#245d59;color:white;font-size:15px}button:disabled{opacity:.5}.status{white-space:pre-wrap;background:#122b32;border-left:4px solid #45c99a;padding:11px;border-radius:8px;font-size:13px;overflow-wrap:anywhere}.status.error{background:#3b2028;border-color:#ff5964}.status.pending{background:#382d1b;border-color:#ffc45c}ul{padding-left:20px;margin:8px 0}li{margin:7px 0}.muted{line-height:1.55}audio{width:100%;margin-top:10px}input{max-width:100%}.result{font-variant-numeric:tabular-nums;color:var(--accent)}
+</style>
+</head>
+<body>
+<header><h1>VoiceBankStudio — iPad実機テスト</h1><p>端末内のWorldline WASM / Worker / 音声再生を確認するテストページ</p></header>
+<main class="wrap">
+<section class="panel">
+<h2>テストの目的</h2>
+<p class="muted">このページは歌唱エンジン完成版ではありません。iPad Safari上で、音声解析と合成のWASM処理がWorker内で動き、結果を再生できるかを確認します。テスト音声は端末内で生成し、音声・音源ZIPをサーバーへ送信しません。</p>
+</section>
+<section class="panel">
+<h2>1. iPad / Safari 環境</h2>
+<div id="environment" class="status pending">確認中…</div>
+</section>
+<section class="panel">
+<h2>2. Worldline WASM 実機テスト</h2>
+<p class="muted">440Hzのテスト音を端末内で生成し、WorkerでF0・スペクトル解析 → WORLD合成を実行します。</p>
+<button id="run" type="button">端末内テストを開始</button>
+<div id="status" class="status" style="margin-top:10px" role="status" aria-live="polite">まだ実行していません。</div>
+<div id="metrics" class="result"></div>
+<audio id="audio" controls playsinline></audio>
+</section>
+<section class="panel">
+<h2>3. 端末内ファイル読み込み</h2>
+<p class="muted">WAVファイルを選び、Safariがファイルを端末内で読み取れるか確認します。ファイルの内容は送信しません。</p>
+<input id="file" type="file" accept=".wav,.wave,audio/wav">
+<div id="fileStatus" class="status" style="margin-top:10px">ファイル未選択</div>
+<audio id="sourceAudio" controls playsinline></audio>
+</section>
+<section class="panel">
+<h2>結果の伝え方</h2>
+<p class="muted">成功・失敗の表示と、再生音が聞こえたかを教えてください。失敗した場合は、エラー全文とiPadOS / Safariのバージョンもあると修正しやすいです。</p>
+</section>
+</main>
+<script src="openutau-browser/worldline-worker-client.js?v=20261130-02"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const ua=navigator.userAgent;
+ const ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const rows=[
+  "端末: "+(ios?"iPad / iOS系":"iPadOS以外、または判定不能"),
+  "ブラウザ: "+(/CriOS/.test(ua)?"Chrome iOS":/FxiOS/.test(ua)?"Firefox iOS":/Safari/.test(ua)&&!/Chrome|CriOS|FxiOS/.test(ua)?"Safari": "Safari系以外 / 判定不能"),
+  "Web Worker: "+(typeof Worker==="function"?"利用可能":"利用不可"),
+  "WebAssembly: "+(typeof WebAssembly==="object"?"利用可能":"利用不可"),
+  "AudioContext: "+(!!(window.AudioContext||window.webkitAudioContext)?"利用可能":"利用不可"),
+  "IndexedDB: "+(!!window.indexedDB?"利用可能":"利用不可"),
+  "接続: "+(navigator.onLine?"オンライン":"オフライン")
+ ];
+ $("environment").textContent=rows.join("\n");
+ $("run").addEventListener("click",async()=>{
+  const btn=$("run"),status=$("status"),metrics=$("metrics"),audio=$("audio");
+  btn.disabled=true;status.className="status pending";status.textContent="テスト音を生成し、Worker / WASMを起動しています…";metrics.textContent="";audio.removeAttribute("src");audio.load();
+  let client;
+  try{
+   if(typeof VBSWorldlineWorkerClient!=="object")throw new Error("WorkerクライアントJSを読み込めません。ページを再読み込みしてください。");
+   client=new VBSWorldlineWorkerClient.WorldlineWorkerClient();
+   const sampleRate=44100,duration=0.8,count=Math.floor(sampleRate*duration);
+   const input=new Float32Array(count);
+   for(let i=0;i<count;i++)input[i]=0.25*Math.sin(2*Math.PI*440*i/sampleRate);
+   const started=performance.now();
+   const features=await client.analyze(input,{sampleRate,hopSize:441,fftSize:2048,method:2});
+   const pcm=await client.synthesize(features);
+   const elapsed=Math.round(performance.now()-started);
+   if(!pcm.length)throw new Error("合成結果が空です。");
+   let peak=0;for(const v of pcm)peak=Math.max(peak,Math.abs(v));
+   if(!Number.isFinite(peak)||peak<0.000001)throw new Error("合成結果が無音、または不正な値です。");
+   const pcm16=new Int16Array(pcm.length);
+   for(let i=0;i<pcm.length;i++){const v=Math.max(-1,Math.min(1,pcm[i]));pcm16[i]=v<0?v*32768:v*32767;}
+   const wav=new ArrayBuffer(44+pcm16.length*2),view=new DataView(wav);
+   const write=(offset,str)=>{for(let i=0;i<str.length;i++)view.setUint8(offset+i,str.charCodeAt(i));};
+   write(0,"RIFF");view.setUint32(4,36+pcm16.length*2,true);write(8,"WAVE");write(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);write(36,"data");view.setUint32(40,pcm16.length*2,true);
+   for(let i=0;i<pcm16.length;i++)view.setInt16(44+i*2,pcm16[i],true);
+   const url=URL.createObjectURL(new Blob([wav],{type:"audio/wav"}));audio.src=url;
+   metrics.textContent="解析フレーム: "+features.frames+" / 合成サンプル: "+pcm.length+" / ピーク: "+peak.toFixed(4)+" / 処理時間: "+elapsed+"ms";
+   status.className="status";status.textContent="成功：Worker内のWASM解析・WORLD合成が完了しました。下の再生ボタンで音を確認してください。";
+  }catch(e){status.className="status error";status.textContent="失敗: "+(e&&e.message?e.message:String(e));}
+  finally{if(client)client.terminate();btn.disabled=false;}
+ });
+ $("file").addEventListener("change",()=>{
+  const file=$("file").files&&$("file").files[0],status=$("fileStatus"),audio=$("sourceAudio");
+  if(!file){status.textContent="ファイル未選択";audio.removeAttribute("src");return;}
+  status.textContent="読み込み成功: "+file.name+" / "+file.size.toLocaleString()+" bytes / "+(file.type||"形式情報なし")+"\n端末内で読み取りました。サーバー送信はしていません。";
+  audio.src=URL.createObjectURL(file);
+ });
+})();
+</script>
+</body>
+</html>
