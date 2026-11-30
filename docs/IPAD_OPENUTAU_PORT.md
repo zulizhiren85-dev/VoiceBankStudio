@@ -42,9 +42,11 @@ The pinned upstream revision is `08222cb7c48c4ab47faa34a6efc34e2c00898a1e`. The 
 - `voicebank.js` already reads UTAU ZIP central directories in the browser, parses oto.ini, reads prefix.map, previews source WAVs and stores the selected ZIP in IndexedDB.
 - A JavaScript adaptation of OpenUtau's Japanese VCV alias-selection algorithm exists at `openutau-browser/japanese-vcv.js` and is used for local source-WAV preview alias selection. Alternate-alias precedence now follows the upstream `if/else-if` behavior.
 - An initial Japanese CVVC browser adaptation exists at `openutau-browser/japanese-cvvc.js`. It implements phoneme/alias decisions and VC transition selection, with tick conversion injected by the caller. It is loaded by the app but is not yet connected to note playback/rendering.
-- VCV/CVVC Node regression tests are configured in GitHub Actions. The latest workflow result has not yet been confirmed; do not describe these additions as passing until CI reports success.
+- Japanese VCV/CVVC and Worldline adapter/resampler Node regression tests pass in GitHub Actions.
 - The browser currently has a Worldline WASM smoke test.
-- `scripts/worldline-wasm-api.cpp` now exposes upstream Worldline F0/spectral analysis and WORLD synthesis through a caller-owned-buffer C ABI, as well as the earlier pitch-shift primitive. The expanded WASM build/test is pending. This is still a DSP building block, not a UTAU resampler and not a voicebank/oto.ini renderer.
+- `scripts/worldline-wasm-api.cpp` exposes upstream Worldline F0/spectral analysis, WORLD synthesis and expression-curve synthesis through a caller-owned-buffer C ABI. The Emscripten build and 440 Hz analysis/synthesis plus expression-curve checks pass; generated JS/WASM assets are published under `assets/worldline/`.
+- `openutau-browser/worldline-dsp.js`, `worldline-worker.js` and `worldline-worker-client.js` expose the DSP in a Worker with transferable buffers.
+- `openutau-browser/worldline-resampler.js` is an initial non-HNSEP per-phoneme Worldline resampler port covering 44.1 kHz mono input, oto offset/cutoff, consonant/vowel stretch, pitch curves, expression curves, synthesis and gain. Deterministic unit tests pass. It is not yet connected to OpenUtau's note/phoneme timing and phrase mixing.
 - `engine-dotnet/service/HeadlessOpenUtauHost.cs` hosts OpenUtau on the server. It is not a browser engine and must not be treated as the target runtime.
 - The full OpenUtau Core project has a broad desktop-oriented dependency set. A reduced browser-targeted Core subset or a careful source-preserving fork is more realistic than compiling the entire project unchanged.
 - Existing app UI still contains server upload/render calls. They must be replaced only after the local implementation works; do not claim local singing until then.
@@ -106,4 +108,4 @@ OpenUtau is MIT-licensed, but audit transitive NuGet/native dependencies, third-
 
 ## Honesty boundary
 
-The browser ZIP/oto layer and IndexedDB persistence exist. Server-side OpenUtau tests exist as a compatibility reference. Worldline WASM experiments exist. Browser-local OpenUtau phonemizing and voicebank-based singing are not yet implemented. Do not describe a WASM smoke test as proof of local UTAU singing.
+The browser ZIP/oto layer and IndexedDB persistence exist. Japanese VCV/CVVC alias logic and the Worldline WASM DSP/resampler foundation are now in the browser branch. The remaining major work is OpenUtau `PhonemeSource`/`RenderPhone` timing, preutterance/overlap scheduling, phrase mixing, WAV export, and verification with a real voicebank. No browser-generated real voicebank song has been validated yet.
