@@ -65,12 +65,17 @@
     const alternate = attr.alternate ?? singer.parentAlternate ?? null;
     const otos = [];
     for (const candidate of candidates) {
-      if (alternate !== null && alternate !== undefined) {
-        const alt = tryGetMappedOto(singer, `${candidate}${alternate}`, Number(note.tone) + shift, color);
-        if (alt) otos.push(alt);
+      // Upstream uses if/else-if: one mapped alias per candidate, with
+      // the alternate alias taking precedence over the unmodified alias.
+      const alt = alternate !== null && alternate !== undefined
+        ? tryGetMappedOto(singer, `${candidate}${alternate}`, Number(note.tone) + shift, color)
+        : null;
+      if (alt) {
+        otos.push(alt);
+      } else {
+        const oto = tryGetMappedOto(singer, candidate, Number(note.tone) + shift, color);
+        if (oto) otos.push(oto);
       }
-      const oto = tryGetMappedOto(singer, candidate, Number(note.tone) + shift, color);
-      if (oto) otos.push(oto);
     }
     return otos.find(oto => isColorMatch(oto, color)) || otos[0] || null;
   }
