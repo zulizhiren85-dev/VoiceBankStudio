@@ -86,7 +86,7 @@ int vbs_worldline_synthesize(
 // -1 invalid arguments, -2 insufficient output capacity, -3 no voiced frames,
 // -4 analysis/synthesis failure.
 int vbs_worldline_render_pitch_shift(
-    const float* input, int sample_count, int sample_rate, int target_midi_tone,
+    float* input, int sample_count, int sample_rate, int target_midi_tone,
     double* output, int output_capacity) {
   if (!input || !output || sample_count <= 0 || sample_rate < 8000 ||
       sample_rate > 192000 || target_midi_tone < 24 || target_midi_tone > 108) {
