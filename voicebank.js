@@ -353,7 +353,7 @@ async function playNotes(notes,options={}){
  const source=synthContext.createBufferSource();source.buffer=audio;
  source.connect(synthContext.destination);
  source.start(synthContext.currentTime+.12);synthSources.push(source);
- return {scheduled:aliases.length,aliases,engine:"worldline-wasm-local",samples:mix,sampleRate:44100};
+ return {scheduled:aliases.length,aliases,engine:"独自処理",samples:mix,sampleRate:44100};
 }
 function stopSinging(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
 window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stop:stopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
