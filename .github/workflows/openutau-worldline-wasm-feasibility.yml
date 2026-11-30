@@ -165,6 +165,7 @@ jobs:
           node "$GITHUB_WORKSPACE/scripts/run-worldline-wasm-api.cjs" "$API_JS" | tee "$RUNNER_TEMP/worldline-probe/wasm-api-output.txt"
           grep -q "WORLDLINE_WASM_API_OK" "$RUNNER_TEMP/worldline-probe/wasm-api-output.txt"
           grep -q "WORLDLINE_WASM_ANALYSIS_SYNTHESIS_OK" "$RUNNER_TEMP/worldline-probe/wasm-api-output.txt"
+          grep -q "WORLDLINE_WASM_CURVES_OK" "$RUNNER_TEMP/worldline-probe/wasm-api-output.txt"
           grep -q "WORLDLINE_WASM_SMOKE_OK" "$RUNNER_TEMP/worldline-probe/wasm-smoke-output.txt"
           grep -q "WORLDLINE_WASM_NODE_SMOKE_OK" "$RUNNER_TEMP/worldline-probe/wasm-smoke-output.txt"
           cp "$WASM_JS" "$RUNNER_TEMP/worldline-probe/"
