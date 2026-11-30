@@ -176,6 +176,9 @@ jobs:
         if: success()
         run: |
           set -euo pipefail
+          BRANCH="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+          git fetch origin "$BRANCH"
+          git checkout -B "$BRANCH" "origin/$BRANCH"
           mkdir -p assets/worldline
           cp "$RUNNER_TEMP/worldline-probe/worldline_wasm_smoke_binary.js" assets/worldline/
           cp "$RUNNER_TEMP/worldline-probe/worldline_wasm_smoke_binary.wasm" assets/worldline/
@@ -189,7 +192,7 @@ jobs:
             exit 0
           fi
           git commit -m "build: publish validated Worldline WASM browser bundle"
-          git push origin "HEAD:${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+          git push origin "$BRANCH"
 
       - name: Upload feasibility evidence
         if: always()
