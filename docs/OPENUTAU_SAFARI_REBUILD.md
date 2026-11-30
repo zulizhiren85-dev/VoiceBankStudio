@@ -115,9 +115,10 @@ No milestone is complete merely because a WASM smoke test passes. Real voicebank
 ## Current status (honest)
 
 - Browser-side ZIP/oto parsing and IndexedDB archive persistence exist.
+- A first source-preserving JavaScript adaptation of OpenUtau Japanese VCV alias selection is in `openutau-browser/japanese-vcv.js`; six Node unit tests cover initial aliases, VCV transitions, small kana, phonetic hints, fallback and pitch subbank prefixes. A dedicated GitHub Actions workflow runs these tests.
 - Server-side OpenUtau Core/Builtin tests exist and can serve as compatibility references.
 - A Worldline WASM smoke build and a separate experimental pitch-shift API build exist.
-- Local browser OpenUtau phonemizing and voicebank-based singing are **not yet implemented**.
+- Japanese VCV alias selection now has an isolated browser-side implementation and tests, but it is not yet connected to the app's render/playback pipeline. Full browser OpenUtau phonemizing (including CVVC and complete singer mapping) and voicebank-based singing are **not yet implemented**.
 - The app UI still contains server-render requests; these must be replaced only after local rendering works. Do not silently leave a remote fallback that uploads user voicebanks.
 - This document is the target architecture, not a claim that the port is finished.
 
