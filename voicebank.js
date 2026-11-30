@@ -193,14 +193,24 @@ function parsePrefixMap(text){
 }
 function chooseRow(lyric,previous,first,pitch){
  const midi=pitchNumber(pitch),browserPhonemizer=window.VBSOpenUtauPhonemizers;
- if(browserPhonemizer&&typeof browserPhonemizer.phonemizeJapaneseVcv==="function"&&midi!==null){
+ if(browserPhonemizer&&midi!==null){
   const singer={
    otos:state.rows,
    subbanks:[...state.prefixMap.entries()].map(([tone,mapped])=>({prefix:mapped.prefix,suffix:mapped.suffix,color:"",tones:[tone]}))
   };
   const previousNeighbour=first?null:{lyric:previous};
-  const result=browserPhonemizer.phonemizeJapaneseVcv({lyric,tone:midi},previousNeighbour,singer);
-  const exact=state.rows.find(row=>aliasKey(row.alias)===aliasKey(result.phoneme));
+  const mode=$("phonemizer")?.value||"ja-vcv";
+  let phoneme=null;
+  if(mode==="ja-cvvc"&&typeof browserPhonemizer.phonemizeJapaneseCvvc==="function"){
+   // Preview resolves the current note alias only. The following-note VC
+   // insertion is handled by the full note-sequence renderer, not this preview.
+   const result=browserPhonemizer.phonemizeJapaneseCvvc([{lyric,tone:midi,duration:480}],previousNeighbour,null,singer);
+   phoneme=result.phonemes?.[0]?.phoneme||null;
+  }else if(typeof browserPhonemizer.phonemizeJapaneseVcv==="function"){
+   const result=browserPhonemizer.phonemizeJapaneseVcv({lyric,tone:midi},previousNeighbour,singer);
+   phoneme=result.phoneme;
+  }
+  const exact=phoneme&&state.rows.find(row=>aliasKey(row.alias)===aliasKey(phoneme));
   if(exact)return exact;
  }
  const target=String(lyric||"").trim().normalize("NFC"),prev=vowelOf(previous);
