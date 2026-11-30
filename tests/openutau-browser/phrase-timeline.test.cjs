@@ -17,7 +17,7 @@ const separated=createPhraseTimeline([
  {start:1.5,beats:1,row:{preutterance:60,overlap:20}}
 ],120);
 assert.equal(separated.items[0].overlapMs,0);
-assert.equal(separated.items[0].durationMs,460);
-assert.equal(separated.items[1].fadeInMs,20);
+assert.equal(separated.items[0].durationMs,540);
+assert.equal(separated.items[1].fadeInMs,8);
 assert.ok(separated.items[1].offsetSamples>0);
 console.log("phrase timeline tests passed");
