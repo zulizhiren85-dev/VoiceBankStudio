@@ -16,11 +16,11 @@ test('non-initial CVVC note prefers wildcard alias', () => {
 });
 
 test('inserts a VC transition before the next consonant when the oto exists', () => {
-  const voice = singer(['- か', 'a k', 'き']);
+  const voice = singer(['- か', 'a ky', 'き']);
   voice.otos.find(o => o.alias === 'き').preutterance = 80;
   const result = phonemizeJapaneseCvvc([note('か', 480)], null, note('き'), voice, { msToTick: ms => ms * 2 });
   assert.equal(result.phonemes.length, 2);
-  assert.equal(result.phonemes[1].phoneme, 'a k');
+  assert.equal(result.phonemes[1].phoneme, 'a ky');
   assert.equal(result.phonemes[1].position, 320);
 });
 
