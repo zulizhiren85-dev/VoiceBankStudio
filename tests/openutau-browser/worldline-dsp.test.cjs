@@ -50,9 +50,15 @@ function fakeModule() {
 
 test('Worldline DSP adapter copies analysis features and synthesizes PCM', async () => {
   const fake = fakeModule();
-  global.WorldlineApiModule = async () => fake;
+  let receivedOptions;
+  global.WorldlineApiModule = async options => {
+    receivedOptions = options;
+    return fake;
+  };
   const { create } = require('../../openutau-browser/worldline-dsp.js');
-  const dsp = await create();
+  const locateFile = path => '/assets/worldline/' + path;
+  const dsp = await create({ locateFile });
+  assert.equal(receivedOptions.locateFile, locateFile);
   const samples = new Float32Array(32).fill(0.1);
   const features = dsp.analyze(samples, { sampleRate: 44100, hopSize: 441, fftSize: 2048 });
   assert.equal(features.frames, 2);
@@ -72,5 +78,21 @@ test('Worldline DSP adapter copies analysis features and synthesizes PCM', async
   assert.deepEqual([...curvedPcm], [0.75, 0.75, 0.75, 0.75]);
   const shifted = dsp.renderPitchShift(samples, 69);
   assert.deepEqual([...shifted], [0.5, 0.5, 0.5, 0.5]);
+  delete global.WorldlineApiModule;
+});
+
+
+test('Worldline DSP adapter forwards the WASM asset resolver to Emscripten', async () => {
+  let receivedOptions;
+  const fake = fakeModule();
+  global.WorldlineApiModule = async options => {
+    receivedOptions = options;
+    return fake;
+  };
+  const { create } = require('../../openutau-browser/worldline-dsp.js');
+  const locateFile = path => 'https://example.test/assets/worldline/' + path;
+  await create({ locateFile });
+  assert.equal(receivedOptions.locateFile('module.wasm'),
+    'https://example.test/assets/worldline/module.wasm');
   delete global.WorldlineApiModule;
 });
