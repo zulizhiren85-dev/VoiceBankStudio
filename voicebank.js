@@ -269,7 +269,8 @@ function noteEdgeEnvelope(index,count,fadeIn,fadeOut){
  if(count<=0)return 0;
  const inProgress=fadeIn<=1?1:Math.max(0,Math.min(1,index/(fadeIn-1)));
  const outProgress=fadeOut<=1?1:Math.max(0,Math.min(1,(count-1-index)/(fadeOut-1)));
- return Math.min(1,Math.sin(inProgress*Math.PI*.5),Math.sin(outProgress*Math.PI*.5));
+ // Sine fade-in + cosine fade-out form an equal-power pair for legato overlaps.
+ return Math.min(1,Math.sin(inProgress*Math.PI*.5),Math.cos((1-outProgress)*Math.PI*.5));
 }
 async function playNotes(notes,options={}){
  if(!state.rows.length)throw Error("先にUTAU音源を読み込んでください。");
@@ -302,16 +303,9 @@ async function playNotes(notes,options={}){
  };
  const featuresByPath=new Map(),lastUse=new Map(),aliases=[];
  plans.forEach((plan,index)=>lastUse.set(plan.row.file,index));
- const overlapSeconds=(index)=>{
-  const current=plans[index],next=plans[index+1];
-  if(!next)return 0;
-  const gap=(next.start-(current.start+current.beats))*unit;
-  return Math.abs(gap)<=.05?Math.min(.025,Math.max(.008,current.beats*unit*.08)):0;
- };
- const totalSeconds=Math.max(...plans.map((p,index)=>
-  (p.start+p.beats)*unit+overlapSeconds(index)
- ));
- const mix=new Float32Array(Math.max(1,Math.ceil(totalSeconds*44100)));
+ const timeline=window.VBSOpenUtauPhraseTimeline?.createPhraseTimeline(plans,bpm,44100);
+ if(!timeline)throw Error("フレーズタイミング処理が読み込まれていません。ページを再読み込みしてください。");
+ const mix=new Float32Array(timeline.totalSamples);
  // Render locally first. Then schedule one finished buffer so long WASM jobs
  // cannot push note start times into the past on Safari.
  for(let planIndex=0;planIndex<plans.length;planIndex++){
@@ -322,12 +316,8 @@ async function playNotes(notes,options={}){
    features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
    featuresByPath.set(row.file,features);
   }
-  const next=plans[planIndex+1];
-  const contiguousOverlap=overlapSeconds(planIndex);
-  const endBeat=next?Math.min(start+beats,next.start):start+beats;
-  // Keep a short tail beyond the next note onset. This lets the two notes
-  // overlap and crossfade instead of fading the previous note to silence.
-  const duration=Math.max(.02,(endBeat-start)*unit+contiguousOverlap),midi=pitchNumber(playPitch);
+  const timing=timeline.items[planIndex];
+  const duration=Math.max(.02,timing.durationMs/1000),midi=pitchNumber(playPitch);
   const result=await window.VBSOpenUtauWorldline.resampleWorldline(
    mono,
    {offset:row.offset,cutoff:row.cutoff,consonant:row.consonant,
@@ -336,10 +326,10 @@ async function playNotes(notes,options={}){
     phone:{direct:false}},
    {...dsp,analyze:async()=>features}
   );
-  const offset=Math.max(0,Math.round(start*unit*44100));
+  const offset=timing.offsetSamples;
   const count=Math.min(result.samples.length,mix.length-offset);
-  const fadeIn=Math.max(1,Math.round(Math.min(.018,duration*.08)*44100));
-  const fadeOut=Math.max(1,Math.round(Math.min(contiguousOverlap?0.025:0.008,duration*.12)*44100));
+  const fadeIn=Math.max(1,Math.round(Math.min(timing.fadeInMs/1000,duration*.2)*44100));
+  const fadeOut=Math.max(1,Math.round(Math.min(timing.fadeOutMs/1000,duration*.2)*44100));
   for(let i=0;i<count;i++){
    const envelope=noteEdgeEnvelope(i,count,fadeIn,fadeOut);
    mix[offset+i]+=result.samples[i]*volume*envelope;
