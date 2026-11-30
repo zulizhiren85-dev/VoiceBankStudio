@@ -109,3 +109,10 @@ OpenUtau is MIT-licensed, but audit transitive NuGet/native dependencies, third-
 ## Honesty boundary
 
 The browser ZIP/oto layer and IndexedDB persistence exist. Japanese VCV/CVVC alias logic and the Worldline WASM DSP/resampler foundation are now in the browser branch. The remaining major work is OpenUtau `PhonemeSource`/`RenderPhone` timing, preutterance/overlap scheduling, phrase mixing, WAV export, and verification with a real voicebank. No browser-generated real voicebank song has been validated yet.
+
+
+## iPad device-test page
+
+A standalone device check is available at `/ipad-test.html` on the preview static site. It checks browser capabilities, runs the Worldline WASM analysis + synthesis through the actual Web Worker client, generates a local WAV for playback, and verifies local WAV file selection. It does not upload the generated test tone or selected WAV. This is a device/runtime test only; it does not yet test real voicebank rendering or the complete OpenUtau phrase pipeline.
+
+After the feature branch is deployed to the preview site, open `https://voicebankstudio-preview.onrender.com/ipad-test.html` in iPad Safari, tap **端末内テストを開始**, and check that the success message appears and the generated sound plays. Then choose a small WAV in section 3. Report the full result text, whether sound is audible, and any error. Do not use the old server-render button for this device test.
