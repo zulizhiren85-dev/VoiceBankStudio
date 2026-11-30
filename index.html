@@ -485,7 +485,7 @@ $('voicePlay').addEventListener('click',async()=>{
   report('端末内の歌唱エンジンを準備しています…');
   if(!api)throw Error('UTAU音源モジュールが未読込です。ページを再読み込みしてください。');
   if(!api.isReady())throw Error('UTAU音源が未読込です。⑤でZIPまたは音源フォルダを読み込んでください。');
-  if(inspectedArchive!==api.getArchiveFile())await inspectLoadedVoicebank();
+  if(!window.voiceBankDetectedPhonemizer||inspectedArchive!==api.getArchiveFile())await inspectLoadedVoicebank();
   if($('phonemizer').value==='ja-cvvc')throw Error('ローカルCVVCの連続音素処理は移植中です。今回は日本語VCV/CV音源で実験してください。');
   const bpm=Math.max(40,Math.min(240,Number($('bpm').value)||120));
   const transpose=Math.max(-6,Math.min(6,Number($('keyShift').value)||0));
@@ -547,4 +547,4 @@ $('worldlineWasmTest').addEventListener('click',async()=>{
  }catch(err){status.textContent='WASMテスト失敗：'+(err&&err.message?err.message:String(err));}
  finally{btn.disabled=false;}
 });
-</script><script src="assets/worldline/worldline_wasm_smoke_binary.js" defer></script><script src="assets/worldline/worldline_wasm_api_binary.js" defer></script><script src="openutau-browser/worldline-dsp.js?v=20261130-01" defer></script><script src="openutau-browser/worldline-worker-client.js?v=20261130-04" defer></script><script src="openutau-browser/worldline-resampler.js?v=20261130-02" defer></script><script src="openutau-browser/japanese-vcv.js?v=20261130-01" defer></script><script src="openutau-browser/japanese-cvvc.js?v=20261130-01" defer></script><script src="voicebank-create.js?v=20261123-01" defer></script><script src="voicebank.js?v=20261130-worldline1" defer></script></body></html>
+</script><script src="assets/worldline/worldline_wasm_smoke_binary.js" defer></script><script src="assets/worldline/worldline_wasm_api_binary.js" defer></script><script src="openutau-browser/worldline-dsp.js?v=20261130-01" defer></script><script src="openutau-browser/worldline-worker-client.js?v=20261130-04" defer></script><script src="openutau-browser/worldline-resampler.js?v=20261130-02" defer></script><script src="openutau-browser/japanese-vcv.js?v=20261130-01" defer></script><script src="openutau-browser/japanese-cvvc.js?v=20261130-01" defer></script><script src="voicebank-create.js?v=20261123-01" defer></script><script src="voicebank.js?v=20261130-local2" defer></script></body></html>
