@@ -54,7 +54,7 @@ Important gaps:
 - `engine-dotnet/service/HeadlessOpenUtauHost.cs` is a server-side host, not an iPad engine. Do not treat it as portable to Safari.
 - OpenUtau Core has desktop-oriented dependencies and process/filesystem assumptions. The full Core project must not be blindly compiled for the browser.
 - `OpenUtau.Core/Render/Worldline.cs` uses native P/Invoke. Safari cannot load the desktop native library; these calls need a browser WASM adapter.
-- The current `scripts/worldline-wasm-api.cpp` exports only a basic F0-median pitch-shift primitive. It is not the full UTAU resampler or a complete OpenUtau renderer.
+- `scripts/worldline-wasm-api.cpp` now exposes upstream Worldline F0/spectral analysis and WORLD synthesis through a caller-owned-buffer C ABI, alongside the earlier pitch-shift primitive. A GitHub Actions build/test is pending for the expanded API. These DSP primitives are still not the full UTAU resampler or a complete OpenUtau phrase renderer.
 - The existing smoke WASM checks basic WORLD analysis/synthesis. Passing it does not prove voicebank-based singing.
 - External Windows UTAU resampler/wavtool executables cannot run in Safari's sandbox. Support them only if a portable WASM/JS implementation and redistribution rights are established.
 
