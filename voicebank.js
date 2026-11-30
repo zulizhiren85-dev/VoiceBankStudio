@@ -192,6 +192,17 @@ function parsePrefixMap(text){
  }
 }
 function chooseRow(lyric,previous,first,pitch){
+ const midi=pitchNumber(pitch),browserPhonemizer=window.VBSOpenUtauPhonemizers;
+ if(browserPhonemizer&&typeof browserPhonemizer.phonemizeJapaneseVcv==="function"&&midi!==null){
+  const singer={
+   otos:state.rows,
+   subbanks:[...state.prefixMap.entries()].map(([tone,mapped])=>({prefix:mapped.prefix,suffix:mapped.suffix,color:"",tones:[tone]}))
+  };
+  const previousNeighbour=first?null:{lyric:previous};
+  const result=browserPhonemizer.phonemizeJapaneseVcv({lyric,tone:midi},previousNeighbour,singer);
+  const exact=state.rows.find(row=>aliasKey(row.alias)===aliasKey(result.phoneme));
+  if(exact)return exact;
+ }
  const target=String(lyric||"").trim().normalize("NFC"),prev=vowelOf(previous);
  if(!target)return null;
  const candidates=prev?[prev+" "+target,"* "+target,target,"- "+target,prev+target,prev+"-"+target,prev+"_"+target]:["- "+target,target,"-"+target,"_ "+target,"_"+target];
