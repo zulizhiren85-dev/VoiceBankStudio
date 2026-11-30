@@ -108,6 +108,7 @@ async function preview(path,button){
  }catch(e){$("vbStatus").textContent="試聴エラー: "+e.message;button.textContent="▶ 試聴";}finally{button.disabled=false;}
 }
 async function loadFiles(files,mode,options={}){
+ if(typeof window!=="undefined")window.voiceBankDetectedPhonemizer=null;
  stopSinging();decodedCache.clear();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;$("vbStatus").textContent="音源を調べています…";$("vbRows").replaceChildren();
  const list=Array.from(files||[]);if(!list.length)throw Error("ファイルが選択されていません。");
  if(mode==="zip"){
