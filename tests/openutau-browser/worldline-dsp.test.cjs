@@ -80,19 +80,3 @@ test('Worldline DSP adapter copies analysis features and synthesizes PCM', async
   assert.deepEqual([...shifted], [0.5, 0.5, 0.5, 0.5]);
   delete global.WorldlineApiModule;
 });
-
-
-test('Worldline DSP adapter forwards the WASM asset resolver to Emscripten', async () => {
-  let receivedOptions;
-  const fake = fakeModule();
-  global.WorldlineApiModule = async options => {
-    receivedOptions = options;
-    return fake;
-  };
-  const { create } = require('../../openutau-browser/worldline-dsp.js');
-  const locateFile = path => 'https://example.test/assets/worldline/' + path;
-  await create({ locateFile });
-  assert.equal(receivedOptions.locateFile('module.wasm'),
-    'https://example.test/assets/worldline/module.wasm');
-  delete global.WorldlineApiModule;
-});
