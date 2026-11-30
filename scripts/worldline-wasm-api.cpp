@@ -17,6 +17,71 @@ int vbs_worldline_output_capacity(int sample_count, int sample_rate) {
   return WorldSynthesisSampleCount(frames, frame_ms, sample_rate);
 }
 
+// Frame/bin sizing and the upstream WORLD analysis/synthesis primitives.
+// These APIs let the browser renderer own phrase scheduling and buffers while
+// reusing the exact native Worldline DSP implementation.
+int vbs_worldline_analysis_frame_capacity(
+    int sample_count, int sample_rate, int hop_size, int fft_size, int method) {
+  if (sample_count <= 0 || sample_rate < 8000 || sample_rate > 192000 ||
+      hop_size <= 0 || hop_size > 2048 || fft_size < 256 || fft_size > 8192) return 0;
+  AnalysisConfig config{};
+  InitAnalysisConfig(&config, sample_rate, hop_size, fft_size);
+  return F0FrameCount(sample_count, sample_rate, config.frame_ms, method);
+}
+
+int vbs_worldline_analyze(
+    const float* input, int sample_count, int sample_rate, int hop_size,
+    int fft_size, int method, double* f0, int f0_capacity,
+    double* sp, double* ap, int feature_capacity) {
+  if (!input || !f0 || !sp || !ap || sample_count <= 0 ||
+      sample_rate < 8000 || sample_rate > 192000 || hop_size <= 0 ||
+      hop_size > 2048 || fft_size < 256 || fft_size > 8192) return -1;
+  AnalysisConfig config{};
+  InitAnalysisConfig(&config, sample_rate, hop_size, fft_size);
+  const int required_frames =
+      F0FrameCount(sample_count, sample_rate, config.frame_ms, method);
+  const int bins = fft_size / 2 + 1;
+  if (required_frames <= 0) return -3;
+  if (f0_capacity < required_frames ||
+      feature_capacity < required_frames * bins) return -2;
+  const int frames = F0(input, sample_count, sample_rate, config.frame_ms,
+                        method, f0);
+  if (frames <= 0 || frames > f0_capacity) return -3;
+  WorldAnalysisF0In(&config, const_cast<float*>(input), sample_count, f0,
+                    frames, sp, ap);
+  return frames;
+}
+
+int vbs_worldline_synthesis_sample_capacity(
+    int frames, int sample_rate, int hop_size) {
+  if (frames <= 0 || sample_rate < 8000 || sample_rate > 192000 ||
+      hop_size <= 0 || hop_size > 2048) return 0;
+  AnalysisConfig config{};
+  InitAnalysisConfig(&config, sample_rate, hop_size, 2048);
+  return WorldSynthesisSampleCount(frames, config.frame_ms, sample_rate);
+}
+
+int vbs_worldline_synthesize(
+    const double* f0, int frames, const double* sp, const double* ap,
+    int fft_size, int sample_rate, int hop_size,
+    double* output, int output_capacity) {
+  if (!f0 || !sp || !ap || !output || frames <= 0 ||
+      sample_rate < 8000 || sample_rate > 192000 ||
+      hop_size <= 0 || hop_size > 2048 || fft_size < 256 || fft_size > 8192) return -1;
+  AnalysisConfig config{};
+  InitAnalysisConfig(&config, sample_rate, hop_size, fft_size);
+  const int required =
+      WorldSynthesisSampleCount(frames, config.frame_ms, sample_rate);
+  if (required <= 0) return -3;
+  if (output_capacity < required) return -2;
+  return WorldSynthesis(
+      const_cast<double*>(f0), frames,
+      const_cast<double*>(sp), false, fft_size / 2 + 1,
+      const_cast<double*>(ap), false, fft_size,
+      config.frame_ms, sample_rate, output,
+      nullptr, nullptr, nullptr, nullptr);
+}
+
 // Returns rendered sample count, or a negative error code:
 // -1 invalid arguments, -2 insufficient output capacity, -3 no voiced frames,
 // -4 analysis/synthesis failure.
