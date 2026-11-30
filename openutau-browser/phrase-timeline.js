@@ -18,28 +18,29 @@
    const noteStart=Math.max(0,Number(plan.start)||0)*beatMs;
    const noteEnd=(Math.max(0,Number(plan.start)||0)+Math.max(.05,Number(plan.beats)||1))*beatMs;
    const preutterance=clamp(Number(plan.row?.preutterance)||0,0,500);
+   const cutBefore=!!plan.n?.cutBefore;
    const overlap=clamp(Number(plan.row?.overlap)||0,0,250);
-   return {noteStart,noteEnd,startMs:noteStart-preutterance,preutterance,overlap,index};
+   return {noteStart,noteEnd,startMs:noteStart-preutterance,preutterance,overlap,cutBefore,index};
   });
   const originMs=Math.min(0,...raw.map(x=>x.startMs));
   const items=raw.map((item,index)=>{
    const next=raw[index+1];
    const gapMs=next?next.noteStart-item.noteEnd:Infinity;
-   const connected=!!next&&Math.abs(gapMs)<=50;
+   const connected=!!next&&!next.cutBefore&&Math.abs(gapMs)<=50;
    const overlapMs=connected?Math.min(next.overlap,Math.max(0,item.noteEnd-item.noteStart)*.25):0;
-   const endMs=connected?Math.max(item.startMs+20,next.startMs+overlapMs):item.noteEnd;
+   const endMs=connected?Math.max(item.startMs+20,next.startMs+overlapMs):(next?.cutBefore?Math.max(item.startMs+20,next.startMs):item.noteEnd);
    const safeEnd=Math.max(item.startMs+20,endMs);
    return {
     offsetSamples:Math.max(0,Math.round((item.startMs-originMs)*rate/1000)),
     durationMs:safeEnd-item.startMs,
-    fadeInMs:index===0?Math.min(8,safeEnd-item.startMs):(Math.abs(item.noteStart-raw[index-1].noteEnd)<=50?Math.min(item.overlap,Math.max(0,item.noteEnd-item.noteStart)*.25):Math.min(8,safeEnd-item.startMs)),
+    fadeInMs:index===0||item.cutBefore?Math.min(8,safeEnd-item.startMs):(Math.abs(item.noteStart-raw[index-1].noteEnd)<=50?Math.min(item.overlap,Math.max(0,item.noteEnd-item.noteStart)*.25):Math.min(8,safeEnd-item.startMs)),
     fadeOutMs:overlapMs||Math.min(8,safeEnd-item.startMs),
     overlapMs
    };
   });
   const endMs=Math.max(...raw.map((item,index)=>{
    const next=raw[index+1],gap=next?next.noteStart-item.noteEnd:Infinity;
-   return next&&Math.abs(gap)<=50?Math.max(item.noteEnd,next.startMs+items[index].overlapMs):item.noteEnd;
+   return next&&!next.cutBefore&&Math.abs(gap)<=50?Math.max(item.noteEnd,next.startMs+items[index].overlapMs):(next?.cutBefore?Math.max(item.startMs+20,next.startMs):item.noteEnd);
   }));
   return {items,totalSamples:Math.max(1,Math.ceil((endMs-originMs)*rate/1000)),originMs,sampleRate:rate};
  }
