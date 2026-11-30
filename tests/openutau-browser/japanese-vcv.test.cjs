@@ -32,3 +32,9 @@ test('uses tone subbank prefix and suffix before plain aliases', () => {
   const result = phonemizeJapaneseVcv(note('き', 60), note('あ'), voice);
   assert.equal(result.phoneme, 'C4_a き');
 });
+
+test('alternate alias replaces the plain candidate when both are mapped', () => {
+  const voice = { otos: [{ alias: '- か' }, { alias: '- か1' }], subbanks: [] };
+  const result = phonemizeJapaneseVcv(note('か', 60, { phonemeAttributes: [{ index: 0, alternate: 1 }] }), null, voice);
+  assert.equal(result.phoneme, '- か1');
+});
