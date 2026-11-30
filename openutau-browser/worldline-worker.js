@@ -36,7 +36,11 @@ self.addEventListener("message", async event => {
         spectralEnvelope: new Float64Array(source.spectralEnvelope),
         aperiodicity: new Float64Array(source.aperiodicity)
       };
-      const pcm = adapter.synthesize(features);
+      const curves = {};
+      for (const name of ["gender", "tension", "breathiness", "voicing"]) {
+        if (source[name]) curves[name] = new Float64Array(source[name]);
+      }
+      const pcm = adapter.synthesize(features, curves);
       self.postMessage({ id, ok: true, type: "pcm", pcm: pcm.buffer }, [pcm.buffer]);
       return;
     }
