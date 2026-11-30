@@ -286,15 +286,21 @@ async function playNotes(notes,options={}){
  if(!plans.length)throw Error("再生できる原音がありません。");
  const bpm=Math.max(40,Math.min(240,Number(options.bpm)||120)),unit=60/bpm;
  const volume=Math.max(0,Math.min(100,Number(options.volume??35)))/100*.65;
- const now=synthContext.currentTime+.12,invalidPitch=plans.filter(p=>pitchNumber(p.playPitch)===null);
+ const invalidPitch=plans.filter(p=>pitchNumber(p.playPitch)===null);
  if(invalidPitch.length)throw Error("音程の形式を確認してください。例：C4 / D#4 / F#3");
  const client=getWorldlineClient(),dsp={
   analyze:(samples,config)=>client.analyze(samples,config),
   synthesize:(features,curves)=>client.synthesize(features,curves)
  };
- const featuresByPath=new Map(),lastUse=new Map(),rendered=[];
+ const featuresByPath=new Map(),lastUse=new Map(),aliases=[];
  plans.forEach((plan,index)=>lastUse.set(plan.row.file,index));
- // Reuse analysis for repeated aliases, then release feature arrays after their last use.
+ const totalSeconds=Math.max(...plans.map((p,index)=>{
+  const next=plans[index+1],end=next?Math.min(p.start+p.beats,next.start):p.start+p.beats;
+  return end*unit;
+ }));
+ const mix=new Float32Array(Math.max(1,Math.ceil(totalSeconds*44100)));
+ // Render locally first. Then schedule one finished buffer so long WASM jobs
+ // cannot push note start times into the past on Safari.
  for(let planIndex=0;planIndex<plans.length;planIndex++){
   const plan=plans[planIndex],{buffer,row,n,start,beats,playPitch}=plan;
   const mono=audioBufferToMono44100(buffer);
@@ -303,11 +309,9 @@ async function playNotes(notes,options={}){
    features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
    featuresByPath.set(row.file,features);
   }
-  const startAt=now+start*unit;
-  const next=plans.find(p=>p.start>start+1e-6);
-  const nominalEnd=startAt+beats*unit,nextStart=next?now+next.start*unit:nominalEnd;
-  const endAt=Math.min(nominalEnd,nextStart),duration=Math.max(.02,endAt-startAt);
-  const midi=pitchNumber(playPitch);
+  const next=plans[planIndex+1];
+  const endBeat=next?Math.min(start+beats,next.start):start+beats;
+  const duration=Math.max(.02,(endBeat-start)*unit),midi=pitchNumber(playPitch);
   const result=await window.VBSOpenUtauWorldline.resampleWorldline(
    mono,
    {offset:row.offset,cutoff:row.cutoff,consonant:row.consonant,
@@ -316,25 +320,24 @@ async function playNotes(notes,options={}){
     phone:{direct:false}},
    {...dsp,analyze:async()=>features}
   );
-  rendered.push({plan,result,startAt,duration});
+  const offset=Math.max(0,Math.round(start*unit*44100));
+  const count=Math.min(result.samples.length,mix.length-offset);
+  const fadeIn=Math.max(1,Math.round(Math.min(.012,duration*.08)*44100));
+  const fadeOut=Math.max(1,Math.round(Math.min(.025,duration*.12)*44100));
+  for(let i=0;i<count;i++){
+   const envelope=Math.min(1,i/fadeIn,(count-i)/fadeOut);
+   mix[offset+i]+=result.samples[i]*volume*Math.max(0,envelope);
+  }
+  aliases.push(row.alias);
   if(lastUse.get(row.file)===planIndex)featuresByPath.delete(row.file);
  }
- // Keep the worker alive for later notes; output is entirely synthesized locally.
- for(const {result,startAt,duration} of rendered){
-  const audio=synthContext.createBuffer(1,result.samples.length,44100);
-  audio.copyToChannel(result.samples,0);
-  const source=synthContext.createBufferSource(),gain=synthContext.createGain();
-  source.buffer=audio;
-  const fadeIn=Math.min(.012,duration*.08),fadeOut=Math.min(.025,duration*.12);
-  const endAt=startAt+Math.min(duration,audio.duration);
-  gain.gain.setValueAtTime(0,startAt);
-  gain.gain.linearRampToValueAtTime(volume,startAt+fadeIn);
-  gain.gain.setValueAtTime(volume,Math.max(startAt+fadeIn,endAt-fadeOut));
-  gain.gain.linearRampToValueAtTime(0,endAt);
-  source.connect(gain).connect(synthContext.destination);
-  source.start(startAt);synthSources.push(source);
- }
- return {scheduled:rendered.length,aliases:rendered.map(p=>p.plan.row.alias),engine:"worldline-wasm-local"};
+ for(let i=0;i<mix.length;i++)mix[i]=Math.max(-1,Math.min(1,mix[i]));
+ const audio=synthContext.createBuffer(1,mix.length,44100);
+ audio.copyToChannel(mix,0);
+ const source=synthContext.createBufferSource();source.buffer=audio;
+ source.connect(synthContext.destination);
+ source.start(synthContext.currentTime+.12);synthSources.push(source);
+ return {scheduled:aliases.length,aliases,engine:"worldline-wasm-local"};
 }
 function stopSinging(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
 window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stop:stopSinging,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
