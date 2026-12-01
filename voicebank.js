@@ -211,10 +211,12 @@ function kanaToHiragana(value){
   return String(value||"").normalize("NFC").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
  }
  function chooseRow(lyric,previous,first,pitch){
-  // Keep the score's original lyric for display, but resolve Japanese aliases
-  // against the hiragana convention used by many VCV voicebanks.
-  lyric=kanaToHiragana(lyric);
-  previous=kanaToHiragana(previous);
+  // Try the original script first, then hiragana for voicebanks whose oto
+  // aliases use the common hiragana convention.
+  const originalLyric=String(lyric||"").trim().normalize("NFC");
+  const originalPrevious=String(previous||"").trim().normalize("NFC");
+  lyric=kanaToHiragana(originalLyric);
+  previous=kanaToHiragana(originalPrevious);
 
  const midi=pitchNumber(pitch),browserPhonemizer=window.VBSOpenUtauPhonemizers;
  if(browserPhonemizer&&midi!==null){
