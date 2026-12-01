@@ -187,7 +187,7 @@ function vowelOf(s){
  const roman=t.match(/[aiueo]$/);return roman?roman[0]:"";
 }
 function aliasKey(s){
- return String(s||"").normalize("NFC").trim().toLowerCase()
+ return kanaToHiragana(String(s||"").normalize("NFC")).trim().toLowerCase()
   .replaceAll("\t"," ").replaceAll("\r"," ").replaceAll("\n"," ")
   .split(" ").filter(Boolean).join(" ");
 }
