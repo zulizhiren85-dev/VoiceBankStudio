@@ -207,7 +207,15 @@ function parsePrefixMap(text){
   state.prefixMap.set(pitchNumber(note),{prefix,suffix,note});
  }
 }
-function chooseRow(lyric,previous,first,pitch){
+function kanaToHiragana(value){
+  return String(value||"").normalize("NFC").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+ }
+ function chooseRow(lyric,previous,first,pitch){
+  // Keep the score's original lyric for display, but resolve Japanese aliases
+  // against the hiragana convention used by many VCV voicebanks.
+  lyric=kanaToHiragana(lyric);
+  previous=kanaToHiragana(previous);
+
  const midi=pitchNumber(pitch),browserPhonemizer=window.VBSOpenUtauPhonemizers;
  if(browserPhonemizer&&midi!==null){
   const singer={
