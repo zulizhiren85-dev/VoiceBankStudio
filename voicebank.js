@@ -94,13 +94,13 @@ function render(){
  const root=$("vbRows");root.replaceChildren();const wavCount=state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length;
  $("vbSummary").textContent="oto.ini項目: "+state.rows.length+"件 / WAV: "+wavCount+"件";
  const frag=document.createDocumentFragment();
- state.rows.slice(0,5000).forEach(r=>{
+ state.rows.slice(0,500).forEach(r=>{
   const el=document.createElement("div");el.className="vb-entry";const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
   strong.textContent=r.alias;small.textContent=r.file+" · offset "+r.offset+" / consonant "+r.consonant+" / cutoff "+r.cutoff+" / preutterance "+r.preutterance+" / overlap "+r.overlap;info.append(strong,small);
   const play=document.createElement("button");play.type="button";play.textContent="▶ 試聴";play.disabled=!state.files.has(r.file)&&!state.entries.has(r.file);play.addEventListener("click",()=>preview(r.file,play));
   const status=document.createElement("span");status.className="vb-state";status.textContent=play.disabled?"WAVなし":(r.valid?"OK":"数値要確認");el.append(info,status,play);frag.append(el);
  });
- root.append(frag);if(state.rows.length>5000)$("vbSummary").textContent+=" / 表示は先頭5000件";
+ root.append(frag);if(state.rows.length>500)$("vbSummary").textContent+=" / 一覧表示は先頭500件（歌唱用エイリアスは全件利用）";
 }
 async function preview(path,button){
  try{button.disabled=true;button.textContent="準備中…";let blob=state.files.get(path);if(!blob){const e=state.entries.get(path);if(!e)throw Error("WAVが見つかりません");blob=await zipFile(e);}
@@ -152,7 +152,23 @@ $("vbClear").addEventListener("click",async()=>{
  }finally{$("vbClear").disabled=false;}
 });
 
-const decodedCache=new Map();let synthContext=null,synthSources=[],worldlineClient=null;
+const decodedCache=new Map();
+const DECODED_CACHE_LIMIT=24*1024*1024;
+function getDecodedBuffer(path){
+ const value=decodedCache.get(path);
+ if(value){decodedCache.delete(path);decodedCache.set(path,value);}
+ return value||null;
+}
+function cacheDecodedBuffer(path,buffer){
+ decodedCache.delete(path);decodedCache.set(path,buffer);
+ let bytes=0;
+ for(const item of decodedCache.values())bytes+=item.length*item.numberOfChannels*4;
+ while(bytes>DECODED_CACHE_LIMIT&&decodedCache.size>1){
+  const oldestKey=decodedCache.keys().next().value,oldest=decodedCache.get(oldestKey);
+  decodedCache.delete(oldestKey);bytes-=oldest.length*oldest.numberOfChannels*4;
+ }
+}
+let synthContext=null,synthSources=[],worldlineClient=null;
 function getWorldlineClient(){
  if(!window.VBSWorldlineWorkerClient?.WorldlineWorkerClient)throw Error("端末内WASM音声エンジンが読み込まれていません。ページを再読み込みしてください。");
  if(!worldlineClient)worldlineClient=new window.VBSWorldlineWorkerClient.WorldlineWorkerClient();
@@ -276,13 +292,12 @@ function kanaToHiragana(value){
  return null;
 }
 async function sampleBuffer(path){
- if(decodedCache.has(path))return decodedCache.get(path);
+ const cached=getDecodedBuffer(path);if(cached)return cached;
  let blob=state.files.get(path);if(!blob){const entry=state.entries.get(path);if(!entry)throw Error("原音WAVが見つかりません: "+path);blob=await zipFile(entry);}
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("このブラウザは音声合成に対応していません。");
  synthContext=synthContext||new AC();if(synthContext.state==="suspended")await synthContext.resume();
  const buffer=await synthContext.decodeAudioData(await blob.arrayBuffer());
- decodedCache.set(path,buffer);
- if(decodedCache.size>48)decodedCache.delete(decodedCache.keys().next().value);
+ cacheDecodedBuffer(path,buffer);
  return buffer;
 }
 function noteEdgeEnvelope(index,count,fadeIn,fadeOut){
