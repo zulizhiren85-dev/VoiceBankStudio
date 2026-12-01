@@ -336,15 +336,25 @@ async function playNotes(notes,options={}){
  const ordered=notes.slice().sort((a,b)=>Number(a.start)-Number(b.start)),plans=[],missing=[];let previous="",previousEnd=-Infinity;
  for(let noteIndex=0;noteIndex<ordered.length;noteIndex++){
   const n=ordered[noteIndex],start=Math.max(0,Number(n.start)||0),beats=Math.max(.05,Number(n.beats)||1);
-  const rawLyric=String(n.lyric||"").trim().normalize("NFC");
-  // 促音「っ」は独立した原音を鳴らさず、その音符ぶんを閉鎖・無音区間にする。
-  if(rawLyric==="っ"||rawLyric==="ッ"){
+  const rawLyric=String(n.lyric||"").normalize("NFC").replace(/[\\s　]/gu,"");
+  const normalizedLyric=kanaToHiragana(rawLyric);
+  // 小さい「っ」は原音を検索せず、音符の時間だけを無音として確保する。
+  if(/^っ+$/u.test(normalizedLyric)){
    previous="";previousEnd=start+beats;continue;
+  }
+  // 長音記号は独立した原音を検索しない。直前の発音を同じ音程で伸ばす。
+  if(/^[ーｰ]+$/u.test(rawLyric)){
+   const prior=plans[plans.length-1];
+   if(prior&&Math.abs((prior.start+prior.beats)-start)<.08&&pitchNumber(prior.playPitch)===pitchNumber(transposePitch(n.pitch))){
+    prior.beats+=beats;
+    prior.n.beats=(Number(prior.n.beats)||1)+beats;
+   }
+   previousEnd=start+beats;continue;
   }
   const first=!!n.cutBefore||start-previousEnd>.05,playPitch=transposePitch(n.pitch);
   const spokenLyric=spokenLyricForNote(n,noteIndex,ordered);
   const row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
-  previous=(rawLyric==="ー"||rawLyric==="ｰ")?spokenLyric:n.lyric;
+  previous=n.lyric;
   previousEnd=start+beats;
   if(!row||!row.valid){missing.push(String(n.lyric||"（空欄）"));continue;}
   if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
