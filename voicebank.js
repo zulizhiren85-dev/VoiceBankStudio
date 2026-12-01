@@ -251,17 +251,27 @@ function kanaToHiragana(value){
  }
  for(const c of candidates)variants.push(c);
  for(const candidate of variants){
-  const rows=lookup.get(aliasKey(candidate));if(!rows||!rows.length)continue;
-  if(rows.length===1)return rows[0];
-  if(midi!==null){
-   const ranked=rows.map(row=>{
-    const match=row.file.match(/(?:^|\/)([A-G])([#B]?)(-?\d)(?:\/|$)/i);
-    const root=match?pitchNumber(match[1]+match[2]+match[3]):null;
-    return {row,distance:root===null?Infinity:Math.abs(root-midi)};
-   }).sort((a,b)=>a.distance-b.distance);
-   if(Number.isFinite(ranked[0].distance))return ranked[0].row;
+  const rows=lookup.get(aliasKey(candidate));if(rows&&rows.length){
+   if(rows.length===1)return rows[0];
+   if(midi!==null){
+    const ranked=rows.map(row=>{
+     const match=row.file.match(/(?:^|\/)([A-G])([#B]?)(-?\d)(?:\/|$)/i);
+     const root=match?pitchNumber(match[1]+match[2]+match[3]):null;
+     return {row,distance:root===null?Infinity:Math.abs(root-midi)};
+    }).sort((a,b)=>a.distance-b.distance);
+    if(Number.isFinite(ranked[0].distance))return ranked[0].row;
+   }
+   return rows[0];
   }
-  return rows[0];
+  // Some multi-pitch banks bake the root note into each oto alias (e.g. "a あC4")
+  // instead of using prefix.map. Match that suffix and select the nearest root.
+  const pitched=state.rows.map(row=>{
+   const match=String(row.alias||"").match(/^(.*?)([A-G])([#B]?)(-?\\d)$/i);
+   if(!match||aliasKey(match[1])!==aliasKey(candidate))return null;
+   const root=pitchNumber(match[2]+match[3]+match[4]);
+   return {row,distance:midi===null||root===null?Infinity:Math.abs(root-midi)};
+  }).filter(Boolean).sort((a,b)=>a.distance-b.distance);
+  if(pitched.length)return pitched[0].row;
  }
  return null;
 }
