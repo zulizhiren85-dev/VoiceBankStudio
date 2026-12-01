@@ -259,7 +259,7 @@
       "lyric": "う",
       "beats": 0.145833,
       "start": 60.947917,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 33,
@@ -627,7 +627,7 @@
       "lyric": "ふぉ",
       "beats": 0.091667,
       "start": 75.779167,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 79,
@@ -755,7 +755,7 @@
       "lyric": "く",
       "beats": 0.2375,
       "start": 81.114583,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 95,
@@ -1475,7 +1475,7 @@
       "lyric": "た",
       "beats": 0.29375,
       "start": 114.71875,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 185,
@@ -1971,7 +1971,7 @@
       "lyric": "の",
       "beats": 0.091667,
       "start": 145.354167,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 247,
@@ -2211,7 +2211,7 @@
       "lyric": "の",
       "beats": 0.420833,
       "start": 155.1625,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 277,
@@ -2547,7 +2547,7 @@
       "lyric": "っ",
       "beats": 0.145833,
       "start": 176.008333,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 319,
@@ -2755,7 +2755,7 @@
       "lyric": "ざ",
       "beats": 0.2375,
       "start": 222.28125,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 345,
@@ -4355,7 +4355,7 @@
       "lyric": "わ",
       "beats": 0.129167,
       "start": 342.108333,
-      "cutBefore": false
+      "cutBefore": true
     },
     {
       "id": 545,
