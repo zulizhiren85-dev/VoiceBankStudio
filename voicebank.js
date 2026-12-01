@@ -266,7 +266,7 @@ function kanaToHiragana(value){
   // Some multi-pitch banks bake the root note into each oto alias (e.g. "a あC4")
   // instead of using prefix.map. Match that suffix and select the nearest root.
   const pitched=state.rows.map(row=>{
-   const match=String(row.alias||"").match(/^(.*?)([A-G])([#B]?)(-?\\d)$/i);
+   const match=String(row.alias||"").match(/^(.*?)([A-G])([#B]?)(-?\d)$/i);
    if(!match||aliasKey(match[1])!==aliasKey(candidate))return null;
    const root=pitchNumber(match[2]+match[3]+match[4]);
    return {row,distance:midi===null||root===null?Infinity:Math.abs(root-midi)};
