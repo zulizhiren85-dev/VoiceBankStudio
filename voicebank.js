@@ -297,6 +297,19 @@ function spokenLyricForNote(note,index,ordered){
  const text=String(note.lyric||"").trim().normalize("NFC");
  if(!text)return text;
  if(note.pronunciation)return String(note.pronunciation).trim().normalize("NFC");
+ // 長音記号は直前の発音の母音を引き継ぎ、母音だけを伸ばす。
+ if(text==="ー"||text==="ｰ"){
+  for(let i=index-1;i>=0;i--){
+   const previousText=String(ordered[i]?.lyric||"").trim().normalize("NFC");
+   if(!previousText||previousText==="っ"||previousText==="ッ"||previousText==="ー"||previousText==="ｰ")continue;
+   const vowel=vowelOf(previousText);
+   const kana={a:"あ",i:"い",u:"う",e:"え",o:"お"}[vowel];
+   return kana||text;
+  }
+  return text;
+ }
+ // 「っ／ッ」は音源を鳴らさない促音区間として再生ループ側で処理する。
+ if(text==="っ"||text==="ッ")return text;
  // 「を」は助詞としての発音が常に「お」。
  if(text==="を")return "お";
  const previous=ordered[index-1];
@@ -321,10 +334,18 @@ async function playNotes(notes,options={}){
  const transpose=Math.max(-24,Math.min(24,Number.isFinite(transposeRaw)?Math.round(transposeRaw):0));
  const transposePitch=p=>{const midi=pitchNumber(p);if(midi===null)return p;const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],value=midi+transpose;return names[((value%12)+12)%12]+(Math.floor(value/12)-1);};
  const ordered=notes.slice().sort((a,b)=>Number(a.start)-Number(b.start)),plans=[],missing=[];let previous="",previousEnd=-Infinity;
- for(const n of ordered){
-  const start=Math.max(0,Number(n.start)||0),beats=Math.max(.05,Number(n.beats)||1);
-  const first=!!n.cutBefore||start-previousEnd>.05,playPitch=transposePitch(n.pitch),spokenLyric=spokenLyricForNote(n,ordered.indexOf(n),ordered),row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
-  previous=n.lyric;previousEnd=start+beats;
+ for(let noteIndex=0;noteIndex<ordered.length;noteIndex++){
+  const n=ordered[noteIndex],start=Math.max(0,Number(n.start)||0),beats=Math.max(.05,Number(n.beats)||1);
+  const rawLyric=String(n.lyric||"").trim().normalize("NFC");
+  // 促音「っ」は独立した原音を鳴らさず、その音符ぶんを閉鎖・無音区間にする。
+  if(rawLyric==="っ"||rawLyric==="ッ"){
+   previous="";previousEnd=start+beats;continue;
+  }
+  const first=!!n.cutBefore||start-previousEnd>.05,playPitch=transposePitch(n.pitch);
+  const spokenLyric=spokenLyricForNote(n,noteIndex,ordered);
+  const row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
+  previous=(rawLyric==="ー"||rawLyric==="ｰ")?spokenLyric:n.lyric;
+  previousEnd=start+beats;
   if(!row||!row.valid){missing.push(String(n.lyric||"（空欄）"));continue;}
   if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
   else missing.push(String(n.lyric||"（WAV読込失敗）"));
