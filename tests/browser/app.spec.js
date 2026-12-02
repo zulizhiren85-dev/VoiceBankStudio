@@ -193,6 +193,68 @@ test("local singing renders a VCV note to WAV without uploading the voicebank", 
   expect(serverRequests).toEqual([]);
 });
 
+test("local singing stress test renders all 672 notes without repeated voicebank uploads", async ({ page }) => {
+  test.setTimeout(240000);
+  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
+  await page.locator("#vbZip").setInputFiles(zipPath);
+  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
+
+  const stressProject = {
+    app: "VoiceBankStudio", version: 2, bpm: 110, meter: "4/4", keyShift: 0,
+    notes: Array.from({ length: 672 }, (_, i) => ({
+      id: i + 1, pitch: "C4", lyric: "あ",
+      start: i * 0.25, beats: 0.18, cutBefore: i === 0 || i % 32 === 0
+    }))
+  };
+  await page.locator("#load").setInputFiles({
+    name: "672-note-stress.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(stressProject))
+  });
+  await expect(page.locator("#msg")).toContainText("プロジェクトを読み込みました");
+  await expect(page.locator("#notes .note")).toHaveCount(672);
+
+  await page.locator("#confirmVoicePlay").check();
+  const started = Date.now();
+  await page.locator("#voicePlay").click();
+  await expect(page.locator("#voicePlayStatus")).toContainText("生成音符：672", { timeout: 210000 });
+  const elapsedMs = Date.now() - started;
+  const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
+  expect(api.zipLoaded).toBe(true);
+  expect(api.otoEntries).toBe(2);
+  await expect(page.locator("#downloadRender")).toBeEnabled();
+  console.log("672-note local synthesis completed in " + (elapsedMs / 1000).toFixed(2) + " seconds");
+});
+
+test("force stop cancels a running local synthesis without clearing the voicebank", async ({ page }) => {
+  test.setTimeout(90000);
+  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
+  await page.locator("#vbZip").setInputFiles(zipPath);
+  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
+  const project = {
+    app: "VoiceBankStudio", version: 2, bpm: 110, meter: "4/4", keyShift: 0,
+    notes: Array.from({ length: 96 }, (_, i) => ({
+      id: i + 1, pitch: "C4", lyric: "あ",
+      start: i * 0.25, beats: 0.18, cutBefore: i === 0
+    }))
+  };
+  await page.locator("#load").setInputFiles({
+    name: "cancel-stress.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(project))
+  });
+  await page.locator("#confirmVoicePlay").check();
+  await page.locator("#voicePlay").click();
+  await expect(page.locator("#cancelVoiceRender")).toBeVisible();
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#cancelVoiceRender").click();
+  await expect(page.locator("#voicePlayStatus")).toContainText("歌唱処理を強制停止しました。");
+  await expect(page.locator("#voicePlay")).toBeEnabled();
+  const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
+  expect(api.zipLoaded).toBe(true);
+  expect(api.otoEntries).toBe(2);
+  expect(api.workerActive).toBe(false);
+});
+
 test("local singing clearly blocks CVVC until sequence phonemizing is ported", async ({ page }) => {
   const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
   await page.locator("#vbZip").setInputFiles(zipPath);
