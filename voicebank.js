@@ -168,7 +168,8 @@ function cacheDecodedBuffer(path,buffer){
   decodedCache.delete(oldestKey);bytes-=oldest.length*oldest.numberOfChannels*4;
  }
 }
-let synthContext=null,synthSources=[],worldlineClient=null;
+let synthContext=null,synthSources=[],worldlineClient=null,synthesisGeneration=0;
+function assertSynthesisActive(generation){if(generation!==synthesisGeneration)throw Error("歌唱処理は強制停止されました。");}
 function getWorldlineClient(){
  if(!window.VBSWorldlineWorkerClient?.WorldlineWorkerClient)throw Error("端末内WASM音声エンジンが読み込まれていません。ページを再読み込みしてください。");
  if(!worldlineClient)worldlineClient=new window.VBSWorldlineWorkerClient.WorldlineWorkerClient();
@@ -343,7 +344,7 @@ async function playNotes(notes,options={}){
  if(!Array.isArray(notes)||!notes.length)throw Error("曲に音符がありません。");
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("音声再生に対応していません。");
  if(!window.VBSOpenUtauWorldline?.resampleWorldline)throw Error("Worldlineリサンプラーが読み込まれていません。");
- synthContext=synthContext||new AC();await synthContext.resume();
+ synthContext=synthContext||new AC();await synthContext.resume();assertSynthesisActive(generation);
  synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];
  const transposeRaw=options.transpose!==undefined?Number(options.transpose):Number(options.octave||0)*12;
  const transpose=Math.max(-24,Math.min(24,Number.isFinite(transposeRaw)?Math.round(transposeRaw):0));
@@ -438,7 +439,7 @@ async function playNotes(notes,options={}){
  source.start(synthContext.currentTime+.12);synthSources.push(source);
  return {scheduled:aliases.length,aliases,engine:"独自処理",samples:mix,sampleRate:44100};
 }
-function stopSinging(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
+function stopSinging(){\n synthesisGeneration++;\n synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];\n if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}\n}
 window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stop:stopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
 (async()=>{
  try{
