@@ -14,7 +14,7 @@ test("Bystander Salamander score has a complete, ordered 672-note transcription"
     assert.ok(Number.isInteger(note.id)&&note.id>0,"note id must be a positive integer");
     assert.ok(!ids.has(note.id),"duplicate note id "+note.id);
     ids.add(note.id);
-    assert.match(note.pitch,/^[A-G](?:#|b)?-?\\d+$/,"invalid pitch at note "+note.id);
+    assert.match(note.pitch,/^[A-G](?:#|b)?-?\d+$/,"invalid pitch at note "+note.id);
     assert.ok(typeof note.lyric==="string"&&note.lyric.trim(),"empty lyric at note "+note.id);
     assert.ok(Number.isFinite(note.start)&&note.start>=0,"invalid start at note "+note.id);
     assert.ok(Number.isFinite(note.beats)&&note.beats>0,"invalid duration at note "+note.id);
