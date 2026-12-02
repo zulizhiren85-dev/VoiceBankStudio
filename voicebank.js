@@ -76,7 +76,7 @@ async function deleteVoicebankArchive(){
  try{await new Promise((resolve,reject)=>{const tx=db.transaction(VOICEBANK_STORE,"readwrite");tx.objectStore(VOICEBANK_STORE).delete("active");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error("保存音源を削除できません。"));});}
  finally{db.close();}
 }
-const norm=s=>String(s||"").replace(/\/g,"/").replace(/^\/+/,"");
+const norm=s=>String(s||"").replace(/\\/g,"/").replace(/^\/+/,"");
 function parseOto(text,prefix){
  const rows=[],lines=text.replace(/^\uFEFF/,"").split(/\r?\n/);
  for(let i=0;i<lines.length;i++){
