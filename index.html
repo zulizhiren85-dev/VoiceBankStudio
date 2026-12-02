@@ -355,7 +355,13 @@ $('voicePlay').addEventListener('click',async()=>{
    if(ordered[i].start<ordered[i-1].start+ordered[i-1].beats)throw Error('現在は音符の重なりに未対応です。開始拍をずらして単旋律にしてください。');
   }
   report('端末内で原音を解析し、独自処理で歌声を合成しています…\n音符数：'+songNotes.length+(normalizedLongVowelCount?' / 長音記号を母音に変換：'+normalizedLongVowelCount+'箇所':''));
-  const result=await api.playNotes(songNotes,{bpm,volume:Number($('volume').value)||35,transpose});
+  const result=await api.playNotes(songNotes,{
+   bpm,volume:Number($('volume').value)||35,transpose,
+   onProgress:progress=>{
+    if(!progress.completed)return;
+    report('端末内で歌声を合成しています…\n処理済み：'+progress.completed+' / '+progress.total+' 音符');
+   }
+  });
   if(!result||!(result.samples instanceof Float32Array)||!result.samples.length)throw Error('端末内エンジンから有効な歌声データが返りませんでした。');
   const blob=encodePcm16Wav(result.samples,result.sampleRate||44100);
   if(blob.size<44)throw Error('WAVの生成に失敗しました。');
@@ -396,4 +402,4 @@ $('worldlineWasmTest').addEventListener('click',async()=>{
  }catch(err){status.textContent='WASMテスト失敗：'+(err&&err.message?err.message:String(err));}
  finally{btn.disabled=false;}
 });
-</script><script src="openutau-browser/phrase-timeline.js?v=20261130-03" defer></script><script src="assets/worldline/worldline_wasm_smoke_binary.js" defer></script><script src="assets/worldline/worldline_wasm_api_binary.js" defer></script><script src="openutau-browser/worldline-dsp.js?v=20261130-01" defer></script><script src="openutau-browser/worldline-worker-client.js?v=20261202-fast3" defer></script><script src="openutau-browser/worldline-resampler.js?v=20261202-fast3" defer></script><script src="openutau-browser/japanese-vcv.js?v=20261130-01" defer></script><script src="openutau-browser/japanese-cvvc.js?v=20261130-01" defer></script><script src="voicebank-create.js?v=20261123-01" defer></script><script src="voicebank.js?v=20261202-index2" defer></script></body></html>
+</script><script src="openutau-browser/phrase-timeline.js?v=20261130-03" defer></script><script src="assets/worldline/worldline_wasm_smoke_binary.js" defer></script><script src="assets/worldline/worldline_wasm_api_binary.js" defer></script><script src="openutau-browser/worldline-dsp.js?v=20261130-01" defer></script><script src="openutau-browser/worldline-worker-client.js?v=20261202-fast3" defer></script><script src="openutau-browser/worldline-resampler.js?v=20261202-fast3" defer></script><script src="openutau-browser/japanese-vcv.js?v=20261130-01" defer></script><script src="openutau-browser/japanese-cvvc.js?v=20261130-01" defer></script><script src="voicebank-create.js?v=20261123-01" defer></script><script src="voicebank.js?v=20261202-index3" defer></script></body></html>
