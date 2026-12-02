@@ -68,9 +68,12 @@
       // voicebank. Never transfer their backing buffers: postMessage transfer
       // detaches them on this thread. Copy into per-call buffers, then transfer
       // only those temporary buffers to keep the cache valid.
-      const f0 = new Float64Array(features.f0).buffer;
-      const spectralEnvelope = new Float64Array(features.spectralEnvelope).buffer;
-      const aperiodicity = new Float64Array(features.aperiodicity).buffer;
+      const owned = features.transferOwnership === true;
+      const wholeBuffer = value => value.byteOffset === 0 && value.byteLength === value.buffer.byteLength;
+      const direct = owned && wholeBuffer(features.f0) && wholeBuffer(features.spectralEnvelope) && wholeBuffer(features.aperiodicity);
+      const f0 = (direct ? features.f0 : new Float64Array(features.f0)).buffer;
+      const spectralEnvelope = (direct ? features.spectralEnvelope : new Float64Array(features.spectralEnvelope)).buffer;
+      const aperiodicity = (direct ? features.aperiodicity : new Float64Array(features.aperiodicity)).buffer;
       const transferable = {
         frames: features.frames, bins: features.bins, sampleRate: features.sampleRate,
         hopSize: features.hopSize, fftSize: features.fftSize,
@@ -83,7 +86,7 @@
       if (hasAny && !hasAll) return Promise.reject(new Error("All four expression curves must match the frame count."));
       const transfer = [f0, spectralEnvelope, aperiodicity];
       if (hasAll) curveNames.forEach((name, i) => {
-        const buffer = new Float64Array(supplied[i]).buffer;
+        const buffer = (direct && wholeBuffer(supplied[i]) ? supplied[i] : new Float64Array(supplied[i])).buffer;
         transferable[name] = buffer;
         transfer.push(buffer);
       });
