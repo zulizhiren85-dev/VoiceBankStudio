@@ -95,7 +95,7 @@ test("voicebank ZIP loads oto.ini aliases and exposes valid WAV preview", async 
   await expect(page.locator("#vbRows .vb-entry")).toHaveCount(2);
   await expect(page.locator("#vbRows .vb-entry button").first()).toBeEnabled();
   const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
-  expect(api.scriptVersion).toBe("20261202-index2");
+  expect(api.scriptVersion).toBe("20261202-index3");
   expect(api.otoEntries).toBe(2);
   expect(api.zipLoaded).toBe(true);
   await page.evaluate(() => window.VoiceBankStudioVoicebank.forceStop());
