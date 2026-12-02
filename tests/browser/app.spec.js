@@ -32,9 +32,10 @@ test("OpenUtau server readiness check reports available phonemizers", async ({ p
 });
 
 test("main interface loads without uncaught page errors", async ({ page }) => {
-  await page.locator("#diagnostics summary").click();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/");
+  await page.locator("#diagnostics summary").click();
   await expect(page.locator("#notes .note")).toHaveCount(42);
   await expect(page.locator("#worldlineWasmTest")).toBeVisible();
   await expect(page.locator("#voicePlay")).toBeVisible();
@@ -215,8 +216,13 @@ test("voicebank ZIP loads oto.ini aliases and exposes valid WAV preview", async 
   await expect(page.locator("#vbRows .vb-entry")).toHaveCount(2);
   await expect(page.locator("#vbRows .vb-entry button").first()).toBeEnabled();
   const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
+  expect(api.scriptVersion).toBe("20261202-debug1");
   expect(api.otoEntries).toBe(2);
   expect(api.zipLoaded).toBe(true);
+  await page.evaluate(() => window.VoiceBankStudioVoicebank.forceStop());
+  const afterForceStop = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
+  expect(afterForceStop.zipLoaded).toBe(true);
+  expect(afterForceStop.otoEntries).toBe(2);
   await expect(page.locator("#vbStatus")).toContainText("端末内保存完了", { timeout: 15000 });
   await page.reload();
   await expect(page.locator("#vbStatus")).toContainText("保存済み音源を復元しました", { timeout: 15000 });
