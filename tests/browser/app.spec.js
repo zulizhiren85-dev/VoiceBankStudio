@@ -43,7 +43,7 @@ test("main interface loads without uncaught page errors", async ({ page }) => {
 });
 
 test("score notes can be added, edited, and deleted", async ({ page }) => {
-  await page.locator("details.song-editor summary").click();
+  await page.getByText("歌詞・音符の編集を開く").click();
   const initial = await page.locator("#notes .note").count();
   await page.locator("#add").click();
   await expect(page.locator("#notes .note")).toHaveCount(initial + 1);
@@ -75,138 +75,17 @@ test("project JSON can be exported and imported", async ({ page }) => {
   await expect(page.locator("#msg")).toContainText("プロジェクトを読み込みました");
 });
 
-test("local audio import and analysis work with a WAV fixture", async ({ page }) => {
-  const wavPath = path.join(__dirname, "fixtures", "test-tone.wav");
-  await page.locator("#audioFile").setInputFiles(wavPath);
-  await page.locator("#loadAudio").click();
-  await expect(page.locator("#fileInfo")).toContainText("段階4/4 成功", { timeout: 15000 });
-  await expect(page.locator("#analysis")).toContainText("読み込み完了", { timeout: 15000 });
-  await expect(page.locator("#analyze")).toBeEnabled();
-  await page.locator("#analyze").click();
-  await expect(page.locator("#analysis")).toContainText("解析ベータ完了", { timeout: 15000 });
-  await expect(page.locator("#analysisToSong")).toBeEnabled();
-  await page.locator("#analysisToSong").click();
-  await expect(page.locator("#msg")).toContainText("仮メロディ");
+test("removed source-analysis and video URL tools stay absent", async ({ page }) => {
+  await expect(page.locator("#audioFile")).toHaveCount(0);
+  await expect(page.locator("#analyze")).toHaveCount(0);
+  await expect(page.locator("#analysis")).toHaveCount(0);
+  await expect(page.locator("#sourceUrl")).toHaveCount(0);
+  await expect(page.locator("#registerUrl")).toHaveCount(0);
 });
 
-test("local analysis mixes stereo channels and reports denser pitch samples", async ({ page }) => {
-  const sampleRate = 16000;
-  const sampleCount = sampleRate * 1.5;
-  const wav = Buffer.alloc(44 + sampleCount * 4);
-  wav.write("RIFF", 0);
-  wav.writeUInt32LE(wav.length - 8, 4);
-  wav.write("WAVE", 8);
-  wav.write("fmt ", 12);
-  wav.writeUInt32LE(16, 16);
-  wav.writeUInt16LE(1, 20);
-  wav.writeUInt16LE(2, 22);
-  wav.writeUInt32LE(sampleRate, 24);
-  wav.writeUInt32LE(sampleRate * 4, 28);
-  wav.writeUInt16LE(4, 32);
-  wav.writeUInt16LE(16, 34);
-  wav.write("data", 36);
-  wav.writeUInt32LE(sampleCount * 4, 40);
-  for (let i = 0; i < sampleCount; i++) {
-    const right = Math.round(0.5 * 32767 * Math.sin(2 * Math.PI * 220 * i / sampleRate));
-    wav.writeInt16LE(0, 44 + i * 4);
-    wav.writeInt16LE(right, 46 + i * 4);
-  }
-
-  await page.locator("#audioFile").setInputFiles({
-    name: "right-channel-tone.wav",
-    mimeType: "audio/wav",
-    buffer: wav,
-  });
-  await page.locator("#loadAudio").click();
-  await expect(page.locator("#fileInfo")).toContainText("段階4/4 成功", { timeout: 15000 });
-  await page.locator("#analyze").click();
-  await expect(page.locator("#analysis")).toContainText("解析ベータ完了", { timeout: 15000 });
-  await expect(page.locator("#analysis")).toContainText("A3");
-  await expect(page.locator("#analysis")).toContainText("入力チャンネル：2ch");
-  await expect(page.locator("#analysis")).toContainText("音程サンプル最大600点");
-  await expect(page.locator("#analysisToSong")).toBeEnabled();
-});
-
-test("local tempo analysis estimates a synthetic 120 BPM click track", async ({ page }) => {
-  const sampleRate = 16000;
-  const sampleCount = sampleRate * 8;
-  const wav = Buffer.alloc(44 + sampleCount * 2);
-  wav.write("RIFF", 0);
-  wav.writeUInt32LE(wav.length - 8, 4);
-  wav.write("WAVE", 8);
-  wav.write("fmt ", 12);
-  wav.writeUInt32LE(16, 16);
-  wav.writeUInt16LE(1, 20);
-  wav.writeUInt16LE(1, 22);
-  wav.writeUInt32LE(sampleRate, 24);
-  wav.writeUInt32LE(sampleRate * 2, 28);
-  wav.writeUInt16LE(2, 32);
-  wav.writeUInt16LE(16, 34);
-  wav.write("data", 36);
-  wav.writeUInt32LE(sampleCount * 2, 40);
-  const interval = sampleRate / 2;
-  const clickLength = Math.floor(sampleRate * 0.015);
-  for (let i = 0; i < sampleCount; i++) {
-    const phase = i % interval;
-    const sample = phase < clickLength
-      ? Math.round(0.65 * 32767 * Math.sin(2 * Math.PI * 900 * phase / sampleRate))
-      : 0;
-    wav.writeInt16LE(sample, 44 + i * 2);
-  }
-
-  await page.locator("#audioFile").setInputFiles({
-    name: "120-bpm-click.wav",
-    mimeType: "audio/wav",
-    buffer: wav,
-  });
-  await page.locator("#loadAudio").click();
-  await expect(page.locator("#fileInfo")).toContainText("段階4/4 成功", { timeout: 15000 });
-  await page.locator("#analyze").click();
-  await expect(page.locator("#analysis")).toContainText("解析ベータ完了", { timeout: 15000 });
-  await expect(page.locator("#analysis")).toContainText("120 BPM");
-});
-
-test("voicebank creator imports audio and exports a valid oto.ini entry", async ({ page }) => {
-  const sampleRate = 44100;
-  const sampleCount = sampleRate;
-  const wav = Buffer.alloc(44 + sampleCount * 2);
-  wav.write("RIFF", 0);
-  wav.writeUInt32LE(wav.length - 8, 4);
-  wav.write("WAVE", 8);
-  wav.write("fmt ", 12);
-  wav.writeUInt32LE(16, 16);
-  wav.writeUInt16LE(1, 20);
-  wav.writeUInt16LE(1, 22);
-  wav.writeUInt32LE(sampleRate, 24);
-  wav.writeUInt32LE(sampleRate * 2, 28);
-  wav.writeUInt16LE(2, 32);
-  wav.writeUInt16LE(16, 34);
-  wav.write("data", 36);
-  wav.writeUInt32LE(sampleCount * 2, 40);
-  for (let i = 0; i < sampleCount; i++) {
-    wav.writeInt16LE(Math.round(0.25 * 32767 * Math.sin(2 * Math.PI * 220 * i / sampleRate)), 44 + i * 2);
-  }
-
-  await page.locator("#vbCreateAlias").fill("あ");
-  await page.locator("#vbCreateFilename").fill("test-a.wav");
-  await page.locator("#vbCreateImport").setInputFiles({
-    name: "recorded-source.wav",
-    mimeType: "audio/wav",
-    buffer: wav,
-  });
-  await expect(page.locator("#vbCreateAdd")).toBeEnabled({ timeout: 15000 });
-  await page.locator("#vbCreateAdd").click();
-  await expect(page.locator("#vbCreateList")).toContainText("test-a.wav");
-  await expect(page.locator("#vbCreateList")).toContainText("あ");
-  await expect(page.locator("#vbCreateDownloadOto")).toBeEnabled();
-
-  const downloadPromise = page.waitForEvent("download");
-  await page.locator("#vbCreateDownloadOto").click();
-  const download = await downloadPromise;
-  const stream = await download.createReadStream();
-  let output = "";
-  for await (const chunk of stream) output += chunk.toString("utf8");
-  expect(output).toContain("test-a.wav=あ,0.0,100.0,-100.0,80.0,30.0");
+test("voicebank creator stays hidden in the singing-focused interface", async ({ page }) => {
+  await expect(page.locator("#voicebankCreate")).toBeHidden();
+  await expect(page.locator("#vbCreateImport")).toBeAttached();
 });
 
 test("voicebank ZIP loads oto.ini aliases and exposes valid WAV preview", async ({ page }) => {
@@ -216,7 +95,7 @@ test("voicebank ZIP loads oto.ini aliases and exposes valid WAV preview", async 
   await expect(page.locator("#vbRows .vb-entry")).toHaveCount(2);
   await expect(page.locator("#vbRows .vb-entry button").first()).toBeEnabled();
   const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
-  expect(api.scriptVersion).toBe("20261202-debug1");
+  expect(api.scriptVersion).toBe("20261202-index2");
   expect(api.otoEntries).toBe(2);
   expect(api.zipLoaded).toBe(true);
   await page.evaluate(() => window.VoiceBankStudioVoicebank.forceStop());
@@ -249,18 +128,6 @@ test("voicebank ZIP loads oto.ini aliases and exposes valid WAV preview", async 
   expect(cleared.otoEntries).toBe(0);
 });
 
-test("video URL registration validates service and enables preview", async ({ page }) => {
-  await page.locator("#sourceUrl").fill("https://youtu.be/_zOyL7yH9Vo");
-  await page.locator("#registerUrl").click();
-  await expect(page.locator("#urlStatus")).toContainText("YouTubeのURLを登録しました");
-  await expect(page.locator("#previewUrl")).toBeEnabled();
-  await page.locator("#previewUrl").click();
-  await expect(page.locator("#videoPreview")).toBeVisible();
-  await expect(page.locator("#youtubeFrame")).toHaveAttribute("src", /youtube-nocookie\.com\/embed/);
-});
-
-
-
 test("note-edge envelope reaches exact silence without a hard cutoff", async ({ page }) => {
   const values = await page.evaluate(() => {
     const envelope = window.VoiceBankStudioVoicebank.noteEdgeEnvelope;
@@ -292,7 +159,7 @@ test("local singing renders a VCV note to WAV without uploading the voicebank", 
   await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
   await expect(page.locator("#vbRows .vb-entry")).toHaveCount(2);
 
-  await page.locator("details.song-editor summary").click();
+  await page.getByText("歌詞・音符の編集を開く").click();
   const rows = page.locator("#notes .note");
   for (let i = await rows.count() - 1; i > 0; i--) {
     await rows.nth(i).locator('button[title="この音符を削除"]').click();
