@@ -86,3 +86,33 @@ test("Worldline synthesis safely copies a sliced feature view", async () => {
     global.Worker = originalWorker;
   }
 });
+
+test("Worldline synthesis transfers explicitly owned temporary arrays without copying", async () => {
+  const originalWorker = global.Worker;
+  global.Worker = FakeWorker;
+  try {
+    const client = new WorldlineWorkerClient();
+    const f0 = new Float64Array([110, 112]);
+    const spectralEnvelope = new Float64Array([1, 2, 3, 4]);
+    const aperiodicity = new Float64Array([0.1, 0.2, 0.3, 0.4]);
+    const curves = {
+      gender: new Float64Array([0, 0]), tension: new Float64Array([0, 0]),
+      breathiness: new Float64Array([0, 0]), voicing: new Float64Array([1, 1])
+    };
+    const pending = client.synthesize({
+      frames: 2, bins: 2, sampleRate: 44100, hopSize: 441, fftSize: 2048,
+      f0, spectralEnvelope, aperiodicity, transferOwnership: true
+    }, curves);
+    const sent = FakeWorker.instance.messages[0];
+    assert.equal(sent.message.features.f0, f0.buffer);
+    assert.equal(sent.message.features.spectralEnvelope, spectralEnvelope.buffer);
+    assert.equal(sent.message.features.aperiodicity, aperiodicity.buffer);
+    assert.equal(sent.message.features.gender, curves.gender.buffer);
+    assert.equal(sent.transfer[0], f0.buffer);
+    const pcm = new Float64Array([0.125]);
+    FakeWorker.instance.onmessage({ data: { id: sent.message.id, ok: true, type: "pcm", pcm: pcm.buffer } });
+    assert.deepEqual(Array.from(await pending), [0.125]);
+  } finally {
+    global.Worker = originalWorker;
+  }
+});
