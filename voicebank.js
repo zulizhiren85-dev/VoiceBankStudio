@@ -128,7 +128,7 @@ async function loadFiles(files,mode,options={}){
  }
  if(!state.rows.length)throw Error("oto.iniは見つかりましたが、有効な設定行がありません。");
  const missing=state.rows.filter(r=>!state.files.has(r.file)&&!state.entries.has(r.file)).length;render();
- $("vbStatus").textContent="読み込み完了！ oto.ini "+state.rows.length+"件 / WAV "+(state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length)+"件 / WAV欠損参照 "+missing+"件。音源データは端末内で処理され、サーバーには送信されません。";
+ $("vbStatus").textContent="読み込み完了！ oto.ini "+state.rows.length+"件 / WAV "+(state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length)+"件 / WAV欠損参照 "+missing+"件。音源データは端末内で処理され、サーバーには送信されません。\\n診断コード: 20261202-debug1";
  if(mode==="zip"&&options.persist!==false){
   $("vbStatus").textContent+="\n端末内ストレージへ音源ZIPを保存しています…";
   try{await saveVoicebankArchive(list[0]);$("vbStatus").textContent+="\n端末内保存完了。次回起動時に自動復元します。";}
