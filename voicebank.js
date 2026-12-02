@@ -169,7 +169,7 @@ function cacheDecodedBuffer(path,buffer){
  }
 }
 let synthContext=null,synthSources=[],worldlineClient=null,synthesisGeneration=0;
-function assertSynthesisActive(generation){if(generation!==synthesisGeneration)throw Error("歌唱処理は強制停止されました。");}
+function assertSynthesisActive(runToken){if(runToken!==synthesisGeneration)throw Error("歌唱処理は強制停止されました。");}
 function getWorldlineClient(){
  if(!window.VBSWorldlineWorkerClient?.WorldlineWorkerClient)throw Error("端末内WASM音声エンジンが読み込まれていません。ページを再読み込みしてください。");
  if(!worldlineClient)worldlineClient=new window.VBSWorldlineWorkerClient.WorldlineWorkerClient();
@@ -340,12 +340,12 @@ function spokenLyricForNote(note,index,ordered){
  return text;
 }
 async function playNotes(notes,options={}){
- const generation=synthesisGeneration;
+ const runToken=synthesisGeneration;
  if(!state.rows.length)throw Error("先にUTAU音源を読み込んでください。");
  if(!Array.isArray(notes)||!notes.length)throw Error("曲に音符がありません。");
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("音声再生に対応していません。");
  if(!window.VBSOpenUtauWorldline?.resampleWorldline)throw Error("Worldlineリサンプラーが読み込まれていません。");
- synthContext=synthContext||new AC();await synthContext.resume();assertSynthesisActive(generation);
+ synthContext=synthContext||new AC();await synthContext.resume();assertSynthesisActive(runToken);
  synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];
  const transposeRaw=options.transpose!==undefined?Number(options.transpose):Number(options.octave||0)*12;
  const transpose=Math.max(-24,Math.min(24,Number.isFinite(transposeRaw)?Math.round(transposeRaw):0));
