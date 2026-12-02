@@ -281,14 +281,18 @@ function restoreRegisteredVoicebank(archive){
 function saveRegisteredVoicebank(archive,archiveId){
  try{sessionStorage.setItem(voicebankSessionKey(archive),JSON.stringify({archiveId}));}catch(_){}
 }
-let activeVoiceRenderXhr=null,voiceRenderCancelled=false,voiceRenderGeneration=0;
+let activeVoiceRenderXhr=null,voiceRenderCancelled=false,voiceRenderGeneration=0,localVoiceRenderActive=false;
 function finishVoiceRenderCancellation(reason){
- if(!activeVoiceRenderXhr)return false;
+ if(!activeVoiceRenderXhr&&!localVoiceRenderActive)return false;
  voiceRenderCancelled=true;voiceRenderGeneration++;
  const xhr=activeVoiceRenderXhr;activeVoiceRenderXhr=null;
- try{xhr.abort();}catch(_){}
+ if(xhr){try{xhr.abort();}catch(_){}}
+ if(localVoiceRenderActive){
+  try{window.VoiceBankStudioVoicebank?.stop?.();}catch(_){}
+  localVoiceRenderActive=false;
+ }
  const status=$('voicePlayStatus');
- status.textContent=reason||'歌唱処理を中断しました。';
+ status.textContent=reason||'歌唱処理を強制停止しました。';
  $('msg').textContent=status.textContent;
  $('cancelVoiceRender').classList.add('hidden');
  confirmVoicePlay.checked=false;setButtonReady($('voicePlay'),false);
@@ -319,7 +323,8 @@ function encodePcm16Wav(samples,sampleRate=44100){
 $('voicePlay').addEventListener('click',async()=>{
  stop();invalidateRenderedAudio();
  const btn=$('voicePlay'),status=$('voicePlayStatus'),api=window.VoiceBankStudioVoicebank;
- btn.disabled=true;
+ btn.disabled=true;voiceRenderCancelled=false;localVoiceRenderActive=true;
+ $('cancelVoiceRender').classList.remove('hidden');
  const report=message=>{status.textContent=message;$('msg').textContent=message;};
  try{
   report('端末内の歌唱エンジンを準備しています…');
@@ -361,8 +366,9 @@ $('voicePlay').addEventListener('click',async()=>{
   updateRenderButtons();
   report('端末内歌唱が完了しました！\n生成音符：'+result.scheduled+' / 使用エイリアス：'+result.aliases.slice(0,8).join('、')+(result.aliases.length>8?' …':'')+'\n音声データはこのiPad内で生成され、サーバーへ送信されていません。');
  }catch(err){
-  report('ローカル歌唱エラー：'+(err&&err.message?err.message:String(err)));
+  if(!voiceRenderCancelled)report('ローカル歌唱エラー：'+(err&&err.message?err.message:String(err)));
  }finally{
+  localVoiceRenderActive=false;$('cancelVoiceRender').classList.add('hidden');
   btn.disabled=false;
   confirmVoicePlay.checked=false;
   setButtonReady(btn,false);
@@ -387,4 +393,4 @@ $('worldlineWasmTest').addEventListener('click',async()=>{
  }catch(err){status.textContent='WASMテスト失敗：'+(err&&err.message?err.message:String(err));}
  finally{btn.disabled=false;}
 });
-</script><script src="openutau-browser/phrase-timeline.js?v=20261130-03" defer></script><script src="assets/worldline/worldline_wasm_smoke_binary.js" defer></script><script src="assets/worldline/worldline_wasm_api_binary.js" defer></script><script src="openutau-browser/worldline-dsp.js?v=20261130-01" defer></script><script src="openutau-browser/worldline-worker-client.js?v=20261130-04" defer></script><script src="openutau-browser/worldline-resampler.js?v=20261130-02" defer></script><script src="openutau-browser/japanese-vcv.js?v=20261130-01" defer></script><script src="openutau-browser/japanese-cvvc.js?v=20261130-01" defer></script><script src="voicebank-create.js?v=20261123-01" defer></script><script src="voicebank.js?v=20261201-lite1" defer></script></body></html>
+</script><script src="openutau-browser/phrase-timeline.js?v=20261130-03" defer></script><script src="assets/worldline/worldline_wasm_smoke_binary.js" defer></script><script src="assets/worldline/worldline_wasm_api_binary.js" defer></script><script src="openutau-browser/worldline-dsp.js?v=20261130-01" defer></script><script src="openutau-browser/worldline-worker-client.js?v=20261130-04" defer></script><script src="openutau-browser/worldline-resampler.js?v=20261130-02" defer></script><script src="openutau-browser/japanese-vcv.js?v=20261130-01" defer></script><script src="openutau-browser/japanese-cvvc.js?v=20261130-01" defer></script><script src="voicebank-create.js?v=20261123-01" defer></script><script src="voicebank.js?v=20261202-cancel1" defer></script></body></html>
