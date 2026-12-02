@@ -414,6 +414,9 @@ async function playNotes(notes,options={}){
  const timeline=window.VBSOpenUtauPhraseTimeline?.createPhraseTimeline(plans,bpm,44100);
  if(!timeline)throw Error("フレーズタイミング処理が読み込まれていません。ページを再読み込みしてください。");
  const mix=new Float32Array(timeline.totalSamples);
+ const progress=typeof options.onProgress==="function"?options.onProgress:null;
+ if(progress){try{progress({completed:0,total:plans.length,stage:"start"});}catch(_){}}
+
  // Render locally first. Then schedule one finished buffer so long WASM jobs
  // cannot push note start times into the past on Safari.
  for(let planIndex=0;planIndex<plans.length;planIndex++){
@@ -453,6 +456,9 @@ async function playNotes(notes,options={}){
    monoByPath.delete(row.file);
    decodedCache.delete(row.file);
   }
+  if(progress&&((planIndex+1)%8===0||planIndex+1===plans.length)){
+   try{progress({completed:planIndex+1,total:plans.length,stage:"synthesis",alias:row.alias});}catch(_){}
+  }
  }
  for(let i=0;i<mix.length;i++)mix[i]=Math.max(-1,Math.min(1,mix[i]));
  const audio=synthContext.createBuffer(1,mix.length,44100);
@@ -468,7 +474,7 @@ function forceStopSinging(){
  stopPlayback();
  if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}
 }
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261202-index2",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!worldlineClient,workerPending:worldlineClient?.pending?.size||0})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261202-index3",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!worldlineClient,workerPending:worldlineClient?.pending?.size||0})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
