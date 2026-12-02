@@ -77,6 +77,20 @@ async function deleteVoicebankArchive(){
  finally{db.close();}
 }
 const norm=s=>String(s||"").replace(/\\/g,"/").replace(/^\/+/,"");
+
+async function readBlobArrayBuffer(blob,label){
+ let lastError=null;
+ for(let attempt=0;attempt<2;attempt++){
+  try{return await blob.arrayBuffer();}
+  catch(error){
+   lastError=error;
+   if(attempt===0){await new Promise(resolve=>setTimeout(resolve,100));continue;}
+  }
+ }
+ const name=lastError&&lastError.name?lastError.name:"Error";
+ const message=lastError&&lastError.message?lastError.message:String(lastError);
+ throw new Error(label+"の読み込みに失敗しました ("+name+"): "+message);
+}
 function parseOto(text,prefix){
  const rows=[],lines=text.replace(/^\uFEFF/,"").split(/\r?\n/);
  for(let i=0;i<lines.length;i++){
@@ -96,13 +110,13 @@ async function inflateRaw(bytes){
 }
 async function readZip(blob){
  if(blob.size>MAX_ARCHIVE)throw Error("ZIPは800MB以下のものを選択してください。");
- const tail=await blob.slice(Math.max(0,blob.size-65557)).arrayBuffer(),v=new DataView(tail);let end=-1;
+ const tail=await readBlobArrayBuffer(blob.slice(Math.max(0,blob.size-65557)),"ZIP末尾・目次"),v=new DataView(tail);let end=-1;
  for(let i=tail.byteLength-22;i>=0;i--)if(v.getUint32(i,true)===0x06054b50){end=i;break;}
  if(end<0)throw Error("ZIPの目次が見つかりません。破損または非対応形式の可能性があります。");
  const count=v.getUint16(end+10,true),size=v.getUint32(end+12,true),offset=v.getUint32(end+16,true);
  if(count===0xffff||size===0xffffffff||offset===0xffffffff)throw Error("64bit ZIPは現在未対応です。");
  if(count>MAX_ENTRIES)throw Error("ファイル数が多すぎます（上限50000件）。");
- const cd=await blob.slice(offset,offset+size).arrayBuffer(),d=new DataView(cd),b=new Uint8Array(cd),decoder=new TextDecoder("utf-8"),entries=new Map();let p=0,total=0;
+ const cd=await readBlobArrayBuffer(blob.slice(offset,offset+size),"ZIP中央ディレクトリ"),d=new DataView(cd),b=new Uint8Array(cd),decoder=new TextDecoder("utf-8"),entries=new Map();let p=0,total=0;
  for(let n=0;n<count;n++){
   if(d.getUint32(p,true)!==0x02014b50)throw Error("ZIPの目次データが不正です。");
   const flags=d.getUint16(p+8,true),method=d.getUint16(p+10,true),csize=d.getUint32(p+20,true),usize=d.getUint32(p+24,true),nl=d.getUint16(p+28,true),el=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),local=d.getUint32(p+42,true);
@@ -119,9 +133,9 @@ async function readZip(blob){
  return entries;
 }
 async function zipFile(e){
- const h=await state.archive.slice(e.local,e.local+30).arrayBuffer(),d=new DataView(h);
+ const h=await readBlobArrayBuffer(state.archive.slice(e.local,e.local+30),"ZIPヘッダー "+e.name),d=new DataView(h);
  if(d.getUint32(0,true)!==0x04034b50)throw Error("ZIPファイルの位置情報が不正です。");
- const start=e.local+30+d.getUint16(26,true)+d.getUint16(28,true),compressed=await state.archive.slice(start,start+e.csize).arrayBuffer();
+ const start=e.local+30+d.getUint16(26,true)+d.getUint16(28,true),compressed=await readBlobArrayBuffer(state.archive.slice(start,start+e.csize),"ZIP内ファイル "+e.name);
  const result=e.method===0?compressed:await inflateRaw(compressed);
  if(result.byteLength!==e.usize)throw Error("展開サイズが一致しません。ZIPが破損している可能性があります。");
  return new Blob([result]);
@@ -150,14 +164,14 @@ async function loadFiles(files,mode,options={}){
  if(mode==="zip"){
   state.archive=list[0];state.entries=await readZip(list[0]);const oto=[...state.entries.values()].filter(e=>e.name.toLowerCase().endsWith("oto.ini"));
   if(!oto.length)throw Error("ZIP内にoto.iniが見つかりません。音源フォルダごとZIPにしてください。");
-  const readText=async e=>{const raw=await(await zipFile(e)).arrayBuffer();try{return new TextDecoder("utf-8",{fatal:true}).decode(raw);}catch(_){return new TextDecoder("shift_jis").decode(raw);}};
+  const readText=async e=>{const raw=await readBlobArrayBuffer(await zipFile(e),"ZIP内テキスト "+e.name);try{return new TextDecoder("utf-8",{fatal:true}).decode(raw);}catch(_){return new TextDecoder("shift_jis").decode(raw);}};
   for(const e of oto){if(e.usize>MAX_TEXT)throw Error("oto.iniが大きすぎます（16MB上限）。");const txt=await readText(e),dir=e.name.slice(0,e.name.lastIndexOf("/")+1);state.rows.push(...parseOto(txt,dir));}
   const pm=[...state.entries.values()].filter(e=>e.name.toLowerCase().endsWith("/prefix.map")||e.name.toLowerCase()==="prefix.map").sort((a,b)=>a.name.length-b.name.length)[0];
   if(pm)parsePrefixMap(await readText(pm));
  }else{
   for(const f of list){const path=norm(f.webkitRelativePath||f.name);if(path.toLowerCase().endsWith(".wav"))state.files.set(path,f);}
   const oto=list.filter(f=>f.name.toLowerCase()==="oto.ini");if(!oto.length)throw Error("選択フォルダ内にoto.iniが見つかりません。音源の一番上のフォルダを選択してください。");
-  const readText=async f=>{const raw=await f.arrayBuffer();try{return new TextDecoder("utf-8",{fatal:true}).decode(raw);}catch(_){return new TextDecoder("shift_jis").decode(raw);}};
+  const readText=async f=>{const raw=await readBlobArrayBuffer(f,"音源テキスト "+(f.webkitRelativePath||f.name));try{return new TextDecoder("utf-8",{fatal:true}).decode(raw);}catch(_){return new TextDecoder("shift_jis").decode(raw);}};
   for(const f of oto){const path=norm(f.webkitRelativePath||f.name),dir=path.slice(0,path.lastIndexOf("/")+1);state.rows.push(...parseOto(await readText(f),dir));}
   const pm=list.filter(f=>f.name.toLowerCase()==="prefix.map").sort((a,b)=>(a.webkitRelativePath||a.name).length-(b.webkitRelativePath||b.name).length)[0];
   if(pm)parsePrefixMap(await readText(pm));
@@ -305,7 +319,7 @@ async function sampleBuffer(path){
  let blob=state.files.get(path);if(!blob){const entry=state.entries.get(path);if(!entry)throw Error("原音WAVが見つかりません: "+path);blob=await zipFile(entry);}
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("このブラウザは音声合成に対応していません。");
  synthContext=synthContext||new AC();if(synthContext.state==="suspended")await synthContext.resume();
- const buffer=await synthContext.decodeAudioData(await blob.arrayBuffer());
+ const raw=await readBlobArrayBuffer(blob,"原音WAV "+path);let buffer;try{buffer=await synthContext.decodeAudioData(raw);}catch(error){throw new Error("原音WAV "+path+" の音声デコードに失敗しました ("+(error&&error.name||"Error")+"): "+(error&&error.message||String(error)));}
  cacheDecodedBuffer(path,buffer);
  return buffer;
 }
@@ -454,7 +468,7 @@ function forceStopSinging(){
  stopPlayback();
  if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}
 }
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261202-index1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!worldlineClient,workerPending:worldlineClient?.pending?.size||0})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261202-index2",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!worldlineClient,workerPending:worldlineClient?.pending?.size||0})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
