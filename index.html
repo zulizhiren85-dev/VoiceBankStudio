@@ -300,7 +300,10 @@ function finishVoiceRenderCancellation(reason){
  $('voicePlayReadyHint').textContent='歌唱ボタンは確認チェック後に有効になります。';
  return true;
 }
-$('cancelVoiceRender').addEventListener('click',()=>{\n if(!window.confirm('歌唱処理を強制停止しますか？\\n処理中のWASM Workerを終了します。通常の曲停止とは異なります。'))return;\n finishVoiceRenderCancellation('歌唱処理を強制停止しました。');\n});
+$('cancelVoiceRender').addEventListener('click',()=>{
+ if(!window.confirm('歌唱処理を強制停止しますか？\n処理中のWASM Workerを終了します。通常の曲停止とは異なります。'))return;
+ finishVoiceRenderCancellation('歌唱処理を強制停止しました。');
+});
 window.addEventListener('pagehide',()=>{
  if(activeVoiceRenderXhr){voiceRenderCancelled=true;voiceRenderGeneration++;const xhr=activeVoiceRenderXhr;activeVoiceRenderXhr=null;try{xhr.abort();}catch(_){}}
 });
