@@ -445,6 +445,7 @@ function forceStopSinging(){
  stopPlayback();
  if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}
 }
+function stopSinging(){forceStopSinging();}
 window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
 (async()=>{
  try{
