@@ -14,7 +14,7 @@ class FakeWorker {
   terminate() {}
 }
 
-test("Worldline synthesis transfers owned feature buffers without copying", async () => {
+test("Worldline synthesis transfers temporary copies and preserves cached source arrays", async () => {
   const originalWorker = global.Worker;
   global.Worker = FakeWorker;
   try {
@@ -36,13 +36,19 @@ test("Worldline synthesis transfers owned feature buffers without copying", asyn
 
     const sent = FakeWorker.instance.messages[0];
     assert.equal(sent.message.type, "synthesize");
-    assert.equal(sent.message.features.f0, f0.buffer);
-    assert.equal(sent.message.features.spectralEnvelope, spectralEnvelope.buffer);
-    assert.equal(sent.message.features.aperiodicity, aperiodicity.buffer);
-    assert.equal(sent.message.features.gender, curves.gender.buffer);
+    assert.notEqual(sent.message.features.f0, f0.buffer);
+    assert.notEqual(sent.message.features.spectralEnvelope, spectralEnvelope.buffer);
+    assert.notEqual(sent.message.features.aperiodicity, aperiodicity.buffer);
+    assert.notEqual(sent.message.features.gender, curves.gender.buffer);
+    assert.deepEqual(Array.from(f0), [110, 112]);
+    assert.deepEqual(Array.from(spectralEnvelope), [1, 2, 3, 4]);
+    assert.deepEqual(Array.from(aperiodicity), [0.1, 0.2, 0.3, 0.4]);
+    assert.deepEqual(Array.from(curves.gender), [0, 0]);
     assert.deepEqual(sent.transfer, [
-      f0.buffer, spectralEnvelope.buffer, aperiodicity.buffer,
-      curves.gender.buffer, curves.tension.buffer, curves.breathiness.buffer, curves.voicing.buffer
+      sent.message.features.f0, sent.message.features.spectralEnvelope,
+      sent.message.features.aperiodicity, sent.message.features.gender,
+      sent.message.features.tension, sent.message.features.breathiness,
+      sent.message.features.voicing
     ]);
 
     const pcm = new Float64Array([0.25, -0.25]);
