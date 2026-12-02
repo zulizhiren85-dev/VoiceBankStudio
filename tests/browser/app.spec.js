@@ -206,7 +206,7 @@ test("local singing stress test renders all 672 notes without repeated voicebank
       "さ", "し", "す", "せ", "そ", "た", "ち", "つ", "て", "と",
       "な", "に", "ぬ", "ね", "の", "は", "ひ", "ふ", "へ", "ほ",
       "ま", "み"][i % 32],
-      start: i * 0.25, beats: 0.18, cutBefore: i === 0 || i % 32 === 0
+      start: i * 0.20, beats: 0.18, cutBefore: i === 0 || i % 32 === 0
     }))
   };
   await page.locator("#load").setInputFiles({
