@@ -66,7 +66,7 @@ jobs:
                   filename = f"sample{index:02d}.wav"
                   archive.write(wav_path, "Voicebank/" + filename)
                   oto_lines.append(f"{filename}={lyric},0,100,0,0,0")
-              archive.writestr("Voicebank/oto.ini", "\\n".join(oto_lines) + "\\n")
+              archive.writestr("Voicebank/oto.ini", chr(10).join(oto_lines) + chr(10))
           PY
       - name: Run browser tests
         run: npx playwright test
