@@ -2,6 +2,42 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const state={entries:new Map(),files:new Map(),rows:[],prefixMap:new Map(),audioUrl:null,archive:null};
+let rowIndexes=null;
+function resetRowIndexes(){rowIndexes=null;}
+function buildRowIndexes(){
+ const byAlias=new Map(),byPitchedAlias=new Map(),phonemizerOtos=new Map();
+ for(const row of state.rows){
+  const key=aliasKey(row.alias);
+  if(!byAlias.has(key))byAlias.set(key,[]);
+  byAlias.get(key).push(row);
+  phonemizerOtos.set(row.alias,row);
+  const match=String(row.alias||"").match(/^(.*?)([A-G])([#B]?)(-?\\d)$/i);
+  if(match){
+   const base=aliasKey(match[1]);
+   if(!byPitchedAlias.has(base))byPitchedAlias.set(base,[]);
+   byPitchedAlias.get(base).push({row,root:pitchNumber(match[2]+match[3]+match[4])});
+  }
+ }
+ const subbanks=[...state.prefixMap.entries()].map(([tone,mapped])=>({prefix:mapped.prefix,suffix:mapped.suffix,color:"",tones:[tone]}));
+ rowIndexes={byAlias,byPitchedAlias,singer:{otos:phonemizerOtos,subbanks}};
+}
+function getRowIndexes(){if(!rowIndexes)buildRowIndexes();return rowIndexes;}
+function closestRow(rows,midi){
+ if(!rows||!rows.length)return null;
+ if(rows.length===1)return rows[0].row||rows[0];
+ let best=rows[0],bestDistance=Infinity;
+ for(const item of rows){
+  const row=item.row||item;
+  let root=item.root;
+  if(root===undefined){
+   const match=row.file.match(/(?:^|\\/)([A-G])([#B]?)(-?\\d)(?:\\/|$)/i);
+   root=match?pitchNumber(match[1]+match[2]+match[3]):null;
+  }
+  const distance=midi===null||root===null?Infinity:Math.abs(root-midi);
+  if(distance<bestDistance){best=item;bestDistance=distance;}
+ }
+ return bestDistance===Infinity?(rows[0].row||rows[0]):(best.row||best);
+}
 const MAX_ARCHIVE=800*1024*1024,MAX_ENTRIES=50000,MAX_TEXT=16*1024*1024;
 const VOICEBANK_DB="VoiceBankStudioLocalBanks",VOICEBANK_STORE="banks";
 function openVoicebankDB(){
@@ -109,7 +145,7 @@ async function preview(path,button){
 }
 async function loadFiles(files,mode,options={}){
  if(typeof window!=="undefined")window.voiceBankDetectedPhonemizer=null;
- window.VoiceBankStudioVoicebank?.forceStop?.();decodedCache.clear();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;$("vbStatus").textContent="音源を調べています…";$("vbRows").replaceChildren();
+ window.VoiceBankStudioVoicebank?.forceStop?.();decodedCache.clear();resetRowIndexes();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;$("vbStatus").textContent="音源を調べています…";$("vbRows").replaceChildren();
  const list=Array.from(files||[]);if(!list.length)throw Error("ファイルが選択されていません。");
  if(mode==="zip"){
   state.archive=list[0];state.entries=await readZip(list[0]);const oto=[...state.entries.values()].filter(e=>e.name.toLowerCase().endsWith("oto.ini"));
@@ -127,6 +163,7 @@ async function loadFiles(files,mode,options={}){
   if(pm)parsePrefixMap(await readText(pm));
  }
  if(!state.rows.length)throw Error("oto.iniは見つかりましたが、有効な設定行がありません。");
+ buildRowIndexes();
  const missing=state.rows.filter(r=>!state.files.has(r.file)&&!state.entries.has(r.file)).length;render();
  $("vbStatus").textContent="読み込み完了！ oto.ini "+state.rows.length+"件 / WAV "+(state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length)+"件 / WAV欠損参照 "+missing+"件。音源データは端末内で処理され、サーバーには送信されません。\\n診断コード: 20261202-debug1";
  if(mode==="zip"&&options.persist!==false){
@@ -227,70 +264,41 @@ function parsePrefixMap(text){
 function kanaToHiragana(value){
   return String(value||"").normalize("NFC").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
  }
+
  function chooseRow(lyric,previous,first,pitch){
-  // Try the original script first, then hiragana for voicebanks whose oto
-  // aliases use the common hiragana convention.
   const originalLyric=String(lyric||"").trim().normalize("NFC");
   const originalPrevious=String(previous||"").trim().normalize("NFC");
   lyric=kanaToHiragana(originalLyric);
   previous=kanaToHiragana(originalPrevious);
-
- const midi=pitchNumber(pitch),browserPhonemizer=window.VBSOpenUtauPhonemizers;
- if(browserPhonemizer&&midi!==null){
-  const singer={
-   otos:state.rows,
-   subbanks:[...state.prefixMap.entries()].map(([tone,mapped])=>({prefix:mapped.prefix,suffix:mapped.suffix,color:"",tones:[tone]}))
-  };
-  const previousNeighbour=first?null:{lyric:previous};
-  const mode=$("phonemizer")?.value||"ja-vcv";
-  let phoneme=null;
-  if(mode==="ja-cvvc"&&typeof browserPhonemizer.phonemizeJapaneseCvvc==="function"){
-   // Preview resolves the current note alias only. The following-note VC
-   // insertion is handled by the full note-sequence renderer, not this preview.
-   const result=browserPhonemizer.phonemizeJapaneseCvvc([{lyric,tone:midi,duration:480}],previousNeighbour,null,singer);
-   phoneme=result.phonemes?.[0]?.phoneme||null;
-  }else if(typeof browserPhonemizer.phonemizeJapaneseVcv==="function"){
-   const result=browserPhonemizer.phonemizeJapaneseVcv({lyric,tone:midi},previousNeighbour,singer);
-   phoneme=result.phoneme;
-  }
-  const exact=phoneme&&state.rows.find(row=>aliasKey(row.alias)===aliasKey(phoneme));
-  if(exact)return exact;
- }
- const target=String(lyric||"").trim().normalize("NFC"),prev=vowelOf(previous);
- if(!target)return null;
- const candidates=prev?[prev+" "+target,"* "+target,target,"- "+target,prev+target,prev+"-"+target,prev+"_"+target]:["- "+target,target,"-"+target,"_ "+target,"_"+target];
- const mapped=midi===null?null:state.prefixMap.get(midi);
- const lookup=new Map();
- for(const row of state.rows){const key=aliasKey(row.alias);if(!lookup.has(key))lookup.set(key,[]);lookup.get(key).push(row);}
- const variants=[];
- if(mapped){
-  for(const c of candidates)variants.push(mapped.prefix+c+mapped.suffix);
- }
- for(const c of candidates)variants.push(c);
- for(const candidate of variants){
-  const rows=lookup.get(aliasKey(candidate));if(rows&&rows.length){
-   if(rows.length===1)return rows[0];
-   if(midi!==null){
-    const ranked=rows.map(row=>{
-     const match=row.file.match(/(?:^|\/)([A-G])([#B]?)(-?\d)(?:\/|$)/i);
-     const root=match?pitchNumber(match[1]+match[2]+match[3]):null;
-     return {row,distance:root===null?Infinity:Math.abs(root-midi)};
-    }).sort((a,b)=>a.distance-b.distance);
-    if(Number.isFinite(ranked[0].distance))return ranked[0].row;
+  const midi=pitchNumber(pitch),browserPhonemizer=window.VBSOpenUtauPhonemizers;
+  const indexes=getRowIndexes();
+  if(browserPhonemizer&&midi!==null){
+   const previousNeighbour=first?null:{lyric:previous};
+   const mode=$("phonemizer")?.value||"ja-vcv";
+   let phoneme=null;
+   if(mode==="ja-cvvc"&&typeof browserPhonemizer.phonemizeJapaneseCvvc==="function"){
+    const result=browserPhonemizer.phonemizeJapaneseCvvc([{lyric,tone:midi,duration:480}],previousNeighbour,null,indexes.singer);
+    phoneme=result.phonemes?.[0]?.phoneme||null;
+   }else if(typeof browserPhonemizer.phonemizeJapaneseVcv==="function"){
+    const result=browserPhonemizer.phonemizeJapaneseVcv({lyric,tone:midi},previousNeighbour,indexes.singer);
+    phoneme=result.phoneme;
    }
-   return rows[0];
+   const exact=phoneme&&indexes.byAlias.get(aliasKey(phoneme))?.[0];
+   if(exact)return exact;
   }
-  // Some multi-pitch banks bake the root note into each oto alias (e.g. "a あC4")
-  // instead of using prefix.map. Match that suffix and select the nearest root.
-  const pitched=state.rows.map(row=>{
-   const match=String(row.alias||"").match(/^(.*?)([A-G])([#B]?)(-?\d)$/i);
-   if(!match||aliasKey(match[1])!==aliasKey(candidate))return null;
-   const root=pitchNumber(match[2]+match[3]+match[4]);
-   return {row,distance:midi===null||root===null?Infinity:Math.abs(root-midi)};
-  }).filter(Boolean).sort((a,b)=>a.distance-b.distance);
-  if(pitched.length)return pitched[0].row;
- }
- return null;
+  const target=String(lyric||"").trim().normalize("NFC"),prev=vowelOf(previous);
+  if(!target)return null;
+  const candidates=prev?[prev+" "+target,"* "+target,target,"- "+target,prev+target,prev+"-"+target,prev+"_"+target]:["- "+target,target,"-"+target,"_ "+target,"_"+target];
+  const mapped=midi===null?null:state.prefixMap.get(midi),variants=[];
+  if(mapped)for(const candidate of candidates)variants.push(mapped.prefix+candidate+mapped.suffix);
+  for(const candidate of candidates)variants.push(candidate);
+  for(const candidate of variants){
+   const rows=indexes.byAlias.get(aliasKey(candidate));
+   if(rows&&rows.length)return closestRow(rows,midi);
+   const pitched=indexes.byPitchedAlias.get(aliasKey(candidate));
+   if(pitched&&pitched.length)return closestRow(pitched,midi);
+  }
+  return null;
 }
 async function sampleBuffer(path){
  const cached=getDecodedBuffer(path);if(cached)return cached;
@@ -446,7 +454,7 @@ function forceStopSinging(){
  stopPlayback();
  if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}
 }
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261202-debug1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!worldlineClient,workerPending:worldlineClient?.pending?.size||0})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261202-index1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!worldlineClient,workerPending:worldlineClient?.pending?.size||0})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
