@@ -33,7 +33,7 @@
 </details></section>
 
 
-<section class="panel" id="voicebankCreate"><h2>② 原音作成ベータ 0.1</h2>
+<section class="panel" id="voicebankCreate" hidden><h2>② 原音作成ベータ 0.1</h2>
 <p class="muted">iPadのマイクで録音、または既存の録音WAVを読み込み、原音ファイルとoto.iniの基本行を作成します。録音データはこの端末内で処理します。現段階は単独音の録音・手動原音設定が中心で、自動oto推定・連続音リスト録音・ZIP一括出力は未実装です。</p>
 <div class="toolbar"><label>エイリアス<input id="vbCreateAlias" type="text" maxlength="80" value="あ" placeholder="例：あ / a か"></label><label>WAVファイル名<input id="vbCreateFilename" type="text" maxlength="100" value="あ.wav"></label></div>
 <div class="toolbar"><button id="vbCreateRecord" type="button">● 録音開始</button><button id="vbCreateStop" type="button" disabled>■ 録音停止</button><label class="filebtn">録音済み音声を読み込む<input id="vbCreateImport" type="file" accept=".wav,.wave,audio/*" class="hidden"></label></div>
@@ -55,7 +55,7 @@
 <section class="panel" id="voicebankBeta"><h2>④ UTAU音源ベータ 0.1</h2>
 <p class="muted">ZIPまたは音源フォルダを選択。oto.ini・prefix.mapを端末内で解析し、エイリアスと原音設定を表示してWAVを個別試聴します。初期版のVCV/CV歌唱も端末内のWeb Worker・WASMで処理します。音源ZIPや歌声データをサーバーへ送信しません。</p>
 <div class="toolbar"><label class="filebtn">ZIP音源を読み込む<input id="vbZip" type="file" accept=".zip,application/zip" class="hidden"></label><label class="filebtn">音源フォルダを読み込む<input id="vbFolder" type="file" webkitdirectory directory multiple class="hidden"></label><button id="vbClear" type="button">読み込み解除</button></div>
-<div id="vbSummary" class="muted" style="margin-top:10px">音源はまだ読み込まれていません。</div><div id="vbStatus" class="status" style="margin-top:8px">ZIPまたはフォルダを選択してください。</div><audio id="vbAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><div id="vbRows" class="vb-list"></div>
+<div id="vbSummary" class="muted" style="margin-top:10px">音源はまだ読み込まれていません。</div><div id="vbStatus" class="status" style="margin-top:8px">ZIPまたはフォルダを選択してください。</div><details class="song-editor voicebank-rows-fold"><summary>原音一覧を開く</summary><audio id="vbAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><div id="vbRows" class="vb-list"></div></details>
 <p class="small">初期移植は日本語VCV/CVの単旋律が対象です。oto.ini・prefix.mapを参照して原音を選び、独自処理で音程・長さを加工します。CVVCの連続音素処理、多音符の重なり、ピッチベンド、ビブラート、特殊なresampler設定はまだ未対応です。ZIP・フォルダのどちらも端末内で読み込めます。</p></section>
 <section class="panel" id="diagnostics"><details><summary style="cursor:pointer;color:var(--accent);font-size:15px;padding:4px 0">接続テスト・開発者向け診断を開く</summary>
 <p class="muted">普段の曲作りでは使用しません。接続不良や歌唱エンジンの確認が必要なときだけ開いてください。</p>
