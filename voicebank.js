@@ -340,6 +340,7 @@ function spokenLyricForNote(note,index,ordered){
  return text;
 }
 async function playNotes(notes,options={}){
+ const generation=synthesisGeneration;
  if(!state.rows.length)throw Error("先にUTAU音源を読み込んでください。");
  if(!Array.isArray(notes)||!notes.length)throw Error("曲に音符がありません。");
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("音声再生に対応していません。");
