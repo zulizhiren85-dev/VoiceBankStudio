@@ -155,18 +155,19 @@
       breathiness: curve(item.breathiness, 0, value => 0.5 + 0.005 * clamp(flagMb + value, -100, 100)),
       voicing: curve(item.voicing, 100, value => 0.01 * clamp(flagMv + value - 100, 0, 100))
     };
+    let voicedCount = 0;
+    for (const value of f0) if (value > F0_FLOOR) voicedCount++;
+    const totalFrames = f0.length;
     const pcm = await dsp.synthesize({
       frames: total, bins, sampleRate: FS, hopSize: HOP, fftSize: FFT,
-      f0, spectralEnvelope: sp, aperiodicity: ap
+      f0, spectralEnvelope: sp, aperiodicity: ap, transferOwnership: true
     }, curves);
     const startSample = Math.min(pcm.length, Math.trunc(startMs * FS / 1000));
     const lengthSamples = Math.min(pcm.length - startSample, Math.trunc(Number(item.durRequired) * FS / 1000));
     const output = new Float32Array(Math.max(0, lengthSamples));
     for (let i = 0; i < output.length; i++) output[i] = pcm[startSample + i];
 
-    let voicedCount = 0;
-    for (const value of f0) if (value > F0_FLOOR) voicedCount++;
-    const voicedRatio = voicedCount / Math.max(1, f0.length);
+    const voicedRatio = voicedCount / Math.max(1, totalFrames);
     const outMax = maxAbs(output);
     const volume = item.phone && item.phone.direct ? 0 : Number(item.volume ?? 100) * 0.01;
     const autoGain = resampleAutoGain(outMax, wavMax, voicedRatio, flagValue(flags, "P", 86));
