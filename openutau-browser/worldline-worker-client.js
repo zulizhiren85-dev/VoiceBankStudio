@@ -64,24 +64,34 @@
           !(features.aperiodicity instanceof Float64Array)) {
         return Promise.reject(new TypeError("Valid Worldline features are required."));
       }
-      const f0 = new Float64Array(features.f0);
-      const spectralEnvelope = new Float64Array(features.spectralEnvelope);
-      const aperiodicity = new Float64Array(features.aperiodicity);
+      // The resampler creates these arrays for this one synthesis call and
+      // does not read them afterwards. Transfer their owned buffers directly
+      // instead of allocating and copying three potentially large arrays.
+      // Keep a safe copy fallback for sliced views or shared/non-transferable buffers.
+      const takeOwnership = value => {
+        const buffer = value.buffer;
+        if (buffer instanceof ArrayBuffer && value.byteOffset === 0 &&
+            value.byteLength === buffer.byteLength) return buffer;
+        return new Float64Array(value).buffer;
+      };
+      const f0 = takeOwnership(features.f0);
+      const spectralEnvelope = takeOwnership(features.spectralEnvelope);
+      const aperiodicity = takeOwnership(features.aperiodicity);
       const transferable = {
         frames: features.frames, bins: features.bins, sampleRate: features.sampleRate,
         hopSize: features.hopSize, fftSize: features.fftSize,
-        f0: f0.buffer, spectralEnvelope: spectralEnvelope.buffer, aperiodicity: aperiodicity.buffer
+        f0, spectralEnvelope, aperiodicity
       };
       const curveNames = ["gender", "tension", "breathiness", "voicing"];
       const supplied = curveNames.map(name => curves[name]);
       const hasAny = supplied.some(value => value !== undefined && value !== null);
       const hasAll = supplied.every(value => value instanceof Float64Array && value.length === features.frames);
       if (hasAny && !hasAll) return Promise.reject(new Error("All four expression curves must match the frame count."));
-      const transfer = [f0.buffer, spectralEnvelope.buffer, aperiodicity.buffer];
+      const transfer = [f0, spectralEnvelope, aperiodicity];
       if (hasAll) curveNames.forEach((name, i) => {
-        const copy = new Float64Array(supplied[i]);
-        transferable[name] = copy.buffer;
-        transfer.push(copy.buffer);
+        const buffer = takeOwnership(supplied[i]);
+        transferable[name] = buffer;
+        transfer.push(buffer);
       });
       return this.request("synthesize", { features: transferable }, transfer);
     }
