@@ -55,6 +55,18 @@ jobs:
           with zipfile.ZipFile(bank_path, "w", zipfile.ZIP_DEFLATED) as archive:
               archive.write(wav_path, "Voicebank/a.wav")
               archive.writestr("Voicebank/oto.ini", "a.wav=あ,0,100,0,0,0\na.wav=a か,0,100,0,0,0\n")
+          many_bank_path = os.path.join(root, "test-voicebank-many.zip")
+          syllables = ["あ", "い", "う", "え", "お", "か", "き", "く", "け", "こ",
+                       "さ", "し", "す", "せ", "そ", "た", "ち", "つ", "て", "と",
+                       "な", "に", "ぬ", "ね", "の", "は", "ひ", "ふ", "へ", "ほ",
+                       "ま", "み"]
+          with zipfile.ZipFile(many_bank_path, "w", zipfile.ZIP_DEFLATED) as archive:
+              oto_lines = []
+              for index, lyric in enumerate(syllables):
+                  filename = f"sample{index:02d}.wav"
+                  archive.write(wav_path, "Voicebank/" + filename)
+                  oto_lines.append(f"{filename}={lyric},0,100,0,0,0")
+              archive.writestr("Voicebank/oto.ini", "\\n".join(oto_lines) + "\\n")
           PY
       - name: Run browser tests
         run: npx playwright test
