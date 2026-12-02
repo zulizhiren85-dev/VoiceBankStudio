@@ -109,7 +109,7 @@ async function preview(path,button){
 }
 async function loadFiles(files,mode,options={}){
  if(typeof window!=="undefined")window.voiceBankDetectedPhonemizer=null;
- stopSinging();decodedCache.clear();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;$("vbStatus").textContent="音源を調べています…";$("vbRows").replaceChildren();
+ window.VoiceBankStudioVoicebank?.forceStop?.();decodedCache.clear();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;$("vbStatus").textContent="音源を調べています…";$("vbRows").replaceChildren();
  const list=Array.from(files||[]);if(!list.length)throw Error("ファイルが選択されていません。");
  if(mode==="zip"){
   state.archive=list[0];state.entries=await readZip(list[0]);const oto=[...state.entries.values()].filter(e=>e.name.toLowerCase().endsWith("oto.ini"));
@@ -142,7 +142,7 @@ $("vbClear").addEventListener("click",async()=>{
  $("vbStatus").textContent="端末内の保存音源を削除しています…";
  try{
   await deleteVoicebankArchive();
-  stopSinging();decodedCache.clear();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;
+  window.VoiceBankStudioVoicebank?.forceStop?.();decodedCache.clear();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;
   if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);
   state.audioUrl=null;$("vbAudio").removeAttribute("src");$("vbAudio").classList.add("hidden");
   $("vbRows").replaceChildren();$("vbSummary").textContent="音源はまだ読み込まれていません。";
@@ -445,7 +445,6 @@ function forceStopSinging(){
  stopPlayback();
  if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}
 }
-function stopSinging(){forceStopSinging();}
 window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
 (async()=>{
  try{
