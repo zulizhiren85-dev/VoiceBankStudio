@@ -439,8 +439,13 @@ async function playNotes(notes,options={}){
  source.start(synthContext.currentTime+.12);synthSources.push(source);
  return {scheduled:aliases.length,aliases,engine:"独自処理",samples:mix,sampleRate:44100};
 }
-function stopSinging(){\n synthesisGeneration++;\n synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];\n if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}\n}
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stop:stopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
+function stopPlayback(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
+function forceStopSinging(){
+ synthesisGeneration++;
+ stopPlayback();
+ if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}
+}
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
