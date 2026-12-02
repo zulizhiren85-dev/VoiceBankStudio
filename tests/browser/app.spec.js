@@ -195,14 +195,17 @@ test("local singing renders a VCV note to WAV without uploading the voicebank", 
 
 test("local singing stress test renders all 672 notes without repeated voicebank uploads", async ({ page }) => {
   test.setTimeout(240000);
-  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
+  const zipPath = path.join(__dirname, "fixtures", "test-voicebank-many.zip");
   await page.locator("#vbZip").setInputFiles(zipPath);
   await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
 
   const stressProject = {
     app: "VoiceBankStudio", version: 2, bpm: 110, meter: "4/4", keyShift: 0,
     notes: Array.from({ length: 672 }, (_, i) => ({
-      id: i + 1, pitch: "C4", lyric: "あ",
+      id: i + 1, pitch: "C4", lyric: ["あ", "い", "う", "え", "お", "か", "き", "く", "け", "こ",
+      "さ", "し", "す", "せ", "そ", "た", "ち", "つ", "て", "と",
+      "な", "に", "ぬ", "ね", "の", "は", "ひ", "ふ", "へ", "ほ",
+      "ま", "み"][i % 32],
       start: i * 0.25, beats: 0.18, cutBefore: i === 0 || i % 32 === 0
     }))
   };
@@ -221,7 +224,7 @@ test("local singing stress test renders all 672 notes without repeated voicebank
   const elapsedMs = Date.now() - started;
   const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
   expect(api.zipLoaded).toBe(true);
-  expect(api.otoEntries).toBe(2);
+  expect(api.otoEntries).toBe(32);
   await expect(page.locator("#downloadRender")).toBeEnabled();
   console.log("672-note local synthesis completed in " + (elapsedMs / 1000).toFixed(2) + " seconds");
 });
