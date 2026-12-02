@@ -11,7 +11,7 @@ function buildRowIndexes(){
   if(!byAlias.has(key))byAlias.set(key,[]);
   byAlias.get(key).push(row);
   phonemizerOtos.set(row.alias,row);
-  const match=String(row.alias||"").match(/^(.*?)([A-G])([#B]?)(-?\\d)$/i);
+  const match=String(row.alias||"").match(/^(.*?)([A-G])([#B]?)(-?\d)$/i);
   if(match){
    const base=aliasKey(match[1]);
    if(!byPitchedAlias.has(base))byPitchedAlias.set(base,[]);
@@ -30,7 +30,7 @@ function closestRow(rows,midi){
   const row=item.row||item;
   let root=item.root;
   if(root===undefined){
-   const match=row.file.match(/(?:^|\\/)([A-G])([#B]?)(-?\\d)(?:\\/|$)/i);
+   const match=row.file.match(/(?:^|\/)([A-G])([#B]?)(-?\d)(?:\/|$)/i);
    root=match?pitchNumber(match[1]+match[2]+match[3]):null;
   }
   const distance=midi===null||root===null?Infinity:Math.abs(root-midi);
@@ -76,7 +76,7 @@ async function deleteVoicebankArchive(){
  try{await new Promise((resolve,reject)=>{const tx=db.transaction(VOICEBANK_STORE,"readwrite");tx.objectStore(VOICEBANK_STORE).delete("active");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error("保存音源を削除できません。"));});}
  finally{db.close();}
 }
-const norm=s=>String(s||"").replace(/\\/g,"/").replace(/^\/+/,"");
+const norm=s=>String(s||"").replace(/\/g,"/").replace(/^\/+/,"");
 function parseOto(text,prefix){
  const rows=[],lines=text.replace(/^\uFEFF/,"").split(/\r?\n/);
  for(let i=0;i<lines.length;i++){
@@ -179,7 +179,7 @@ $("vbClear").addEventListener("click",async()=>{
  $("vbStatus").textContent="端末内の保存音源を削除しています…";
  try{
   await deleteVoicebankArchive();
-  window.VoiceBankStudioVoicebank?.forceStop?.();decodedCache.clear();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;
+  window.VoiceBankStudioVoicebank?.forceStop?.();decodedCache.clear();resetRowIndexes();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;
   if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);
   state.audioUrl=null;$("vbAudio").removeAttribute("src");$("vbAudio").classList.add("hidden");
   $("vbRows").replaceChildren();$("vbSummary").textContent="音源はまだ読み込まれていません。";
