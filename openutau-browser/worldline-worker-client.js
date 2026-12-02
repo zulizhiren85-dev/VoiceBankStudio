@@ -64,19 +64,13 @@
           !(features.aperiodicity instanceof Float64Array)) {
         return Promise.reject(new TypeError("Valid Worldline features are required."));
       }
-      // The resampler creates these arrays for this one synthesis call and
-      // does not read them afterwards. Transfer their owned buffers directly
-      // instead of allocating and copying three potentially large arrays.
-      // Keep a safe copy fallback for sliced views or shared/non-transferable buffers.
-      const takeOwnership = value => {
-        const buffer = value.buffer;
-        if (buffer instanceof ArrayBuffer && value.byteOffset === 0 &&
-            value.byteLength === buffer.byteLength) return buffer;
-        return new Float64Array(value).buffer;
-      };
-      const f0 = takeOwnership(features.f0);
-      const spectralEnvelope = takeOwnership(features.spectralEnvelope);
-      const aperiodicity = takeOwnership(features.aperiodicity);
+      // Analysis features are cached and reused by later notes in the same
+      // voicebank. Never transfer their backing buffers: postMessage transfer
+      // detaches them on this thread. Copy into per-call buffers, then transfer
+      // only those temporary buffers to keep the cache valid.
+      const f0 = new Float64Array(features.f0).buffer;
+      const spectralEnvelope = new Float64Array(features.spectralEnvelope).buffer;
+      const aperiodicity = new Float64Array(features.aperiodicity).buffer;
       const transferable = {
         frames: features.frames, bins: features.bins, sampleRate: features.sampleRate,
         hopSize: features.hopSize, fftSize: features.fftSize,
@@ -89,7 +83,7 @@
       if (hasAny && !hasAll) return Promise.reject(new Error("All four expression curves must match the frame count."));
       const transfer = [f0, spectralEnvelope, aperiodicity];
       if (hasAll) curveNames.forEach((name, i) => {
-        const buffer = takeOwnership(supplied[i]);
+        const buffer = new Float64Array(supplied[i]).buffer;
         transferable[name] = buffer;
         transfer.push(buffer);
       });
