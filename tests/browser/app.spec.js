@@ -248,6 +248,8 @@ test("force stop cancels a running local synthesis without clearing the voiceban
   page.once("dialog", dialog => dialog.accept());
   await page.locator("#cancelVoiceRender").click();
   await expect(page.locator("#voicePlayStatus")).toContainText("歌唱処理を強制停止しました。");
+  await expect(page.locator("#voicePlay")).toBeDisabled();
+  await page.locator("#confirmVoicePlay").check();
   await expect(page.locator("#voicePlay")).toBeEnabled();
   const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
   expect(api.zipLoaded).toBe(true);
