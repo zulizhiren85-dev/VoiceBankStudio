@@ -372,29 +372,43 @@ async function playNotes(notes,options={}){
  const transposeRaw=options.transpose!==undefined?Number(options.transpose):Number(options.octave||0)*12;
  const transpose=Math.max(-24,Math.min(24,Number.isFinite(transposeRaw)?Math.round(transposeRaw):0));
  const transposePitch=p=>{const midi=pitchNumber(p);if(midi===null)return p;const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],value=midi+transpose;return names[((value%12)+12)%12]+(Math.floor(value/12)-1);};
- const ordered=notes.slice().sort((a,b)=>Number(a.start)-Number(b.start)),plans=[],missing=[];let previous="",previousEnd=-Infinity;
+ const ordered=notes.slice().sort((a,b)=>Number(a.start)-Number(b.start)),plans=[],missing=[];let previous="",previousEnd=-Infinity,forceNextCut=false;
  for(let noteIndex=0;noteIndex<ordered.length;noteIndex++){
   const n=ordered[noteIndex],start=Math.max(0,Number(n.start)||0),beats=Math.max(.05,Number(n.beats)||1);
   const rawLyric=String(n.lyric||"").normalize("NFC").replace(/[\\s　]/gu,"");
   const normalizedLyric=kanaToHiragana(rawLyric);
   // 小さい「っ」は原音を検索せず、音符の時間だけを無音として確保する。
   if(/^っ+$/u.test(normalizedLyric)){
-   previous="";previousEnd=start+beats;continue;
+   previous="";previousEnd=start+beats;forceNextCut=true;continue;
   }
   // 長音記号は独立した原音を検索しない。直前の発音を同じ音程で伸ばす。
-  if(/^[ーｰ]+$/u.test(rawLyric)){
+  const playPitch=transposePitch(n.pitch);
+  const isLongVowel=/^[ーｰ]+$/u.test(rawLyric);
+  const first=!!n.cutBefore||start-previousEnd>.2||forceNextCut;
+  if(isLongVowel){
+   const spokenLyric=spokenLyricForNote(n,noteIndex,ordered);
    const prior=plans[plans.length-1];
-   if(prior&&Math.abs((prior.start+prior.beats)-start)<.08&&pitchNumber(prior.playPitch)===pitchNumber(transposePitch(n.pitch))){
+   // 同じ音程・隙間なしなら前の母音を延長。音程が変わる長音は、
+   // 直前の母音を新しい音程で別プランとして必ず発音する。
+   if(prior&&!first&&Math.abs((prior.start+prior.beats)-start)<.08&&pitchNumber(prior.playPitch)===pitchNumber(playPitch)){
     prior.beats+=beats;
     prior.n.beats=(Number(prior.n.beats)||1)+beats;
+   }else{
+    const row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
+    if(!row||!row.valid){missing.push(String(n.lyric||"（長音の母音原音なし）"));}
+    else if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
+    else missing.push(String(n.lyric||"（長音のWAV読込失敗）"));
    }
-   previousEnd=start+beats;continue;
+   previous=spokenLyric;
+   previousEnd=start+beats;
+   forceNextCut=false;
+   continue;
   }
-  const first=!!n.cutBefore||start-previousEnd>.05,playPitch=transposePitch(n.pitch);
   const spokenLyric=spokenLyricForNote(n,noteIndex,ordered);
   const row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
-  previous=n.lyric;
+  previous=spokenLyric;
   previousEnd=start+beats;
+  forceNextCut=false;
   if(!row||!row.valid){missing.push(String(n.lyric||"（空欄）"));continue;}
   if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
   else missing.push(String(n.lyric||"（WAV読込失敗）"));
@@ -474,7 +488,7 @@ function forceStopSinging(){
  stopPlayback();
  if(worldlineClient){try{worldlineClient.terminate("歌唱処理を強制停止しました。");}catch(_){}worldlineClient=null;}
 }
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261202-index3",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!worldlineClient,workerPending:worldlineClient?.pending?.size||0})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261203-longvowel1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!worldlineClient,workerPending:worldlineClient?.pending?.size||0})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
