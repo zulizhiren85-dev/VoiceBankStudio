@@ -433,6 +433,9 @@ async function playNotes(notes,options={}){
  const timeline=window.VBSOpenUtauPhraseTimeline?.createPhraseTimeline(plans,bpm,44100);
  if(!timeline)throw Error("フレーズタイミング処理が読み込まれていません。ページを再読み込みしてください。");
  const mix=new Float32Array(timeline.totalSamples);
+ const clock=()=>typeof performance!=="undefined"&&typeof performance.now==="function"?performance.now():Date.now();
+ const renderStarted=clock();
+ const timingStats={decodeMs:0,analysisMs:0,synthesisMs:0,mixMs:0,finalizeMs:0,maxNoteMs:0};
  const progress=typeof options.onProgress==="function"?options.onProgress:null;
  if(progress){try{progress({completed:0,total:plans.length,stage:"start"});}catch(_){}}
 
@@ -442,17 +445,22 @@ async function playNotes(notes,options={}){
   const plan=plans[planIndex],{row,n,start,beats,playPitch}=plan;
   let mono=monoByPath.get(row.file);
   if(!mono){
+   const stageStarted=clock();
    const buffer=await sampleBuffer(row.file);
    mono=audioBufferToMono44100(buffer);
+   timingStats.decodeMs+=clock()-stageStarted;
    monoByPath.set(row.file,mono);
   }
   let features=featuresByPath.get(row.file);
   if(!features){
+   const stageStarted=clock();
    features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
+   timingStats.analysisMs+=clock()-stageStarted;
    featuresByPath.set(row.file,features);
   }
   const timing=timeline.items[planIndex];
   const duration=Math.max(.02,timing.durationMs/1000),midi=pitchNumber(playPitch);
+  const synthesisStarted=clock();
   const result=await window.VBSOpenUtauWorldline.resampleWorldline(
    mono,
    {offset:row.offset,cutoff:row.cutoff,consonant:row.consonant,
@@ -461,6 +469,10 @@ async function playNotes(notes,options={}){
     phone:{direct:false}},
    {...dsp,analyze:async()=>features}
   );
+  const noteMs=clock()-synthesisStarted;
+  timingStats.synthesisMs+=noteMs;
+  timingStats.maxNoteMs=Math.max(timingStats.maxNoteMs,noteMs);
+  const mixStarted=clock();
   const offset=timing.offsetSamples;
   const count=Math.min(result.samples.length,mix.length-offset);
   const fadeIn=Math.max(1,Math.round(Math.min(timing.fadeInMs/1000,duration*.2)*44100));
@@ -469,6 +481,7 @@ async function playNotes(notes,options={}){
    const envelope=noteEdgeEnvelope(i,count,fadeIn,fadeOut);
    mix[offset+i]+=result.samples[i]*volume*envelope;
   }
+  timingStats.mixMs+=clock()-mixStarted;
   aliases.push(row.alias);
   if(lastUse.get(row.file)===planIndex){
    featuresByPath.delete(row.file);
@@ -476,16 +489,20 @@ async function playNotes(notes,options={}){
    decodedCache.delete(row.file);
   }
   if(progress&&((planIndex+1)%8===0||planIndex+1===plans.length)){
-   try{progress({completed:planIndex+1,total:plans.length,stage:"synthesis",alias:row.alias});}catch(_){}
+   try{progress({completed:planIndex+1,total:plans.length,stage:"synthesis",alias:row.alias,elapsedMs:clock()-renderStarted,synthesisMs:timingStats.synthesisMs});}catch(_){}
   }
  }
+ const finalizeStarted=clock();
  for(let i=0;i<mix.length;i++)mix[i]=Math.max(-1,Math.min(1,mix[i]));
  const audio=synthContext.createBuffer(1,mix.length,44100);
  audio.copyToChannel(mix,0);
  const source=synthContext.createBufferSource();source.buffer=audio;
  source.connect(synthContext.destination);
  source.start(synthContext.currentTime+.12);synthSources.push(source);
- return {scheduled:aliases.length,aliases,engine:"独自処理",samples:mix,sampleRate:44100};
+ timingStats.finalizeMs=clock()-finalizeStarted;
+ timingStats.totalMs=clock()-renderStarted;
+ timingStats.averageNoteMs=timingStats.synthesisMs/Math.max(1,plans.length);
+ return {scheduled:aliases.length,aliases,engine:"独自処理",samples:mix,sampleRate:44100,performance:timingStats};
 }
 function stopPlayback(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
 function forceStopSinging(){
