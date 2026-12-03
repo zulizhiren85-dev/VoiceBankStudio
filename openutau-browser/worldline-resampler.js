@@ -141,20 +141,29 @@
     const flagMt = flagValue(flags, "Mt", 0);
     const flagMb = flagValue(flags, "Mb", 0);
     const flagMv = flagValue(flags, "Mv", 100);
-    const curve = (values, fallback, convert) => {
-      const output = new Float64Array(total);
-      for (let i = 0; i < total; i++) {
-        const pos = stepMs > 0 ? (i * frameMs - startMs) / stepMs : 0;
-        output[i] = convert(interpolateCurve(values, pos, fallback));
-      }
-      return output;
-    };
-    const curves = {
-      gender: curve(item.gender, 0, value => 0.5 + 0.005 * clamp(flagG + value, -100, 100)),
-      tension: curve(item.tension, 0, value => 0.5 + 0.005 * clamp(flagMt + value, -100, 100)),
-      breathiness: curve(item.breathiness, 0, value => 0.5 + 0.005 * clamp(flagMb + value, -100, 100)),
-      voicing: curve(item.voicing, 100, value => 0.01 * clamp(flagMv + value - 100, 0, 100))
-    };
+    const hasExpression =
+      (item.gender && item.gender.length) ||
+      (item.tension && item.tension.length) ||
+      (item.breathiness && item.breathiness.length) ||
+      (item.voicing && item.voicing.length) ||
+      flagG !== 0 || flagMt !== 0 || flagMb !== 0 || flagMv !== 100;
+    let curves = {};
+    if (hasExpression) {
+      const curve = (values, fallback, convert) => {
+        const output = new Float64Array(total);
+        for (let i = 0; i < total; i++) {
+          const pos = stepMs > 0 ? (i * frameMs - startMs) / stepMs : 0;
+          output[i] = convert(interpolateCurve(values, pos, fallback));
+        }
+        return output;
+      };
+      curves = {
+        gender: curve(item.gender, 0, value => 0.5 + 0.005 * clamp(flagG + value, -100, 100)),
+        tension: curve(item.tension, 0, value => 0.5 + 0.005 * clamp(flagMt + value, -100, 100)),
+        breathiness: curve(item.breathiness, 0, value => 0.5 + 0.005 * clamp(flagMb + value, -100, 100)),
+        voicing: curve(item.voicing, 100, value => 0.01 * clamp(flagMv + value - 100, 0, 100))
+      };
+    }
     let voicedCount = 0;
     for (const value of f0) if (value > F0_FLOOR) voicedCount++;
     const totalFrames = f0.length;
