@@ -338,11 +338,13 @@ function spokenLyricForNote(note,index,ordered){
  // 長音記号は直前の発音の母音を引き継ぎ、母音だけを伸ばす。
  if(text==="ー"||text==="ｰ"){
   for(let i=index-1;i>=0;i--){
-   const previousText=String(ordered[i]?.lyric||"").trim().normalize("NFC");
-   if(!previousText||previousText==="っ"||previousText==="ッ"||previousText==="ー"||previousText==="ｰ")continue;
+   let previousText=String(ordered[i]?.pronunciation||ordered[i]?.lyric||"").trim().normalize("NFC");
+   if(!previousText||/^[っッーｰんン]+$/u.test(previousText))continue;
+   // 語末の長音記号も飛ばして、その直前にある実際の母音を拾う。
+   previousText=kanaToHiragana(previousText.replace(/[ーｰ]+$/u,""));
    const vowel=vowelOf(previousText);
    const kana={a:"あ",i:"い",u:"う",e:"え",o:"お"}[vowel];
-   return kana||text;
+   if(kana)return kana;
   }
   return text;
  }
