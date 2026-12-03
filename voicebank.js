@@ -179,7 +179,7 @@ async function loadFiles(files,mode,options={}){
  if(!state.rows.length)throw Error("oto.iniは見つかりましたが、有効な設定行がありません。");
  buildRowIndexes();
  const missing=state.rows.filter(r=>!state.files.has(r.file)&&!state.entries.has(r.file)).length;render();
- $("vbStatus").textContent="読み込み完了！ oto.ini "+state.rows.length+"件 / WAV "+(state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length)+"件 / WAV欠損参照 "+missing+"件。音源データは端末内で処理され、サーバーには送信されません。\\n診断コード: 20261202-debug1";
+ $("vbStatus").textContent="読み込み完了！ oto.ini "+state.rows.length+"件 / WAV "+(state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length)+"件 / WAV欠損参照 "+missing+"件。音源データは端末内で処理され、サーバーには送信されません。\n診断コード: 20261202-debug1";
  if(mode==="zip"&&options.persist!==false){
   $("vbStatus").textContent+="\n端末内ストレージへ音源ZIPを保存しています…";
   try{await saveVoicebankArchive(list[0]);$("vbStatus").textContent+="\n端末内保存完了。次回起動時に自動復元します。";}
@@ -418,7 +418,7 @@ async function playNotes(notes,options={}){
   if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
   else missing.push(describeMissing(n,"対応するWAVを読み込めない"));
  }
- if(missing.length)throw Error("対応する原音が見つからない音符があります：\\n"+[...new Set(missing)].slice(0,8).join("\\n"));
+ if(missing.length)throw Error("対応する原音が見つからない音符があります：\n"+[...new Set(missing)].slice(0,8).join("\n"));
  if(!plans.length)throw Error("再生できる原音がありません。");
  const bpm=Math.max(40,Math.min(240,Number(options.bpm)||120)),unit=60/bpm;
  const volume=Math.max(0,Math.min(100,Number(options.volume??35)))/100*.65;
