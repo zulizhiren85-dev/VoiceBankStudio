@@ -373,9 +373,12 @@ async function playNotes(notes,options={}){
  const transpose=Math.max(-24,Math.min(24,Number.isFinite(transposeRaw)?Math.round(transposeRaw):0));
  const transposePitch=p=>{const midi=pitchNumber(p);if(midi===null)return p;const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],value=midi+transpose;return names[((value%12)+12)%12]+(Math.floor(value/12)-1);};
  const ordered=notes.slice().sort((a,b)=>Number(a.start)-Number(b.start)),plans=[],missing=[];let previous="",previousEnd=-Infinity,forceNextCut=false;
+ const describeMissing=(note,reason)=>`#${note.id??"?"}「${String(note.lyric??"").trim()||"（空欄）"}」 ${note.pitch||"音程不明"}：${reason}`;
  for(let noteIndex=0;noteIndex<ordered.length;noteIndex++){
   const n=ordered[noteIndex],start=Math.max(0,Number(n.start)||0),beats=Math.max(.05,Number(n.beats)||1);
   const rawLyric=String(n.lyric||"").normalize("NFC").replace(/[\\s　]/gu,"");
+  // 空欄・空白だけの音符は休符として扱い、前後の発音を接続しない。
+  if(!rawLyric){previous="";previousEnd=start+beats;forceNextCut=true;continue;}
   const normalizedLyric=kanaToHiragana(rawLyric);
   // 小さい「っ」は原音を検索せず、音符の時間だけを無音として確保する。
   if(/^っ+$/u.test(normalizedLyric)){
@@ -395,9 +398,9 @@ async function playNotes(notes,options={}){
     prior.n.beats=(Number(prior.n.beats)||1)+beats;
    }else{
     const row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
-    if(!row||!row.valid){missing.push(String(n.lyric||"（長音の母音原音なし）"));}
+    if(!row||!row.valid){missing.push(describeMissing(n,"長音の母音に対応する原音なし"));}
     else if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
-    else missing.push(String(n.lyric||"（長音のWAV読込失敗）"));
+    else missing.push(describeMissing(n,"対応するWAVを読み込めない"));
    }
    previous=spokenLyric;
    previousEnd=start+beats;
@@ -409,11 +412,11 @@ async function playNotes(notes,options={}){
   previous=spokenLyric;
   previousEnd=start+beats;
   forceNextCut=false;
-  if(!row||!row.valid){missing.push(String(n.lyric||"（空欄）"));continue;}
+  if(!row||!row.valid){missing.push(describeMissing(n,"対応する原音エイリアスなし"));continue;}
   if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
-  else missing.push(String(n.lyric||"（WAV読込失敗）"));
+  else missing.push(describeMissing(n,"対応するWAVを読み込めない"));
  }
- if(missing.length)throw Error("対応する原音が見つからない音符があります: "+[...new Set(missing)].slice(0,8).join("、"));
+ if(missing.length)throw Error("対応する原音が見つからない音符があります：\\n"+[...new Set(missing)].slice(0,8).join("\\n"));
  if(!plans.length)throw Error("再生できる原音がありません。");
  const bpm=Math.max(40,Math.min(240,Number(options.bpm)||120)),unit=60/bpm;
  const volume=Math.max(0,Math.min(100,Number(options.volume??35)))/100*.65;
