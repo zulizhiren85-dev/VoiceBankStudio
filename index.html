@@ -7,20 +7,33 @@
 :root{color-scheme:dark;--bg:#101827;--panel:#1b2940;--panel2:#243550;--line:#3a4b66;--text:#f3f6fb;--muted:#aab8cc;--accent:#83d6c4;--warn:#ffd27a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:18px 16px 12px;background:#182238;border-bottom:1px solid var(--line)}h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:13px}.wrap{max-width:980px;margin:auto;padding:14px;display:grid;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.panel h2{font-size:17px;margin:0 0 12px}.toolbar,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 14px;border-radius:10px;font-size:15px;min-height:44px}.filebtn{position:relative;display:inline-flex;align-items:center;overflow:hidden;cursor:pointer}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;display:block;cursor:pointer;z-index:2;font-size:100px}button.primary{background:#245d59;border-color:#398d80}button:active{transform:scale(.98)}button:disabled{opacity:.42;filter:saturate(.4);cursor:not-allowed}button.ready{background:#246c58;border-color:#6be0b5;box-shadow:0 0 0 2px rgba(107,224,181,.22);font-weight:700}input,select{background:#101b2b;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:42px;font-size:15px;max-width:100%}label{color:var(--muted);font-size:13px;display:grid;gap:5px} .settings{display:flex;gap:12px;flex-wrap:wrap}.settings label{min-width:110px}.notehead,.note{display:grid;grid-template-columns:1fr 1.3fr .8fr .8fr 34px 44px;gap:7px;align-items:center}.notehead{color:var(--muted);font-size:12px;padding:0 4px 7px}.note{padding:7px 0;border-top:1px solid var(--line)}.note input{width:100%;min-width:0}.note button{padding:5px;min-height:40px}.muted{color:var(--muted);font-size:13px}.status{padding:10px;border-radius:9px;background:#122b32;color:#b8f2e4;font-size:14px;white-space:pre-wrap}.status{border-left:4px solid #45c99a}.status.error{border-left-color:#ff5964;background:#3b2028;color:#ffd7da}.status.warn:not(.error){border-left-color:#ffc45c}.warn{background:#382d1b;color:var(--warn)}.hidden{display:none}audio{width:100%;margin-top:8px}#wave{width:100%;height:84px;background:#101b2b;border-radius:8px;display:block;margin-top:8px}.small{font-size:12px;color:var(--muted)}.note-cut-marker{font-size:11px;text-align:center;color:var(--accent);font-weight:700}.note-cut-marker:not([data-cut="true"]){visibility:hidden}@media(max-width:520px){.notehead,.note{grid-template-columns:.8fr 1.1fr .7fr .7fr 28px 34px;gap:4px}.note input{padding:8px 5px;font-size:14px}.panel{padding:11px}.wrap{padding:10px}}
 
-.vb-list{display:grid;gap:2px;margin-top:8px;max-height:300px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:9px;padding:3px}.vb-entry{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:5px 7px;border-bottom:1px solid var(--line)}.vb-entry:last-child{border-bottom:0}.vb-entry strong,.vb-entry small{display:block;overflow-wrap:anywhere}.vb-entry strong{font-size:12px;line-height:1.25}.vb-entry small{font-size:10px;color:var(--muted);margin-top:1px}.vb-entry button{min-height:30px;padding:4px 8px;font-size:12px}.vb-state{font-size:10px;color:var(--muted)}@media(max-width:520px){.vb-entry{grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:4px 6px}.vb-entry button{min-height:28px;padding:3px 7px}.vb-state{grid-column:1;grid-row:2}} .song-editor{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.song-editor summary{cursor:pointer;color:var(--accent);font-size:14px;padding:8px 2px;user-select:none}.song-editor[open] summary{margin-bottom:10px}.song-editor summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.vb-list{display:grid;gap:2px;margin-top:8px;max-height:300px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:9px;padding:3px}.vb-entry{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:5px 7px;border-bottom:1px solid var(--line)}.vb-entry:last-child{border-bottom:0}.vb-entry strong,.vb-entry small{display:block;overflow-wrap:anywhere}.vb-entry strong{font-size:12px;line-height:1.25}.vb-entry small{font-size:10px;color:var(--muted);margin-top:1px}.vb-entry button{min-height:30px;padding:4px 8px;font-size:12px}.vb-state{font-size:10px;color:var(--muted)}@media(max-width:520px){.vb-entry{grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:4px 6px}.vb-entry button{min-height:28px;padding:3px 7px}.vb-state{grid-column:1;grid-row:2}} #legacySongSettings,#legacySinger,#legacyProject,#voicebankCreate,#diagnostics{display:none!important}.song-editor{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.song-editor summary{cursor:pointer;color:var(--accent);font-size:14px;padding:8px 2px;user-select:none}.song-editor[open] summary{margin-bottom:10px}.song-editor summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 </style>
 </head>
 <body>
 <header><h1>VoiceBankStudio — 歌声制作</h1><p>UTAU音源の読み込み・初期歌唱は端末内で行う試作版（歌唱データはサーバーへ送信しません）</p></header>
-<main class="wrap">
-<section class="panel"><h2>曲の基本設定</h2><div class="settings">
+<main class="wrap">\n<section class="panel" id="chartRunner">
+<h2>VoiceBankStudio — chart歌唱</h2>
+<p class="muted">曲ごとに作成されたchartを読み込み、指定された発音・原音エイリアス・音程・タイミングを端末内で実行します。歌詞入力や譜面編集はありません。</p>
+<div class="toolbar">
+<label class="filebtn">chartファイルを読み込む<input id="chartFile" type="file" accept=".json,.chart.json,application/json"></label>
+<button class="primary" id="chartRun" type="button" disabled>▶ chartどおりに歌唱</button>
+<button id="chartStop" type="button">■ 停止</button>
+<button id="chartForceStop" type="button">強制停止</button>
+<button id="chartDownload" type="button" disabled>生成WAVを保存</button>
+</div>
+<div id="chartInfo" class="status" style="margin-top:8px">chartファイルを選択してください。</div>
+<div class="toolbar" style="margin-top:10px;align-items:center"><label for="workerMode">並列処理</label><select id="workerMode"><option value="auto">自動調整</option><option value="1">1並列</option><option value="2">2並列</option><option value="3">3並列</option><option value="4">4並列</option><option value="5">5並列</option><option value="6">6並列</option><option value="7">7並列</option><option value="8">8並列</option></select><span class="small">手動指定は固定並列数。高い数値ほど端末負荷・メモリ使用量が増えます。</span></div>
+</section>
+
+<section class="panel" id="legacySongSettings"><h2>曲の基本設定</h2><div class="settings">
 <label>BPM<input id="bpm" type="number" min="40" max="240" value="120"></label>
 <label>拍子<select id="meter"><option>4/4</option><option>3/4</option><option>6/8</option><option>2/4</option></select></label>
 <label>再生音量<input id="volume" type="number" min="0" max="100" value="35"></label>
 <label>キー変更（半音）<select id="keyShift"><option value="-6">−6</option><option value="-5" selected>−5（きらきら星・男性向け目安）</option><option value="-4">−4</option><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0">±0（標準）</option><option value="1">＋1</option><option value="2">＋2</option><option value="3">＋3</option><option value="4">＋4</option><option value="5">＋5</option><option value="6">＋6</option></select></label>
 
 </div></section>
-<section class="panel"><h2>① メロディ・歌唱</h2>
+<section class="panel" id="legacySinger"><h2>① メロディ・歌唱</h2>
 <div class="toolbar"><button id="play">▶ テスト再生</button><label>発音方式<select id="phonemizer"><option value="ja-vcv">自動判定：日本語 VCV / CV</option><option value="ja-cvvc">自動判定：日本語 CVVC</option></select></label><label style="display:flex;align-items:center;gap:8px;min-height:44px"><input id="confirmVoicePlay" type="checkbox" style="width:20px;height:20px;min-height:20px">歌唱を開始することを確認</label><button class="primary" id="voicePlay" type="button" disabled>端末内でUTAU音源を歌わせる（確認後に有効）</button><span id="voicePlayReadyHint" class="small" role="status" aria-live="polite">歌唱ボタンは確認チェック後に有効になります。</span><button id="playRender" type="button" disabled>▶ 生成した歌声を再生（歌唱後に有効）</button><button id="downloadRender" type="button" disabled>WAVを保存（歌唱後に有効）</button><button id="cancelVoiceRender" type="button" class="hidden" style="background:#762f3a;border-color:#ff7884;font-weight:700">■ 強制停止</button><button id="stop">■ 停止</button><button id="reset">きらきら星に戻す</button><button id="loadBystander" type="button">バイスタンダーサラマンダー譜面を読み込む</button></div>
 <div id="voicePlayStatus" class="status" style="margin-top:8px" role="status" aria-live="polite">再生待機中。UTAU音源を読み込んでから歌唱ボタンを押してください。</div>
 
@@ -50,14 +63,14 @@
 <div id="vbCreateList" class="status" style="margin-top:8px" aria-live="polite">登録した原音はここに表示されます。</div>
 <p class="small">oto.iniの並びは「ファイル名=エイリアス,オフセット,固定範囲,右ブランク,先行発声,オーバーラップ」です。値はミリ秒。数値は手動調整が必要です。原音リストは現在ページ内だけに一時保持されるため、再読み込み前にWAVとoto.iniを保存してください。OpenUtauで読み込んで発音確認する工程は今後追加します。</p>
 </section>
-<section class="panel"><h2>③ プロジェクト保存・読み込み</h2><div class="toolbar"><button class="primary" id="save">プロジェクトを保存</button><label class="filebtn">プロジェクトを読み込む<input id="load" type="file" accept=".json,application/json" class="hidden"></label></div><p class="small">音符・BPM・拍子をJSON形式で保存します。音声ファイル自体は含みません。</p><div id="msg" class="muted" aria-live="polite"></div></section>
+<section class="panel" id="legacyProject"><h2>③ プロジェクト保存・読み込み</h2><div class="toolbar"><button class="primary" id="save">プロジェクトを保存</button><label class="filebtn">プロジェクトを読み込む<input id="load" type="file" accept=".json,application/json" class="hidden"></label></div><p class="small">音符・BPM・拍子をJSON形式で保存します。音声ファイル自体は含みません。</p><div id="msg" class="muted" aria-live="polite"></div></section>
 
-<section class="panel" id="voicebankBeta"><h2>④ UTAU音源ベータ 0.1</h2>
-<p class="muted">ZIPまたは音源フォルダを選択。oto.ini・prefix.mapを端末内で解析し、エイリアスと原音設定を表示してWAVを個別試聴します。初期版のVCV/CV歌唱も端末内のWeb Worker・WASMで処理します。音源ZIPや歌声データをサーバーへ送信しません。</p>
+<section class="panel" id="voicebankBeta"><h2>原音ライブラリ</h2>
+<p class="muted">ZIPまたは音源フォルダを選択。oto.ini・prefix.mapを端末内で解析し、エイリアスと原音設定を表示してWAVを個別試聴します。chartに指定された原音を端末内のWeb Worker・WASMで処理します。音源ZIPや歌声データをサーバーへ送信しません。</p>
 <div class="toolbar"><label class="filebtn">ZIP音源を読み込む<input id="vbZip" type="file" accept=".zip,application/zip" class="hidden"></label><label class="filebtn">音源フォルダを読み込む<input id="vbFolder" type="file" webkitdirectory directory multiple class="hidden"></label><button id="vbClear" type="button">読み込み解除</button></div>
 <div class="toolbar" style="margin-top:10px;align-items:center"><label for="workerMode">並列処理</label><select id="workerMode"><option value="auto">自動調整</option><option value="1">1並列</option><option value="2">2並列</option><option value="3">3並列</option><option value="4">4並列</option><option value="5">5並列</option><option value="6">6並列</option><option value="7">7並列</option><option value="8">8並列</option></select><span class="small">指定時は選んだ数で固定。高い数値は端末負荷・メモリ使用量が増えます。</span></div>
 <div id="vbSummary" class="muted" style="margin-top:10px">音源はまだ読み込まれていません。</div><div id="vbStatus" class="status" style="margin-top:8px">ZIPまたはフォルダを選択してください。</div><details class="song-editor voicebank-rows-fold"><summary>原音一覧を開く</summary><audio id="vbAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><div id="vbRows" class="vb-list"></div></details>
-<p class="small">初期移植は日本語VCV/CVの単旋律が対象です。oto.ini・prefix.mapを参照して原音を選び、独自処理で音程・長さを加工します。CVVCの連続音素処理、多音符の重なり、ピッチベンド、ビブラート、特殊なresampler設定はまだ未対応です。ZIP・フォルダのどちらも端末内で読み込めます。</p></section>
+<p class="small">chartに記録された原音エイリアスを照合して使用します。発音の推測や譜面編集は行いません。CVVCの連続音素処理、多音符の重なり、ピッチベンド、ビブラート、特殊なresampler設定はまだ未対応です。ZIP・フォルダのどちらも端末内で読み込めます。</p></section>
 <section class="panel" id="diagnostics"><details><summary style="cursor:pointer;color:var(--accent);font-size:15px;padding:4px 0">接続テスト・開発者向け診断を開く</summary>
 <p class="muted">普段の曲作りでは使用しません。接続不良や歌唱エンジンの確認が必要なときだけ開いてください。</p>
 <div class="toolbar"><button id="engineStatusCheck" type="button">歌唱サーバー状態を確認</button><button id="inspectVoicebank" type="button">OpenUtauで音源を確認</button><button id="worldlineWasmTest" type="button">端末内独自処理テスト</button></div>
@@ -408,4 +421,61 @@ $('worldlineWasmTest').addEventListener('click',async()=>{
  }catch(err){status.textContent='WASMテスト失敗：'+(err&&err.message?err.message:String(err));}
  finally{btn.disabled=false;}
 });
-</script><script src="openutau-browser/phrase-timeline.js?v=20261130-03" defer></script><script src="assets/worldline/worldline_wasm_smoke_binary.js" defer></script><script src="assets/worldline/worldline_wasm_api_binary.js" defer></script><script src="openutau-browser/worldline-dsp.js?v=20261130-01" defer></script><script src="openutau-browser/worldline-worker-client.js?v=20261202-fast3" defer></script><script src="openutau-browser/worldline-resampler.js?v=20261203-neutralcurve1" defer></script><script src="openutau-browser/japanese-vcv.js?v=20261130-01" defer></script><script src="openutau-browser/japanese-cvvc.js?v=20261130-01" defer></script><script src="voicebank-create.js?v=20261123-01" defer></script><script src="voicebank.js?v=20261204-audio-debug2" defer></script><script src="chart-engine.js?v=20261204-01" defer></script></body></html>
+
+let activeChart=null,chartRenderUrl=null,chartRendering=false;
+const chartFileInput=$('chartFile'),chartRunButton=$('chartRun'),chartInfo=$('chartInfo');
+function setChartInfo(message,error=false){chartInfo.textContent=message;chartInfo.classList.toggle('error',error);}
+chartFileInput.addEventListener('change',async()=>{
+ const file=chartFileInput.files&&chartFileInput.files[0];
+ activeChart=null;chartRunButton.disabled=true;
+ if(chartRenderUrl){URL.revokeObjectURL(chartRenderUrl);chartRenderUrl=null;}
+ $('chartDownload').disabled=true;
+ if(!file){setChartInfo('chartファイルを選択してください。');return;}
+ try{
+  if(!window.VBSChartEngine)throw new Error('chartエンジンが読み込まれていません。');
+  const chart=await window.VBSChartEngine.load(file);
+  activeChart=chart;
+  const notes=chart.events.filter(e=>e.kind!=='rest').length;
+  const missing=chart.events.filter(e=>e.kind!=='rest'&&(!e.alias||!String(e.alias).trim()));
+  if(missing.length)throw new Error('原音エイリアスが未指定のイベントが'+missing.length+'件あります。chartを完成させてから読み込んでください。');
+  const end=Math.max(...chart.events.map(e=>Number(e.startSec)+Number(e.durationSec)));
+  chartRunButton.disabled=false;
+  setChartInfo('読み込み完了：'+(chart.title||file.name)+'\nBPM '+chart.tempo.bpm+' / 発音イベント '+notes+'件 / 全長 '+end.toFixed(2)+'秒\n原音エイリアスは全イベントで指定済みです。');
+ }catch(err){activeChart=null;chartRunButton.disabled=true;setChartInfo('chart読み込みエラー：'+(err&&err.message?err.message:String(err)),true);}
+});
+chartRunButton.addEventListener('click',async()=>{
+ if(!activeChart||chartRendering)return;
+ const api=window.VoiceBankStudioVoicebank;
+ if(!api||!api.isReady()){setChartInfo('先に原音ライブラリから音源ZIPまたはフォルダを読み込んでください。',true);return;}
+ if(!window.VBSChartEngine){setChartInfo('chartエンジンが読み込まれていません。',true);return;}
+ chartRendering=true;chartRunButton.disabled=true;
+ if(chartRenderUrl){URL.revokeObjectURL(chartRenderUrl);chartRenderUrl=null;}
+ $('chartDownload').disabled=true;
+ const workerMode=$('workerMode')?.value||'auto';
+ try{
+  setChartInfo('chartを読み込み、指定された発音を端末内で合成しています…');
+  const result=await window.VBSChartEngine.play(activeChart,{
+   chartMode:true,volume:Number($('volume')?.value)||35,transpose:0,
+   workerMode,workerCount:workerMode==='auto'?undefined:Number(workerMode),
+   onProgress:p=>{if(p&&p.total)setChartInfo('chart歌唱処理中… '+p.completed+' / '+p.total+' イベント\n並列数 '+(p.workers||'?')); }
+  });
+  if(!result||!(result.samples instanceof Float32Array)||!result.samples.length)throw new Error('有効な歌声データが返りませんでした。');
+  const blob=encodePcm16Wav(result.samples,result.sampleRate||44100);
+  chartRenderUrl=URL.createObjectURL(blob);
+  $('chartDownload').disabled=false;
+  const perf=result.performance||{};
+  setChartInfo('chart歌唱が完了しました。\n生成イベント '+result.scheduled+'件 / 使用エイリアス '+result.aliases.length+'種類 / 処理時間 '+((Number(perf.totalMs)||0)/1000).toFixed(2)+'秒');
+ }catch(err){setChartInfo('chart歌唱エラー：'+(err&&err.message?err.message:String(err)),true);}
+ finally{chartRendering=false;chartRunButton.disabled=!activeChart;}
+});
+$('chartDownload').addEventListener('click',()=>{
+ if(!chartRenderUrl)return;
+ const a=document.createElement('a');a.href=chartRenderUrl;a.download=(activeChart?.title||'VoiceBankStudio-chart')+'.wav';document.body.append(a);a.click();a.remove();
+});
+$('chartStop').addEventListener('click',()=>{try{window.VoiceBankStudioVoicebank?.stop?.();}catch(_){};setChartInfo('再生を停止しました。');});
+$('chartForceStop').addEventListener('click',()=>{
+ if(!window.confirm('処理中のWorkerを終了して強制停止しますか？'))return;
+ try{window.VoiceBankStudioVoicebank?.forceStop?.();}catch(_){}
+ chartRendering=false;chartRunButton.disabled=!activeChart;setChartInfo('chart歌唱を強制停止しました。');
+});
+</script><script src="openutau-browser/phrase-timeline.js?v=20261130-03" defer></script><script src="assets/worldline/worldline_wasm_smoke_binary.js" defer></script><script src="assets/worldline/worldline_wasm_api_binary.js" defer></script><script src="openutau-browser/worldline-dsp.js?v=20261130-01" defer></script><script src="openutau-browser/worldline-worker-client.js?v=20261202-fast3" defer></script><script src="openutau-browser/worldline-resampler.js?v=20261203-neutralcurve1" defer></script><script src="openutau-browser/japanese-vcv.js?v=20261130-01" defer></script><script src="openutau-browser/japanese-cvvc.js?v=20261130-01" defer></script><script src="voicebank-create.js?v=20261123-01" defer></script><script src="voicebank.js?v=20261204-chart-runner1" defer></script><script src="chart-engine.js?v=20261204-01" defer></script></body></html>
