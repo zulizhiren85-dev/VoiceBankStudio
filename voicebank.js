@@ -133,9 +133,9 @@ async function readZip(blob){
  return entries;
 }
 async function zipFile(e){
- const h=await readBlobArrayBuffer(state.archive.slice(e.local,e.local+30),"ZIPヘッダー "+e.name),d=new DataView(h);
+ const archive=e.archive||state.archive;if(!archive)throw Error("ZIPアーカイブがありません。");const h=await readBlobArrayBuffer(archive.slice(e.local,e.local+30),"ZIPヘッダー "+e.name),d=new DataView(h);
  if(d.getUint32(0,true)!==0x04034b50)throw Error("ZIPファイルの位置情報が不正です。");
- const start=e.local+30+d.getUint16(26,true)+d.getUint16(28,true),compressed=await readBlobArrayBuffer(state.archive.slice(start,start+e.csize),"ZIP内ファイル "+e.name);
+ const start=e.local+30+d.getUint16(26,true)+d.getUint16(28,true),compressed=await readBlobArrayBuffer(archive.slice(start,start+e.csize),"ZIP内ファイル "+e.name);
  const result=e.method===0?compressed:await inflateRaw(compressed);
  if(result.byteLength!==e.usize)throw Error("展開サイズが一致しません。ZIPが破損している可能性があります。");
  return new Blob([result]);
@@ -162,8 +162,13 @@ async function loadFiles(files,mode,options={}){
  window.VoiceBankStudioVoicebank?.forceStop?.();decodedCache.clear();resetRowIndexes();state.entries.clear();state.files.clear();state.rows=[];state.prefixMap.clear();state.archive=null;$("vbStatus").textContent="音源を調べています…";$("vbRows").replaceChildren();
  const list=Array.from(files||[]);if(!list.length)throw Error("ファイルが選択されていません。");
  if(mode==="zip"){
-  state.archive=list[0];state.entries=await readZip(list[0]);const oto=[...state.entries.values()].filter(e=>e.name.toLowerCase().endsWith("oto.ini"));
-  if(!oto.length)throw Error("ZIP内にoto.iniが見つかりません。音源フォルダごとZIPにしてください。");
+  state.archive=list[0];state.entries=new Map();
+  for(const archive of list){
+   const entries=await readZip(archive);
+   for(const e of entries.values()){e.archive=archive;state.entries.set(e.name,e);}
+  }
+  const oto=[...state.entries.values()].filter(e=>e.name.toLowerCase().endsWith("oto.ini"));
+  if(!oto.length)throw Error("選択したZIP内にoto.iniが見つかりません。外側のまとめZIPではなく、A2/C3など各ピッチの中のZIPを複数選択してください。");
   const readText=async e=>{const raw=await readBlobArrayBuffer(await zipFile(e),"ZIP内テキスト "+e.name);try{return new TextDecoder("utf-8",{fatal:true}).decode(raw);}catch(_){return new TextDecoder("shift_jis").decode(raw);}};
   for(const e of oto){if(e.usize>MAX_TEXT)throw Error("oto.iniが大きすぎます（16MB上限）。");const txt=await readText(e),dir=e.name.slice(0,e.name.lastIndexOf("/")+1);state.rows.push(...parseOto(txt,dir));}
   const pm=[...state.entries.values()].filter(e=>e.name.toLowerCase().endsWith("/prefix.map")||e.name.toLowerCase()==="prefix.map").sort((a,b)=>a.name.length-b.name.length)[0];
@@ -180,7 +185,7 @@ async function loadFiles(files,mode,options={}){
  buildRowIndexes();
  const missing=state.rows.filter(r=>!state.files.has(r.file)&&!state.entries.has(r.file)).length;render();
  $("vbStatus").textContent="読み込み完了！ oto.ini "+state.rows.length+"件 / WAV "+(state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length)+"件 / WAV欠損参照 "+missing+"件。音源データは端末内で処理され、サーバーには送信されません。\n診断コード: 20261202-debug1";
- if(mode==="zip"&&options.persist!==false){
+ if(mode==="zip"&&options.persist!==false&&list.length===1){
   $("vbStatus").textContent+="\n端末内ストレージへ音源ZIPを保存しています…";
   try{await saveVoicebankArchive(list[0]);$("vbStatus").textContent+="\n端末内保存完了。次回起動時に自動復元します。";}
   catch(error){$("vbStatus").textContent+="\n端末内保存は未完了（"+error.message+"）。この画面を閉じると再読み込みが必要です。";}
