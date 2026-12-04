@@ -2,7 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const state={entries:new Map(),files:new Map(),rows:[],prefixMap:new Map(),audioUrl:null,archive:null};
-let rowIndexes=null;
+let rowIndexes=null,currentWorkerPolicy="adaptive";
 function resetRowIndexes(){rowIndexes=null;}
 function buildRowIndexes(){
  const byAlias=new Map(),byPitchedAlias=new Map(),phonemizerOtos=new Map();
@@ -163,9 +163,16 @@ async function loadFiles(files,mode,options={}){
  const list=Array.from(files||[]);if(!list.length)throw Error("ファイルが選択されていません。");
  if(mode==="zip"){
   state.archive=list[0];state.entries=new Map();
-  for(const archive of list){
-   const entries=await readZip(archive);
-   for(const e of entries.values()){e.archive=archive;state.entries.set(e.name,e);}
+  for(let archiveIndex=0;archiveIndex<list.length;archiveIndex++){
+   const archive=list[archiveIndex],entries=await readZip(archive);
+   // Give each selected pitch ZIP its own virtual root. Pitch ZIPs often reuse
+   // identical internal paths such as oto.ini and あ.wav; without namespacing,
+   // later archives silently overwrite earlier pitch layers.
+   for(const e of entries.values()){
+    e.archive=archive;
+    e.name=norm("__vbs_zip_"+archiveIndex+"/"+e.name);
+    state.entries.set(e.name,e);
+   }
   }
   const oto=[...state.entries.values()].filter(e=>e.name.toLowerCase().endsWith("oto.ini"));
   if(!oto.length)throw Error("選択したZIP内にoto.iniが見つかりません。外側のまとめZIPではなく、A2/C3など各ピッチの中のZIPを複数選択してください。");
@@ -473,6 +480,7 @@ async function playNotes(notes,options={}){
  const timingStats={decodeMs:0,analysisMs:0,synthesisMs:0,mixMs:0,finalizeMs:0,maxNoteMs:0};
  const progress=typeof options.onProgress==="function"?options.onProgress:null;
  const workerLimits=getWorkerLimits(options);
+ currentWorkerPolicy=workerLimits.fixed?"fixed":"adaptive";
  let parallelism=workerLimits.fixed?workerLimits.max:Math.min(workerLimits.max,Math.max(1,Math.min(2,plans.length)));
  let maxWorkersUsed=parallelism;
  if(progress){try{progress({completed:0,total:plans.length,stage:"start",workers:parallelism,maxWorkers:workerLimits.max});}catch(_){}}
@@ -572,7 +580,7 @@ function forceStopSinging(){
  for(const worker of [worldlineClient,...worldlineSynthesisClients]){if(worker){try{worker.terminate("歌唱処理を強制停止しました。");}catch(_){}}}
  worldlineClient=null;worldlineSynthesisClients=[];
 }
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261204-chart-worker-control1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!(worldlineClient||worldlineSynthesisClients.length),workerCount:Number(!!worldlineClient)+worldlineSynthesisClients.length,workerPending:(worldlineClient?.pending?.size||0)+worldlineSynthesisClients.reduce((sum,w)=>sum+(w?.pending?.size||0),0),workerPolicy:workerLimits.fixed?"fixed":"adaptive"})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261204-chart-worker-control1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!(worldlineClient||worldlineSynthesisClients.length),workerCount:Number(!!worldlineClient)+worldlineSynthesisClients.length,workerPending:(worldlineClient?.pending?.size||0)+worldlineSynthesisClients.reduce((sum,w)=>sum+(w?.pending?.size||0),0),workerPolicy:currentWorkerPolicy})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
