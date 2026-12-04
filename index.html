@@ -67,7 +67,7 @@
 
 <section class="panel" id="voicebankBeta"><h2>原音ライブラリ</h2>
 <p class="muted">ZIPまたは音源フォルダを選択。oto.ini・prefix.mapを端末内で解析し、エイリアスと原音設定を表示してWAVを個別試聴します。chartに指定された原音を端末内のWeb Worker・WASMで処理します。音源ZIPや歌声データをサーバーへ送信しません。</p>
-<div class="toolbar"><label class="filebtn">ZIP音源を読み込む<input id="vbZip" type="file" accept=".zip,application/zip" class="hidden"></label><label class="filebtn">音源フォルダを読み込む<input id="vbFolder" type="file" webkitdirectory directory multiple class="hidden"></label><button id="vbClear" type="button">読み込み解除</button></div>
+<div class="toolbar"><label class="filebtn">ZIP音源を読み込む<input id="vbZip" type="file" accept=".zip,application/zip" multiple class="hidden"></label><p class="small">複数ZIP対応：外側の「まとめ用」ZIPを展開し、中にあるA2・C3・D#3・F#3・A3・C4・D#4など、oto.ini入りのピッチ別ZIPをまとめて選択してください。</p><label class="filebtn">音源フォルダを読み込む<input id="vbFolder" type="file" webkitdirectory directory multiple class="hidden"></label><button id="vbClear" type="button">読み込み解除</button></div>
 
 <div id="vbSummary" class="muted" style="margin-top:10px">音源はまだ読み込まれていません。</div><div id="vbStatus" class="status" style="margin-top:8px">ZIPまたはフォルダを選択してください。</div><details class="song-editor voicebank-rows-fold"><summary>原音一覧を開く</summary><audio id="vbAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><div id="vbRows" class="vb-list"></div></details>
 <p class="small">chartに記録された原音エイリアスを照合して使用します。発音の推測や譜面編集は行いません。CVVCの連続音素処理、多音符の重なり、ピッチベンド、ビブラート、特殊なresampler設定はまだ未対応です。ZIP・フォルダのどちらも端末内で読み込めます。</p></section>
