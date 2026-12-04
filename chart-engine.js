@@ -22,7 +22,7 @@ function toNotes(chart){
  return chart.events.map((e,i)=>({
   id:e.id??i+1,
   lyric:e.kind==="rest"?"":String(e.phoneme),
-  pronunciation:e.kind==="rest"?"":String(e.phoneme),
+  pronunciation:e.kind==="rest"?"":String(e.pronunciation||e.phoneme),
   alias:e.alias||undefined,
   pitch:e.pitch||"C4",
   start:Number(e.startSec)/secondsPerBeat,
@@ -37,7 +37,7 @@ async function play(chart,options={}){
  const singer=window.VoiceBankStudioVoicebank;
  if(!singer||typeof singer.playNotes!=="function")throw new Error("歌唱エンジンが読み込まれていません。");
  const notes=toNotes(chart);
- return singer.playNotes(notes,{...options,bpm:Number(chart.tempo.bpm),chartVersion:VERSION,chartMode:true});
+ return singer.playNotes(notes,{...options,transpose:options.transpose!==undefined?options.transpose:Number(chart.tempo.keyShift)||0,bpm:Number(chart.tempo.bpm),chartVersion:VERSION,chartMode:true});
 }
 async function load(file){
  const text=typeof file==="string"?file:await file.text();
