@@ -95,6 +95,42 @@ test("multiple pitch ZIPs with identical internal filenames are merged without c
   await expect(page.locator("#vbStatus")).toContainText("WAV欠損参照 0件");
 });
 
+test("chart synthesizes notes from separate pitch ZIPs and exports WAV", async ({ page }) => {
+  test.setTimeout(90000);
+  const path = require("node:path");
+  await page.locator("#vbZip").setInputFiles([
+    path.join(__dirname, "fixtures", "pitch-a3.zip"),
+    path.join(__dirname, "fixtures", "pitch-c4.zip")
+  ]);
+  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
+
+  const chart = {
+    format: "vbs.chart", version: 1, title: "multi-pitch-chart",
+    tempo: { bpm: 120, meter: "4/4", keyShift: 0 },
+    events: [
+      { id: 1, kind: "note", startSec: 0, durationSec: 0.3, phoneme: "あ", pitch: "A3", alias: "- あA3", cutBefore: true },
+      { id: 2, kind: "note", startSec: 0.3, durationSec: 0.3, phoneme: "あ", pitch: "C4", alias: "- あC4", cutBefore: true }
+    ]
+  };
+  await page.locator("#chartFile").setInputFiles({
+    name: "multi-pitch.chart.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(chart))
+  });
+  await page.locator("#chartRun").click();
+  await expect(page.locator("#chartInfo")).toContainText("chart歌唱が完了しました", { timeout: 75000 });
+  await expect(page.locator("#chartDownload")).toBeEnabled();
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#chartDownload").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("multi-pitch-chart.wav");
+  const fs = require("node:fs");
+  const wav = fs.readFileSync(await download.path());
+  expect(wav.subarray(0, 4).toString("ascii")).toBe("RIFF");
+  expect(wav.subarray(8, 12).toString("ascii")).toBe("WAVE");
+  expect(wav.length).toBeGreaterThan(44);
+});
+
 test("octave shift exposes the supported -2 to +2 range", async ({ page }) => {
   const values = await page.locator("#octaveShift option").evaluateAll(nodes => nodes.map(node => node.value));
   expect(values).toEqual(["-2", "-1", "0", "1", "2"]);
