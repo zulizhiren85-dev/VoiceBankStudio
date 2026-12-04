@@ -32,7 +32,7 @@ const item = extra => ({
 
 test('Worldline resampler preserves duration and applies pitch/expression curves', async () => {
   const dsp = makeDsp();
-  const result = await resampleWorldline(new Float32Array(22050).fill(0.1), item(), dsp);
+  const result = await resampleWorldline(new Float32Array(22050).fill(0.1), item({ gender: [0], tension: [0], breathiness: [0], voicing: [100] }), dsp);
   assert.equal(result.sampleRate, 44100);
   assert.equal(result.samples.length, 8820);
   assert.ok(Math.abs(result.samples[0] - 0.2) < 1e-6);
