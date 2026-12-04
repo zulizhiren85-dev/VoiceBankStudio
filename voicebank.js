@@ -228,14 +228,16 @@ function getWorldlineClient(){
 }
 // Worker pool grows only when the current device/run can use more parallelism.
 function getWorldlineSynthesisClient(index){
- if(!Number.isInteger(index)||index<0||index>=4)throw new RangeError("Unsupported Worldline worker slot.");
+ if(!Number.isInteger(index)||index<0||index>=8)throw new RangeError("Unsupported Worldline worker slot.");
  if(index===0)return getWorldlineClient();
  while(worldlineSynthesisClients.length<index){
   worldlineSynthesisClients.push(new window.VBSWorldlineWorkerClient.WorldlineWorkerClient());
  }
  return worldlineSynthesisClients[index-1];
 }
-function getWorkerLimits(){
+function getWorkerLimits(options={}){
+ const requested=Math.floor(Number(options.workerCount)||0);
+ if(options.workerMode!=="auto"&&requested>=1)return {min:requested,max:requested,fixed:true};
  const cores=Math.max(1,Number(navigator.hardwareConcurrency)||2);
  const memory=Number(navigator.deviceMemory)||0;
  let max=Math.min(4,Math.max(1,cores-1));
@@ -465,8 +467,8 @@ async function playNotes(notes,options={}){
  const renderStarted=clock();
  const timingStats={decodeMs:0,analysisMs:0,synthesisMs:0,mixMs:0,finalizeMs:0,maxNoteMs:0};
  const progress=typeof options.onProgress==="function"?options.onProgress:null;
- const workerLimits=getWorkerLimits();
- let parallelism=Math.min(workerLimits.max,Math.max(1,Math.min(2,plans.length)));
+ const workerLimits=getWorkerLimits(options);
+ let parallelism=workerLimits.fixed?workerLimits.max:Math.min(workerLimits.max,Math.max(1,Math.min(2,plans.length)));
  let maxWorkersUsed=parallelism;
  if(progress){try{progress({completed:0,total:plans.length,stage:"start",workers:parallelism,maxWorkers:workerLimits.max});}catch(_){}}
 
@@ -537,7 +539,7 @@ async function playNotes(notes,options={}){
   }
   const completed=Math.min(batchStart+batch.length,plans.length);
   const batchMs=clock()-synthesisBatchStarted;
-  parallelism=adjustWorkerCount(parallelism,batchMs,batch.length,workerLimits);
+  if(!workerLimits.fixed)parallelism=adjustWorkerCount(parallelism,batchMs,batch.length,workerLimits);
   maxWorkersUsed=Math.max(maxWorkersUsed,batch.length,parallelism);
   if(progress){
    try{progress({completed,total:plans.length,stage:"synthesis",elapsedMs:clock()-renderStarted,synthesisMs:timingStats.synthesisMs,workers:batch.length,nextWorkers:parallelism,maxWorkers:maxWorkersUsed});}catch(_){}
@@ -565,7 +567,7 @@ function forceStopSinging(){
  for(const worker of [worldlineClient,...worldlineSynthesisClients]){if(worker){try{worker.terminate("歌唱処理を強制停止しました。");}catch(_){}}}
  worldlineClient=null;worldlineSynthesisClients=[];
 }
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261204-adaptive-workers1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!(worldlineClient||worldlineSynthesisClients.length),workerCount:Number(!!worldlineClient)+worldlineSynthesisClients.length,workerPending:(worldlineClient?.pending?.size||0)+worldlineSynthesisClients.reduce((sum,w)=>sum+(w?.pending?.size||0),0),workerPolicy:"adaptive"})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261204-chart-worker-control1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!(worldlineClient||worldlineSynthesisClients.length),workerCount:Number(!!worldlineClient)+worldlineSynthesisClients.length,workerPending:(worldlineClient?.pending?.size||0)+worldlineSynthesisClients.reduce((sum,w)=>sum+(w?.pending?.size||0),0),workerPolicy:workerLimits.fixed?"fixed":"adaptive"})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
