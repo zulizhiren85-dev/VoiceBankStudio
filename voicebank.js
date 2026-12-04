@@ -244,7 +244,7 @@ function getWorkerLimits(){
  return {min:1,max};
 }
 function adjustWorkerCount(current,batchMs,noteCount,limits){
- if(noteCount<=1)return 1;
+ if(noteCount<=0)return current;
  if(batchMs>1800)return Math.max(limits.min,current-1);
  if(batchMs<650)return Math.min(limits.max,current+1);
  return Math.min(limits.max,Math.max(limits.min,current));
