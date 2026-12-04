@@ -373,6 +373,14 @@ function spokenLyricForNote(note,index,ordered){
  if(isPhraseEnd&&text==="へ")return "え";
  return text;
 }
+function rowForNote(note,lyric,previous,first,pitch){
+ // chartにaliasが明記されている場合は完全一致で解決し、推測フォールバックを禁止する。
+ if(note&&typeof note.alias==="string"&&note.alias.trim()){
+  const exact=getRowIndexes().byAlias.get(aliasKey(note.alias))||[];
+  return exact.find(row=>row.alias===note.alias.trim())||exact[0]||null;
+ }
+ return chooseRow(lyric,previous,first,pitch);
+}
 async function playNotes(notes,options={}){
  const runToken=synthesisGeneration;
  if(!state.rows.length)throw Error("先にUTAU音源を読み込んでください。");
@@ -409,7 +417,7 @@ async function playNotes(notes,options={}){
     prior.beats+=beats;
     prior.n.beats=(Number(prior.n.beats)||1)+beats;
    }else{
-    const row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
+    const row=rowForNote(n,spokenLyric,first?"":previous,first,playPitch);
     if(!row||!row.valid){missing.push(describeMissing(n,"長音の母音に対応する原音なし"));}
     else if(state.files.has(row.file)||state.entries.has(row.file))plans.push({n,row,start,beats,playPitch});
     else missing.push(describeMissing(n,"対応するWAVを読み込めない"));
