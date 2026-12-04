@@ -416,14 +416,14 @@ async function playNotes(notes,options={}){
   if(!rawLyric){previous="";previousEnd=start+beats;forceNextCut=true;continue;}
   const normalizedLyric=kanaToHiragana(rawLyric);
   // 小さい「っ」は原音を検索せず、音符の時間だけを無音として確保する。
-  if(/^っ+$/u.test(normalizedLyric)){
+  if(/^っ+$/u.test(normalizedLyric)&&!(options.chartMode&&n.alias)){
    previous="";previousEnd=start+beats;forceNextCut=true;continue;
   }
   // 長音記号は独立した原音を検索しない。直前の発音を同じ音程で伸ばす。
   const playPitch=transposePitch(n.pitch);
   const isLongVowel=/^[ーｰ]+$/u.test(rawLyric);
   const first=!!n.cutBefore||start-previousEnd>.2||forceNextCut;
-  if(isLongVowel){
+  if(isLongVowel&&!(options.chartMode&&n.alias)){
    const spokenLyric=spokenLyricForNote(n,noteIndex,ordered);
    const prior=plans[plans.length-1];
    // 同じ音程・隙間なしなら前の母音を延長。音程が変わる長音は、
