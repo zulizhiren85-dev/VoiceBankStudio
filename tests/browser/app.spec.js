@@ -85,6 +85,7 @@ test("multiple pitch ZIPs with identical internal filenames are merged without c
   await page.locator("#vbZip").setInputFiles(files);
   await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
   await expect(page.locator("#vbRows .vb-entry")).toHaveCount(2);
+  await expect(page.locator("#vbRows .vb-state")).toHaveText(["OK", "OK"]);
   const api = await page.evaluate(() => ({
     aliases: window.VoiceBankStudioVoicebank.getAliases(),
     status: window.VoiceBankStudioVoicebank.getStatus()
