@@ -428,7 +428,7 @@ async function playNotes(notes,options={}){
    continue;
   }
   const spokenLyric=spokenLyricForNote(n,noteIndex,ordered);
-  const row=chooseRow(spokenLyric,first?"":previous,first,playPitch);
+  const row=rowForNote(n,spokenLyric,first?"":previous,first,playPitch);
   previous=spokenLyric;
   previousEnd=start+beats;
   forceNextCut=false;
