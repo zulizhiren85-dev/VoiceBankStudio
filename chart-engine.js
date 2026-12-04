@@ -12,7 +12,8 @@ function validate(chart){
   if(!e||!Number.isFinite(start)||start<0||!Number.isFinite(duration)||duration<=0)throw new Error("chartイベント #"+(i+1)+" の時刻または長さが不正です。");
   if(start<previous)throw new Error("chartイベントは開始時刻順に並べてください。");
   previous=start;
-  if(e.kind!=="rest"&&(!String(e.phoneme||"").trim()||!String(e.pitch||"").trim()))throw new Error("chartイベント #"+(i+1)+" に発音または音程がありません。");\n  if(e.kind!=="rest"&&(!String(e.alias||"").trim()))throw new Error("chartイベント #"+(i+1)+" に原音エイリアスがありません。発音を推測せず、chart側で明示してください。");
+  if(e.kind!=="rest"&&(!String(e.phoneme||"").trim()||!String(e.pitch||"").trim()))throw new Error("chartイベント #"+(i+1)+" に発音または音程がありません。");
+  if(e.kind!=="rest"&&(!String(e.alias||"").trim()))throw new Error("chartイベント #"+(i+1)+" に原音エイリアスがありません。発音を推測せず、chart側で明示してください。");
  }
  return true;
 }
