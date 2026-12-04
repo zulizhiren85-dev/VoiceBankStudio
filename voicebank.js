@@ -219,22 +219,35 @@ function cacheDecodedBuffer(path,buffer){
   decodedCache.delete(oldestKey);bytes-=oldest.length*oldest.numberOfChannels*4;
  }
 }
-let synthContext=null,synthSources=[],worldlineClient=null,worldlineSynthesisClient=null,synthesisGeneration=0;
+let synthContext=null,synthSources=[],worldlineClient=null,worldlineSynthesisClients=[],synthesisGeneration=0;
 function assertSynthesisActive(runToken){if(runToken!==synthesisGeneration)throw Error("歌唱処理は強制停止されました。");}
 function getWorldlineClient(){
  if(!window.VBSWorldlineWorkerClient?.WorldlineWorkerClient)throw Error("端末内WASM音声エンジンが読み込まれていません。ページを再読み込みしてください。");
  if(!worldlineClient)worldlineClient=new window.VBSWorldlineWorkerClient.WorldlineWorkerClient();
  return worldlineClient;
 }
-// Two independent WASM workers allow two note syntheses to use separate CPU
-// cores. Keep the pool deliberately small to limit Safari/iPad memory pressure.
+// Worker pool grows only when the current device/run can use more parallelism.
 function getWorldlineSynthesisClient(index){
+ if(!Number.isInteger(index)||index<0||index>=4)throw new RangeError("Unsupported Worldline worker slot.");
  if(index===0)return getWorldlineClient();
- if(index===1){
-  if(!worldlineSynthesisClient)worldlineSynthesisClient=new window.VBSWorldlineWorkerClient.WorldlineWorkerClient();
-  return worldlineSynthesisClient;
+ while(worldlineSynthesisClients.length<index){
+  worldlineSynthesisClients.push(new window.VBSWorldlineWorkerClient.WorldlineWorkerClient());
  }
- throw new RangeError("Unsupported Worldline worker slot.");
+ return worldlineSynthesisClients[index-1];
+}
+function getWorkerLimits(){
+ const cores=Math.max(1,Number(navigator.hardwareConcurrency)||2);
+ const memory=Number(navigator.deviceMemory)||0;
+ let max=Math.min(4,Math.max(1,cores-1));
+ if(memory>0)max=Math.min(max,memory<=2?1:memory<=4?2:4);
+ else max=Math.min(max,3);
+ return {min:1,max};
+}
+function adjustWorkerCount(current,batchMs,noteCount,limits){
+ if(noteCount<=1)return 1;
+ if(batchMs>1800)return Math.max(limits.min,current-1);
+ if(batchMs<650)return Math.min(limits.max,current+1);
+ return Math.min(limits.max,Math.max(limits.min,current));
 }
 function audioBufferToMono44100(buffer){
  const channels=buffer.numberOfChannels,ratio=buffer.sampleRate/44100,length=Math.max(1,Math.ceil(buffer.length/ratio));
@@ -452,15 +465,19 @@ async function playNotes(notes,options={}){
  const renderStarted=clock();
  const timingStats={decodeMs:0,analysisMs:0,synthesisMs:0,mixMs:0,finalizeMs:0,maxNoteMs:0};
  const progress=typeof options.onProgress==="function"?options.onProgress:null;
- if(progress){try{progress({completed:0,total:plans.length,stage:"start",workers:2});}catch(_){}}
+ const workerLimits=getWorkerLimits();
+ let parallelism=Math.min(workerLimits.max,Math.max(1,Math.min(2,plans.length)));
+ let maxWorkersUsed=parallelism;
+ if(progress){try{progress({completed:0,total:plans.length,stage:"start",workers:parallelism,maxWorkers:workerLimits.max});}catch(_){}}
 
- // Prepare each pair, then synthesize both notes simultaneously on two
- // independent WASM workers. Results are mixed in score order for stability.
- const parallelism=2;
- for(let batchStart=0;batchStart<plans.length;batchStart+=parallelism){
+ // Synthesize independent notes concurrently. Adapt the pool between batches
+ // from observed latency; mixing always follows chart order for deterministic output.
+ for(let batchStart=0;batchStart<plans.length;){
   assertSynthesisActive(runToken);
+  const batchStarted=clock();
   const batch=[];
-  for(let slot=0;slot<parallelism&&batchStart+slot<plans.length;slot++){
+  const batchSize=Math.min(parallelism,plans.length-batchStart);
+  for(let slot=0;slot<batchSize;slot++){
    const planIndex=batchStart+slot;
    const plan=plans[planIndex],{row,n,playPitch}=plan;
    let mono=monoByPath.get(row.file);
@@ -518,9 +535,14 @@ async function playNotes(notes,options={}){
     decodedCache.delete(row.file);
    }
   }
+  const completed=Math.min(batchStart+batch.length,plans.length);
+  const batchMs=clock()-batchStarted;
+  parallelism=adjustWorkerCount(parallelism,batchMs,batch.length,workerLimits);
+  maxWorkersUsed=Math.max(maxWorkersUsed,batch.length,parallelism);
   if(progress){
-   try{progress({completed:Math.min(batchStart+batch.length,plans.length),total:plans.length,stage:"synthesis",elapsedMs:clock()-renderStarted,synthesisMs:timingStats.synthesisMs,workers:batch.length});}catch(_){}
+   try{progress({completed,total:plans.length,stage:"synthesis",elapsedMs:clock()-renderStarted,synthesisMs:timingStats.synthesisMs,workers:batch.length,nextWorkers:parallelism,maxWorkers:maxWorkersUsed});}catch(_){}
   }
+  batchStart=completed;
  }
  const finalizeStarted=clock();
  for(let i=0;i<mix.length;i++)mix[i]=Math.max(-1,Math.min(1,mix[i]));
@@ -532,16 +554,18 @@ async function playNotes(notes,options={}){
  timingStats.finalizeMs=clock()-finalizeStarted;
  timingStats.totalMs=clock()-renderStarted;
  timingStats.averageNoteMs=timingStats.synthesisMs/Math.max(1,plans.length);
+ timingStats.maxWorkersUsed=maxWorkersUsed;
+ timingStats.finalWorkerCount=parallelism;
  return {scheduled:aliases.length,aliases,engine:"独自処理",samples:mix,sampleRate:44100,performance:timingStats};
 }
 function stopPlayback(){synthSources.forEach(s=>{try{s.stop()}catch(_){}});synthSources=[];}
 function forceStopSinging(){
  synthesisGeneration++;
  stopPlayback();
- for(const worker of [worldlineClient,worldlineSynthesisClient]){if(worker){try{worker.terminate("歌唱処理を強制停止しました。");}catch(_){}}}
- worldlineClient=null;worldlineSynthesisClient=null;
+ for(const worker of [worldlineClient,...worldlineSynthesisClients]){if(worker){try{worker.terminate("歌唱処理を強制停止しました。");}catch(_){}}}
+ worldlineClient=null;worldlineSynthesisClients=[];
 }
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261203-longvowel1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!(worldlineClient||worldlineSynthesisClient),workerCount:Number(!!worldlineClient)+Number(!!worldlineSynthesisClient),workerPending:(worldlineClient?.pending?.size||0)+(worldlineSynthesisClient?.pending?.size||0)})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261203-longvowel1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!(worldlineClient||worldlineSynthesisClients.length),workerCount:Number(!!worldlineClient)+worldlineSynthesisClients.length,workerPending:(worldlineClient?.pending?.size||0)+worldlineSynthesisClients.reduce((sum,w)=>sum+(w?.pending?.size||0),0),workerPolicy:"adaptive"})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
