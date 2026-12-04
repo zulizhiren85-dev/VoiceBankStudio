@@ -12,7 +12,8 @@
 </head>
 <body>
 <header><h1>VoiceBankStudio — chart歌唱</h1><p>chartと原音ライブラリを読み込み、指定内容どおりに端末内で歌声を生成します。</p></header>
-<main class="wrap">\n<section class="panel" id="chartRunner">
+<main class="wrap">
+<section class="panel" id="chartRunner">
 <h2>VoiceBankStudio — chart歌唱</h2>
 <p class="muted">曲ごとに作成されたchartを読み込み、指定された発音・原音エイリアス・音程・タイミングを端末内で実行します。歌詞入力や譜面編集はありません。</p>
 <div class="toolbar">
@@ -23,7 +24,7 @@
 <button id="chartDownload" type="button" disabled>生成WAVを保存</button>
 </div>
 <div id="chartInfo" class="status" style="margin-top:8px">chartファイルを選択してください。</div>
-<div class="toolbar" style="margin-top:10px;align-items:center"><label for="workerMode">並列処理</label><select id="workerMode"><option value="auto">自動調整</option><option value="1">1並列</option><option value="2">2並列</option><option value="3">3並列</option><option value="4">4並列</option><option value="5">5並列</option><option value="6">6並列</option><option value="7">7並列</option><option value="8">8並列</option></select><span class="small">手動指定は固定並列数。高い数値ほど端末負荷・メモリ使用量が増えます。</span></div>
+<div class="toolbar" style="margin-top:10px;align-items:center"><label for="octaveShift">オクターブ調整</label><select id="octaveShift" aria-label="オクターブ調整"><option value="-2">−2オクターブ</option><option value="-1">−1オクターブ</option><option value="0" selected>±0（標準）</option><option value="1">＋1オクターブ</option><option value="2">＋2オクターブ</option></select><label for="workerMode">並列処理</label><select id="workerMode"><option value="auto">自動調整</option><option value="1">1並列</option><option value="2">2並列</option><option value="3">3並列</option><option value="4">4並列</option><option value="5">5並列</option><option value="6">6並列</option><option value="7">7並列</option><option value="8">8並列</option></select><span class="small">手動指定は固定並列数。高い数値ほど端末負荷・メモリ使用量が増えます。</span></div>
 </section>
 
 <section class="panel" id="legacySongSettings"><h2>曲の基本設定</h2><div class="settings">
@@ -455,7 +456,7 @@ chartRunButton.addEventListener('click',async()=>{
  try{
   setChartInfo('chartを読み込み、指定された発音を端末内で合成しています…');
   const result=await window.VBSChartEngine.play(activeChart,{
-   chartMode:true,volume:Number($('volume')?.value)||35,transpose:Number(activeChart.tempo.keyShift)||0,
+   chartMode:true,volume:Number($('volume')?.value)||35,transpose:(Number(activeChart.tempo.keyShift)||0)+(Number($('octaveShift')?.value)||0)*12,
    workerMode,workerCount:workerMode==='auto'?undefined:Number(workerMode),
    onProgress:p=>{if(p&&p.total)setChartInfo('chart歌唱処理中… '+p.completed+' / '+p.total+' イベント\n並列数 '+(p.workers||'?')); }
   });
