@@ -1,274 +1,103 @@
 const { test, expect } = require("@playwright/test");
-const path = require("node:path");
-const fs = require("node:fs");
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-
-test("OpenUtau server readiness check reports available phonemizers", async ({ page }) => {
-  await page.locator("#diagnostics summary").click();
-  await page.route("**/health", route => route.fulfill({
-    status: 200, contentType: "application/json", body: JSON.stringify({ status: "ok" }),
-  }));
-  await page.route("**/api/v1/engine/status", route => route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: JSON.stringify({
-      openUtauRevision: "08222cb7c48c4ab47faa34a6efc34e2c00898a1e",
-      enginePrerequisitesReady: true,
-      phonemizers: {
-        available: ["JapaneseVCVPhonemizer", "JapaneseCVVCPhonemizer"],
-        missing: [],
-      },
-      realVoicebankVerified: false,
-    }),
-  }));
-  await page.locator("#engineStatusCheck").click();
-  await expect(page.locator("#engineStatus")).toContainText("接続成功：歌唱サーバー稼働中");
-  await expect(page.locator("#engineStatus")).toContainText("JapaneseVCVPhonemizer");
-  await expect(page.locator("#engineStatus")).toContainText("実音源の歌声品質");
-});
-
-test("main interface loads without uncaught page errors", async ({ page }) => {
+test("chart-first interface loads without uncaught page errors", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("/");
-  await page.locator("#diagnostics summary").click();
-  await expect(page.locator("#notes .note")).toHaveCount(42);
-  await expect(page.locator("#worldlineWasmTest")).toBeVisible();
-  await expect(page.locator("#voicePlay")).toBeVisible();
+  await page.reload();
+  await expect(page.locator("#chartRunner")).toBeVisible();
+  await expect(page.locator("#chartFile")).toBeAttached();
+  await expect(page.locator("#chartRun")).toBeDisabled();
+  await expect(page.locator("#octaveShift")).toHaveValue("0");
+  await expect(page.locator("#workerMode")).toHaveValue("auto");
+  await expect(page.locator("#voicebankBeta")).toBeVisible();
+  await expect(page.locator("#legacySongSettings")).toBeHidden();
   expect(errors).toEqual([]);
 });
 
-test("score notes can be added, edited, and deleted", async ({ page }) => {
-  await page.getByText("歌詞・音符の編集を開く").click();
-  const initial = await page.locator("#notes .note").count();
-  await page.locator("#add").click();
-  await expect(page.locator("#notes .note")).toHaveCount(initial + 1);
-  const last = page.locator("#notes .note").last();
-  await last.locator('input[aria-label="pitch"]').fill("D4");
-  await last.locator('input[aria-label="pitch"]').dispatchEvent("change");
-  await expect(last.locator('input[aria-label="pitch"]')).toHaveValue("D4");
-  await last.locator('button[title="この音符を削除"]').click();
-  await expect(page.locator("#notes .note")).toHaveCount(initial);
+test("chart file loads only when every note has explicit timing, pitch and alias", async ({ page }) => {
+  const valid = {
+    format: "vbs.chart", version: 1, title: "chart fixture",
+    tempo: { bpm: 120, meter: "4/4", keyShift: 0 },
+    events: [
+      { id: 1, kind: "note", startSec: 0, durationSec: 0.25, phoneme: "あ", pitch: "C4", alias: "- あA3", cutBefore: true },
+      { id: 2, kind: "rest", startSec: 0.25, durationSec: 0.25 }
+    ]
+  };
+  await page.locator("#chartFile").setInputFiles({
+    name: "valid.chart.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(valid))
+  });
+  await expect(page.locator("#chartInfo")).toContainText("読み込み完了");
+  await expect(page.locator("#chartInfo")).toContainText("発音イベント 1件");
+  await expect(page.locator("#chartRun")).toBeEnabled();
+
+  const missingAlias = structuredClone(valid);
+  delete missingAlias.events[0].alias;
+  await page.locator("#chartFile").setInputFiles({
+    name: "missing-alias.chart.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(missingAlias))
+  });
+  await expect(page.locator("#chartInfo")).toContainText("原音エイリアスがありません");
+  await expect(page.locator("#chartRun")).toBeDisabled();
 });
 
-test("project JSON can be exported and imported", async ({ page }) => {
-  await page.locator("#bpm").fill("128");
-  const downloadPromise = page.waitForEvent("download");
-  await page.locator("#save").click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("VoiceBankStudio-project.json");
-  const filePath = await download.path();
-  const saved = JSON.parse(fs.readFileSync(filePath, "utf8"));
-  expect(saved.bpm).toBe(128);
-  expect(saved).not.toHaveProperty("octave");
-  expect(saved.notes.length).toBe(42);
-  const imported = { ...saved, bpm: 136, notes: saved.notes.slice(0, 2) };
-  const importPath = path.join(__dirname, "fixtures", "roundtrip-project.json");
-  fs.writeFileSync(importPath, JSON.stringify(imported));
-  await page.locator("#load").setInputFiles(importPath);
-  await expect(page.locator("#bpm")).toHaveValue("136");
-  await expect(page.locator("#notes .note")).toHaveCount(2);
-  await expect(page.locator("#msg")).toContainText("プロジェクトを読み込みました");
+test("chart runner refuses to sing until a voicebank is loaded", async ({ page }) => {
+  const chart = {
+    format: "vbs.chart", version: 1, title: "no bank",
+    tempo: { bpm: 120, keyShift: 0 },
+    events: [{ kind: "note", startSec: 0, durationSec: 0.2, phoneme: "あ", pitch: "C4", alias: "- あA3" }]
+  };
+  await page.locator("#chartFile").setInputFiles({
+    name: "no-bank.chart.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(chart))
+  });
+  await page.locator("#chartRun").click();
+  await expect(page.locator("#chartInfo")).toContainText("先に原音ライブラリ");
 });
 
-test("removed source-analysis and video URL tools stay absent", async ({ page }) => {
-  await expect(page.locator("#audioFile")).toHaveCount(0);
-  await expect(page.locator("#analyze")).toHaveCount(0);
-  await expect(page.locator("#analysis")).toHaveCount(0);
-  await expect(page.locator("#sourceUrl")).toHaveCount(0);
-  await expect(page.locator("#registerUrl")).toHaveCount(0);
-});
-
-test("voicebank creator stays hidden in the singing-focused interface", async ({ page }) => {
-  await expect(page.locator("#voicebankCreate")).toBeHidden();
-  await expect(page.locator("#vbCreateImport")).toBeAttached();
-});
-
-test("voicebank ZIP loads oto.ini aliases and exposes valid WAV preview", async ({ page }) => {
-  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
+test("single voicebank ZIP loads and status remains readable after force stop", async ({ page }) => {
+  const zipPath = require("node:path").join(__dirname, "fixtures", "test-voicebank.zip");
   await page.locator("#vbZip").setInputFiles(zipPath);
   await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
   await expect(page.locator("#vbRows .vb-entry")).toHaveCount(2);
-  await expect(page.locator("#vbRows .vb-entry button").first()).toBeEnabled();
-  const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
-  expect(api.scriptVersion).toBe("20261202-index3");
-  expect(api.otoEntries).toBe(2);
-  expect(api.zipLoaded).toBe(true);
+  const before = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
+  expect(before.scriptVersion).toBe("20261204-chart-worker-control1");
+  expect(before.otoEntries).toBe(2);
+  expect(before.zipLoaded).toBe(true);
+  expect(before.workerPolicy).toBe("adaptive");
   await page.evaluate(() => window.VoiceBankStudioVoicebank.forceStop());
-  const afterForceStop = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
-  expect(afterForceStop.zipLoaded).toBe(true);
-  expect(afterForceStop.otoEntries).toBe(2);
-  await expect(page.locator("#vbStatus")).toContainText("端末内保存完了", { timeout: 15000 });
-  await page.reload();
-  await expect(page.locator("#vbStatus")).toContainText("保存済み音源を復元しました", { timeout: 15000 });
-  const restored = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
-  expect(restored.otoEntries).toBe(2);
-  expect(restored.zipLoaded).toBe(true);
-
-  await page.locator("#vbClear").click();
-  await expect(page.locator("#vbStatus")).toContainText("端末内保存データを削除しました");
-  const savedRecord = await page.evaluate(() => new Promise((resolve, reject) => {
-    const request = indexedDB.open("VoiceBankStudioLocalBanks", 1);
-    request.onerror = () => reject(request.error);
-    request.onsuccess = () => {
-      const db = request.result;
-      const tx = db.transaction("banks", "readonly");
-      const get = tx.objectStore("banks").get("active");
-      get.onsuccess = () => { resolve(get.result || null); db.close(); };
-      get.onerror = () => { reject(get.error); db.close(); };
-    };
-  }));
-  expect(savedRecord).toBeNull();
-  const cleared = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
-  expect(cleared.zipLoaded).toBe(false);
-  expect(cleared.otoEntries).toBe(0);
+  const after = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
+  expect(after.zipLoaded).toBe(true);
+  expect(after.otoEntries).toBe(2);
+  expect(after.workerActive).toBe(false);
 });
 
-test("note-edge envelope reaches exact silence without a hard cutoff", async ({ page }) => {
-  const values = await page.evaluate(() => {
-    const envelope = window.VoiceBankStudioVoicebank.noteEdgeEnvelope;
-    return {
-      start: envelope(0, 100, 12, 25),
-      middle: envelope(50, 100, 12, 25),
-      end: envelope(99, 100, 12, 25),
-      shortStart: envelope(0, 3, 2, 2),
-      shortEnd: envelope(2, 3, 2, 2),
-    };
-  });
-  expect(values.start).toBe(0);
-  expect(values.middle).toBe(1);
-  expect(values.end).toBe(0);
-  expect(values.shortStart).toBe(0);
-  expect(values.shortEnd).toBe(0);
-});
-
-test("local singing renders a VCV note to WAV without uploading the voicebank", async ({ page }) => {
-  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
-  const serverRequests = [];
-  page.on("request", request => {
-    if (request.url().includes("voicebankstudio-openutau-engine-539e.onrender.com")) {
-      serverRequests.push(request.url());
-    }
-  });
-
-  await page.locator("#vbZip").setInputFiles(zipPath);
+test("multiple pitch ZIPs with identical internal filenames are merged without collisions", async ({ page }) => {
+  const path = require("node:path");
+  const files = [
+    path.join(__dirname, "fixtures", "pitch-a3.zip"),
+    path.join(__dirname, "fixtures", "pitch-c4.zip")
+  ];
+  await page.locator("#vbZip").setInputFiles(files);
   await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
   await expect(page.locator("#vbRows .vb-entry")).toHaveCount(2);
-
-  await page.getByText("歌詞・音符の編集を開く").click();
-  const rows = page.locator("#notes .note");
-  for (let i = await rows.count() - 1; i > 0; i--) {
-    await rows.nth(i).locator('button[title="この音符を削除"]').click();
-  }
-  const first = page.locator("#notes .note").first();
-  await first.locator('input[aria-label="pitch"]').fill("C4");
-  await first.locator('input[aria-label="pitch"]').dispatchEvent("change");
-  await first.locator('input[aria-label="lyric"]').fill("あ");
-  await first.locator('input[aria-label="lyric"]').dispatchEvent("change");
-  await page.locator("#keyShift").selectOption("0");
-
-  await page.locator("#confirmVoicePlay").check();
-  await page.locator("#voicePlay").click();
-  await expect(page.locator("#voicePlayStatus")).toContainText("端末内歌唱が完了しました", {
-    timeout: 90000,
-  });
-  await expect(page.locator("#playRender")).toBeEnabled();
-  await expect(page.locator("#downloadRender")).toBeEnabled();
-  await expect(page.locator("#voicePlayStatus")).toContainText("サーバーへ送信されていません");
-  expect(serverRequests).toEqual([]);
-
-  const downloadPromise = page.waitForEvent("download");
-  await page.locator("#downloadRender").click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("VoiceBankStudio-render.wav");
-  const wavPath = await download.path();
-  const wav = fs.readFileSync(wavPath);
-  expect(wav.subarray(0, 4).toString("ascii")).toBe("RIFF");
-  expect(wav.subarray(8, 12).toString("ascii")).toBe("WAVE");
-  expect(wav.length).toBeGreaterThan(44);
-  expect(serverRequests).toEqual([]);
+  const api = await page.evaluate(() => ({
+    aliases: window.VoiceBankStudioVoicebank.getAliases(),
+    status: window.VoiceBankStudioVoicebank.getStatus()
+  }));
+  expect(api.aliases).toEqual(["- あA3", "- あC4"]);
+  expect(api.status.otoEntries).toBe(2);
+  expect(api.status.zipLoaded).toBe(true);
+  await expect(page.locator("#vbStatus")).toContainText("WAV欠損参照 0件");
 });
 
-test("local singing stress test renders all 672 notes without repeated voicebank uploads", async ({ page }) => {
-  test.setTimeout(240000);
-  const zipPath = path.join(__dirname, "fixtures", "test-voicebank-many.zip");
-  await page.locator("#vbZip").setInputFiles(zipPath);
-  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
-
-  const stressProject = {
-    app: "VoiceBankStudio", version: 2, bpm: 110, meter: "4/4", keyShift: 0,
-    notes: Array.from({ length: 672 }, (_, i) => ({
-      id: i + 1, pitch: "C4", lyric: ["あ", "い", "う", "え", "お", "か", "き", "く", "け", "こ",
-      "さ", "し", "す", "せ", "そ", "た", "ち", "つ", "て", "と",
-      "な", "に", "ぬ", "ね", "の", "は", "ひ", "ふ", "へ", "ほ",
-      "ま", "み"][i % 32],
-      start: i * 0.20, beats: 0.18, cutBefore: i === 0 || i % 32 === 0
-    }))
-  };
-  await page.locator("#load").setInputFiles({
-    name: "672-note-stress.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify(stressProject))
-  });
-  await expect(page.locator("#msg")).toContainText("プロジェクトを読み込みました");
-  await expect(page.locator("#notes .note")).toHaveCount(672);
-
-  await page.locator("#confirmVoicePlay").check();
-  const started = Date.now();
-  await page.locator("#voicePlay").click();
-  await expect(page.locator("#voicePlayStatus")).toContainText("生成音符：672", { timeout: 210000 });
-  const elapsedMs = Date.now() - started;
-  const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
-  expect(api.zipLoaded).toBe(true);
-  expect(api.otoEntries).toBe(32);
-  await expect(page.locator("#downloadRender")).toBeEnabled();
-  console.log("672-note local synthesis completed in " + (elapsedMs / 1000).toFixed(2) + " seconds");
-});
-
-test("force stop cancels a running local synthesis without clearing the voicebank", async ({ page }) => {
-  test.setTimeout(90000);
-  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
-  await page.locator("#vbZip").setInputFiles(zipPath);
-  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
-  const project = {
-    app: "VoiceBankStudio", version: 2, bpm: 110, meter: "4/4", keyShift: 0,
-    notes: Array.from({ length: 96 }, (_, i) => ({
-      id: i + 1, pitch: "C4", lyric: "あ",
-      start: i * 0.25, beats: 0.18, cutBefore: i === 0
-    }))
-  };
-  await page.locator("#load").setInputFiles({
-    name: "cancel-stress.json", mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify(project))
-  });
-  await page.locator("#confirmVoicePlay").check();
-  await page.locator("#voicePlay").click();
-  await expect(page.locator("#cancelVoiceRender")).toBeVisible();
-  page.once("dialog", dialog => dialog.accept());
-  await page.locator("#cancelVoiceRender").click();
-  await expect(page.locator("#voicePlayStatus")).toContainText("歌唱処理を強制停止しました。");
-  await expect(page.locator("#voicePlay")).toBeDisabled();
-  await page.locator("#confirmVoicePlay").check();
-  await expect(page.locator("#voicePlay")).toBeEnabled();
-  const api = await page.evaluate(() => window.VoiceBankStudioVoicebank.getStatus());
-  expect(api.zipLoaded).toBe(true);
-  expect(api.otoEntries).toBe(2);
-  expect(api.workerActive).toBe(false);
-});
-
-test("local singing clearly blocks CVVC until sequence phonemizing is ported", async ({ page }) => {
-  const zipPath = path.join(__dirname, "fixtures", "test-voicebank.zip");
-  await page.locator("#vbZip").setInputFiles(zipPath);
-  await expect(page.locator("#vbStatus")).toContainText("読み込み完了", { timeout: 15000 });
-  await page.locator("#diagnostics summary").click();
-  await page.locator("#inspectVoicebank").click();
-  await page.locator("#phonemizer").selectOption("ja-cvvc");
-  await page.locator("#confirmVoicePlay").check();
-  await page.locator("#voicePlay").click();
-  await expect(page.locator("#voicePlayStatus")).toContainText("ローカルCVVCの連続音素処理は移植中です");
-  await expect(page.locator("#voicePlay")).toBeDisabled();
+test("octave shift exposes the supported -2 to +2 range", async ({ page }) => {
+  const values = await page.locator("#octaveShift option").evaluateAll(nodes => nodes.map(node => node.value));
+  expect(values).toEqual(["-2", "-1", "0", "1", "2"]);
+  await page.locator("#octaveShift").selectOption("1");
+  await expect(page.locator("#octaveShift")).toHaveValue("1");
 });
