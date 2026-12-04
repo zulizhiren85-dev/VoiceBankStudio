@@ -423,7 +423,7 @@ async function playNotes(notes,options={}){
   const playPitch=transposePitch(n.pitch);
   const isLongVowel=/^[ーｰ]+$/u.test(rawLyric);
   const first=!!n.cutBefore||start-previousEnd>.2||forceNextCut;
-  if(isLongVowel&&!(options.chartMode&&n.alias)){
+  if(isLongVowel){
    const spokenLyric=spokenLyricForNote(n,noteIndex,ordered);
    const prior=plans[plans.length-1];
    // 同じ音程・隙間なしなら前の母音を延長。音程が変わる長音は、
