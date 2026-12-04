@@ -55,6 +55,10 @@ jobs:
           with zipfile.ZipFile(bank_path, "w", zipfile.ZIP_DEFLATED) as archive:
               archive.write(wav_path, "Voicebank/a.wav")
               archive.writestr("Voicebank/oto.ini", "a.wav=あ,0,100,0,0,0\na.wav=a か,0,100,0,0,0\n")
+          for filename, alias in [("pitch-a3.zip", "- あA3"), ("pitch-c4.zip", "- あC4")]:
+              with zipfile.ZipFile(os.path.join(root, filename), "w", zipfile.ZIP_DEFLATED) as archive:
+                  archive.write(wav_path, "a.wav")
+                  archive.writestr("oto.ini", f"a.wav={alias},0,100,0,0,0\\n")
           many_bank_path = os.path.join(root, "test-voicebank-many.zip")
           syllables = ["あ", "い", "う", "え", "お", "か", "き", "く", "け", "こ",
                        "さ", "し", "す", "せ", "そ", "た", "ち", "つ", "て", "と",
