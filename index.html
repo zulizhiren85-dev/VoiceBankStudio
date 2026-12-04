@@ -455,7 +455,7 @@ chartRunButton.addEventListener('click',async()=>{
  try{
   setChartInfo('chartを読み込み、指定された発音を端末内で合成しています…');
   const result=await window.VBSChartEngine.play(activeChart,{
-   chartMode:true,volume:Number($('volume')?.value)||35,transpose:0,
+   chartMode:true,volume:Number($('volume')?.value)||35,transpose:Number(activeChart.tempo.keyShift)||0,
    workerMode,workerCount:workerMode==='auto'?undefined:Number(workerMode),
    onProgress:p=>{if(p&&p.total)setChartInfo('chart歌唱処理中… '+p.completed+' / '+p.total+' イベント\n並列数 '+(p.workers||'?')); }
   });
