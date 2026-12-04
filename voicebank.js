@@ -474,7 +474,6 @@ async function playNotes(notes,options={}){
  // from observed latency; mixing always follows chart order for deterministic output.
  for(let batchStart=0;batchStart<plans.length;){
   assertSynthesisActive(runToken);
-  const batchStarted=clock();
   const batch=[];
   const batchSize=Math.min(parallelism,plans.length-batchStart);
   for(let slot=0;slot<batchSize;slot++){
@@ -497,6 +496,7 @@ async function playNotes(notes,options={}){
    }
    batch.push({planIndex,plan,row,n,playPitch,mono,features,timing:timeline.items[planIndex]});
   }
+  const synthesisBatchStarted=clock();
   const results=await Promise.all(batch.map(async(entry,slot)=>{
    const {row,n,playPitch,mono,features,timing}=entry;
    const duration=Math.max(.02,timing.durationMs/1000),midi=pitchNumber(playPitch);
@@ -536,7 +536,7 @@ async function playNotes(notes,options={}){
    }
   }
   const completed=Math.min(batchStart+batch.length,plans.length);
-  const batchMs=clock()-batchStarted;
+  const batchMs=clock()-synthesisBatchStarted;
   parallelism=adjustWorkerCount(parallelism,batchMs,batch.length,workerLimits);
   maxWorkersUsed=Math.max(maxWorkersUsed,batch.length,parallelism);
   if(progress){
@@ -565,7 +565,7 @@ function forceStopSinging(){
  for(const worker of [worldlineClient,...worldlineSynthesisClients]){if(worker){try{worker.terminate("歌唱処理を強制停止しました。");}catch(_){}}}
  worldlineClient=null;worldlineSynthesisClients=[];
 }
-window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261203-longvowel1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!(worldlineClient||worldlineSynthesisClients.length),workerCount:Number(!!worldlineClient)+worldlineSynthesisClients.length,workerPending:(worldlineClient?.pending?.size||0)+worldlineSynthesisClients.reduce((sum,w)=>sum+(w?.pending?.size||0),0),workerPolicy:"adaptive"})};
+window.VoiceBankStudioVoicebank={isReady:()=>state.rows.length>0,getArchiveFile:()=>state.archive,getAliases:()=>state.rows.map(row=>row.alias),playNotes,stopPlayback,forceStop:forceStopSinging,noteEdgeEnvelope,setSavedServerArchiveId:updateSavedServerArchiveId,getSavedServerArchiveId,getStatus:()=>({scriptVersion:"20261204-adaptive-workers1",otoEntries:state.rows.length,prefixMapEntries:state.prefixMap.size,zipLoaded:!!state.archive,workerActive:!!(worldlineClient||worldlineSynthesisClients.length),workerCount:Number(!!worldlineClient)+worldlineSynthesisClients.length,workerPending:(worldlineClient?.pending?.size||0)+worldlineSynthesisClients.reduce((sum,w)=>sum+(w?.pending?.size||0),0),workerPolicy:"adaptive"})};
 (async()=>{
  try{
   const saved=await getVoicebankArchive();if(!saved||!saved.blob||!saved.blob.size)return;
