@@ -20,11 +20,26 @@
   },
   "timeUnit": "seconds",
   "review": {
-    "status": "test1-chart-draft-alias-mapped",
+    "status": "audio-review-required",
     "verifiedAgainstAudio": false,
     "aliasCoverage": "all non-rest events assigned explicit aliases using supplied oto.ini pitch banks",
     "sourcePitchSelection": "nearest available recording pitch to target pitch after keyShift -5",
-    "notes": "672 legacy timing/pitch events were retained as the initial transcription. Exact oto.ini aliases and source recording pitches were assigned; particle pronunciations were explicitly corrected at identified lyric positions. Audio-level onset, pitch contour, consonant boundaries and all lyric readings still require listening/measurement review before a pass result."
+    "notes": "This chart remains a transcription draft. Uploaded vocal and instrumental durations differ by 8.853878 seconds, so their alignment must be measured before comparing onsets. 66 adjacent note transitions jump by at least an octave and require source-audio review. Consonant, vowel and release boundaries are not yet populated; do not treat the draft as a verified performance chart.",
+    "auditUpdated": "2026-12-05",
+    "audioFacts": {
+      "vocalDurationSec": 231.340408,
+      "instrumentalDurationSec": 240.1942857142857,
+      "durationDifferenceSec": 8.8538775510204,
+      "alignmentVerified": false
+    },
+    "qualityAudit": {
+      "eventCount": 672,
+      "noteCount": 667,
+      "restCount": 5,
+      "adjacentPitchJumpsAtLeast12Semitones": 66,
+      "missingArticulationBoundaryEvents": 667,
+      "releaseReady": false
+    }
   },
   "events": [
     {
