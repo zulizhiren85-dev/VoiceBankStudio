@@ -41,7 +41,7 @@
       "phoneme": "あ",
       "pitch": "A3",
       "alias": "- あD#3",
-      "cutBefore": false,
+      "cutBefore": true,
       "velocity": 100,
       "articulation": {
         "source": "oto.ini-exact-alias-map",
