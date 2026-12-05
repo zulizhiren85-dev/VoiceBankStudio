@@ -1,0 +1,563 @@
+{
+  "format": "vbs.chart-audit",
+  "version": 1,
+  "title": "バイスタンダーサラマンダー",
+  "chartPath": "bystander-salamander.chart.json",
+  "createdAt": "2026-12-05",
+  "sourceAudio": {
+    "vocalDurationSec": 231.340408,
+    "instrumentalDurationSec": 240.1942857142857,
+    "durationDifferenceSec": 8.8538775510204,
+    "alignmentVerified": false
+  },
+  "summary": {
+    "eventCount": 672,
+    "noteCount": 667,
+    "restCount": 5,
+    "adjacentPitchJumpsAtLeast12Semitones": 66,
+    "missingArticulationBoundaryEvents": 667
+  },
+  "pitchJumpReview": [
+    {
+      "fromEventId": 97,
+      "toEventId": 98,
+      "fromPitch": "F4",
+      "toPitch": "D#3",
+      "semitoneDelta": -14,
+      "atSec": 45.073864
+    },
+    {
+      "fromEventId": 211,
+      "toEventId": 212,
+      "fromPitch": "F4",
+      "toPitch": "D3",
+      "semitoneDelta": -15,
+      "atSec": 67.913636
+    },
+    {
+      "fromEventId": 218,
+      "toEventId": 219,
+      "fromPitch": "G4",
+      "toPitch": "D3",
+      "semitoneDelta": -17,
+      "atSec": 70.194318
+    },
+    {
+      "fromEventId": 221,
+      "toEventId": 222,
+      "fromPitch": "G3",
+      "toPitch": "G4",
+      "semitoneDelta": 12,
+      "atSec": 71.894318
+    },
+    {
+      "fromEventId": 222,
+      "toEventId": 223,
+      "fromPitch": "G4",
+      "toPitch": "C3",
+      "semitoneDelta": -19,
+      "atSec": 72.194318
+    },
+    {
+      "fromEventId": 226,
+      "toEventId": 227,
+      "fromPitch": "G3",
+      "toPitch": "G4",
+      "semitoneDelta": 12,
+      "atSec": 73.254545
+    },
+    {
+      "fromEventId": 239,
+      "toEventId": 240,
+      "fromPitch": "F4",
+      "toPitch": "A2",
+      "semitoneDelta": -20,
+      "atSec": 77.254545
+    },
+    {
+      "fromEventId": 241,
+      "toEventId": 242,
+      "fromPitch": "A#2",
+      "toPitch": "E4",
+      "semitoneDelta": 18,
+      "atSec": 78.273863
+    },
+    {
+      "fromEventId": 248,
+      "toEventId": 249,
+      "fromPitch": "G4",
+      "toPitch": "C#3",
+      "semitoneDelta": -18,
+      "atSec": 79.894318
+    },
+    {
+      "fromEventId": 255,
+      "toEventId": 256,
+      "fromPitch": "C3",
+      "toPitch": "A4",
+      "semitoneDelta": 21,
+      "atSec": 80.904545
+    },
+    {
+      "fromEventId": 259,
+      "toEventId": 260,
+      "fromPitch": "A4",
+      "toPitch": "B2",
+      "semitoneDelta": -22,
+      "atSec": 81.923864
+    },
+    {
+      "fromEventId": 263,
+      "toEventId": 264,
+      "fromPitch": "G#3",
+      "toPitch": "A4",
+      "semitoneDelta": 13,
+      "atSec": 82.623863
+    },
+    {
+      "fromEventId": 266,
+      "toEventId": 267,
+      "fromPitch": "C#5",
+      "toPitch": "C#4",
+      "semitoneDelta": -12,
+      "atSec": 83.004545
+    },
+    {
+      "fromEventId": 269,
+      "toEventId": 270,
+      "fromPitch": "B2",
+      "toPitch": "D4",
+      "semitoneDelta": 15,
+      "atSec": 83.523863
+    },
+    {
+      "fromEventId": 277,
+      "toEventId": 278,
+      "fromPitch": "C3",
+      "toPitch": "C4",
+      "semitoneDelta": 12,
+      "atSec": 85.244318
+    },
+    {
+      "fromEventId": 278,
+      "toEventId": 279,
+      "fromPitch": "C4",
+      "toPitch": "B2",
+      "semitoneDelta": -13,
+      "atSec": 85.413637
+    },
+    {
+      "fromEventId": 281,
+      "toEventId": 282,
+      "fromPitch": "A3",
+      "toPitch": "A#4",
+      "semitoneDelta": 13,
+      "atSec": 86.704545
+    },
+    {
+      "fromEventId": 282,
+      "toEventId": 283,
+      "fromPitch": "A#4",
+      "toPitch": "G3",
+      "semitoneDelta": -15,
+      "atSec": 87.244318
+    },
+    {
+      "fromEventId": 292,
+      "toEventId": 293,
+      "fromPitch": "B2",
+      "toPitch": "G4",
+      "semitoneDelta": 20,
+      "atSec": 91.663636
+    },
+    {
+      "fromEventId": 297,
+      "toEventId": 298,
+      "fromPitch": "G3",
+      "toPitch": "G#4",
+      "semitoneDelta": 13,
+      "atSec": 92.494318
+    },
+    {
+      "fromEventId": 301,
+      "toEventId": 302,
+      "fromPitch": "G4",
+      "toPitch": "C#3",
+      "semitoneDelta": -18,
+      "atSec": 93.223864
+    },
+    {
+      "fromEventId": 312,
+      "toEventId": 313,
+      "fromPitch": "D3",
+      "toPitch": "E4",
+      "semitoneDelta": 14,
+      "atSec": 94.754546
+    },
+    {
+      "fromEventId": 321,
+      "toEventId": 322,
+      "fromPitch": "A4",
+      "toPitch": "B2",
+      "semitoneDelta": -22,
+      "atSec": 97.023863
+    },
+    {
+      "fromEventId": 322,
+      "toEventId": 323,
+      "fromPitch": "B2",
+      "toPitch": "D4",
+      "semitoneDelta": 15,
+      "atSec": 97.434091
+    },
+    {
+      "fromEventId": 336,
+      "toEventId": 337,
+      "fromPitch": "G4",
+      "toPitch": "B2",
+      "semitoneDelta": -20,
+      "atSec": 99.584091
+    },
+    {
+      "fromEventId": 350,
+      "toEventId": 351,
+      "fromPitch": "F#4",
+      "toPitch": "A#2",
+      "semitoneDelta": -20,
+      "atSec": 124.094318
+    },
+    {
+      "fromEventId": 366,
+      "toEventId": 367,
+      "fromPitch": "A#3",
+      "toPitch": "A#2",
+      "semitoneDelta": -12,
+      "atSec": 130.813636
+    },
+    {
+      "fromEventId": 368,
+      "toEventId": 369,
+      "fromPitch": "A#2",
+      "toPitch": "B3",
+      "semitoneDelta": 13,
+      "atSec": 131.744318
+    },
+    {
+      "fromEventId": 378,
+      "toEventId": 379,
+      "fromPitch": "F4",
+      "toPitch": "A#2",
+      "semitoneDelta": -19,
+      "atSec": 134.804546
+    },
+    {
+      "fromEventId": 379,
+      "toEventId": 380,
+      "fromPitch": "A#2",
+      "toPitch": "F4",
+      "semitoneDelta": 19,
+      "atSec": 135.113636
+    },
+    {
+      "fromEventId": 511,
+      "toEventId": 512,
+      "fromPitch": "G4",
+      "toPitch": "C#3",
+      "semitoneDelta": -18,
+      "atSec": 174.363637
+    },
+    {
+      "fromEventId": 515,
+      "toEventId": 516,
+      "fromPitch": "A2",
+      "toPitch": "C4",
+      "semitoneDelta": 15,
+      "atSec": 177.404546
+    },
+    {
+      "fromEventId": 517,
+      "toEventId": 518,
+      "fromPitch": "D4",
+      "toPitch": "D3",
+      "semitoneDelta": -12,
+      "atSec": 178.194318
+    },
+    {
+      "fromEventId": 520,
+      "toEventId": 521,
+      "fromPitch": "C3",
+      "toPitch": "G4",
+      "semitoneDelta": 19,
+      "atSec": 179.754545
+    },
+    {
+      "fromEventId": 523,
+      "toEventId": 524,
+      "fromPitch": "G4",
+      "toPitch": "C3",
+      "semitoneDelta": -19,
+      "atSec": 180.204545
+    },
+    {
+      "fromEventId": 526,
+      "toEventId": 527,
+      "fromPitch": "C#3",
+      "toPitch": "G#4",
+      "semitoneDelta": 19,
+      "atSec": 181.123864
+    },
+    {
+      "fromEventId": 536,
+      "toEventId": 537,
+      "fromPitch": "G#4",
+      "toPitch": "G#3",
+      "semitoneDelta": -12,
+      "atSec": 185.094318
+    },
+    {
+      "fromEventId": 540,
+      "toEventId": 541,
+      "fromPitch": "B2",
+      "toPitch": "C4",
+      "semitoneDelta": 13,
+      "atSec": 185.584091
+    },
+    {
+      "fromEventId": 546,
+      "toEventId": 547,
+      "fromPitch": "G#4",
+      "toPitch": "G#3",
+      "semitoneDelta": -12,
+      "atSec": 187.263637
+    },
+    {
+      "fromEventId": 549,
+      "toEventId": 550,
+      "fromPitch": "G#4",
+      "toPitch": "D3",
+      "semitoneDelta": -18,
+      "atSec": 187.894318
+    },
+    {
+      "fromEventId": 561,
+      "toEventId": 562,
+      "fromPitch": "A3",
+      "toPitch": "A#4",
+      "semitoneDelta": 13,
+      "atSec": 190.613636
+    },
+    {
+      "fromEventId": 564,
+      "toEventId": 565,
+      "fromPitch": "C#5",
+      "toPitch": "D#3",
+      "semitoneDelta": -22,
+      "atSec": 191.063636
+    },
+    {
+      "fromEventId": 566,
+      "toEventId": 567,
+      "fromPitch": "C3",
+      "toPitch": "C5",
+      "semitoneDelta": 24,
+      "atSec": 191.784091
+    },
+    {
+      "fromEventId": 567,
+      "toEventId": 568,
+      "fromPitch": "C5",
+      "toPitch": "A2",
+      "semitoneDelta": -27,
+      "atSec": 192.023864
+    },
+    {
+      "fromEventId": 583,
+      "toEventId": 584,
+      "fromPitch": "G#3",
+      "toPitch": "G#4",
+      "semitoneDelta": 12,
+      "atSec": 197.944318
+    },
+    {
+      "fromEventId": 585,
+      "toEventId": 586,
+      "fromPitch": "A#4",
+      "toPitch": "A#3",
+      "semitoneDelta": -12,
+      "atSec": 198.104546
+    },
+    {
+      "fromEventId": 590,
+      "toEventId": 591,
+      "fromPitch": "C3",
+      "toPitch": "G4",
+      "semitoneDelta": 19,
+      "atSec": 199.554545
+    },
+    {
+      "fromEventId": 595,
+      "toEventId": 596,
+      "fromPitch": "F4",
+      "toPitch": "C#3",
+      "semitoneDelta": -16,
+      "atSec": 200.263636
+    },
+    {
+      "fromEventId": 597,
+      "toEventId": 598,
+      "fromPitch": "G#3",
+      "toPitch": "A4",
+      "semitoneDelta": 13,
+      "atSec": 200.513636
+    },
+    {
+      "fromEventId": 599,
+      "toEventId": 600,
+      "fromPitch": "G#4",
+      "toPitch": "G#3",
+      "semitoneDelta": -12,
+      "atSec": 200.884091
+    },
+    {
+      "fromEventId": 611,
+      "toEventId": 612,
+      "fromPitch": "D#3",
+      "toPitch": "F#4",
+      "semitoneDelta": 15,
+      "atSec": 202.704545
+    },
+    {
+      "fromEventId": 617,
+      "toEventId": 618,
+      "fromPitch": "G#4",
+      "toPitch": "G#3",
+      "semitoneDelta": -12,
+      "atSec": 203.913637
+    },
+    {
+      "fromEventId": 619,
+      "toEventId": 620,
+      "fromPitch": "D3",
+      "toPitch": "G#4",
+      "semitoneDelta": 18,
+      "atSec": 204.234091
+    },
+    {
+      "fromEventId": 631,
+      "toEventId": 632,
+      "fromPitch": "G#4",
+      "toPitch": "G3",
+      "semitoneDelta": -13,
+      "atSec": 206.913637
+    },
+    {
+      "fromEventId": 633,
+      "toEventId": 634,
+      "fromPitch": "G#3",
+      "toPitch": "C5",
+      "semitoneDelta": 16,
+      "atSec": 207.573863
+    },
+    {
+      "fromEventId": 635,
+      "toEventId": 636,
+      "fromPitch": "B4",
+      "toPitch": "A#2",
+      "semitoneDelta": -25,
+      "atSec": 207.744318
+    },
+    {
+      "fromEventId": 639,
+      "toEventId": 640,
+      "fromPitch": "G#3",
+      "toPitch": "A4",
+      "semitoneDelta": 13,
+      "atSec": 211.163636
+    },
+    {
+      "fromEventId": 641,
+      "toEventId": 642,
+      "fromPitch": "G#4",
+      "toPitch": "G#3",
+      "semitoneDelta": -12,
+      "atSec": 211.573864
+    },
+    {
+      "fromEventId": 648,
+      "toEventId": 649,
+      "fromPitch": "G4",
+      "toPitch": "C#3",
+      "semitoneDelta": -18,
+      "atSec": 213.934091
+    },
+    {
+      "fromEventId": 649,
+      "toEventId": 650,
+      "fromPitch": "C#3",
+      "toPitch": "G#4",
+      "semitoneDelta": 19,
+      "atSec": 214.173863
+    },
+    {
+      "fromEventId": 652,
+      "toEventId": 653,
+      "fromPitch": "F3",
+      "toPitch": "A4",
+      "semitoneDelta": 16,
+      "atSec": 214.513636
+    },
+    {
+      "fromEventId": 653,
+      "toEventId": 654,
+      "fromPitch": "A4",
+      "toPitch": "C#3",
+      "semitoneDelta": -20,
+      "atSec": 214.604546
+    },
+    {
+      "fromEventId": 654,
+      "toEventId": 655,
+      "fromPitch": "C#3",
+      "toPitch": "G#4",
+      "semitoneDelta": 19,
+      "atSec": 215.244318
+    },
+    {
+      "fromEventId": 668,
+      "toEventId": 669,
+      "fromPitch": "A#4",
+      "toPitch": "C#3",
+      "semitoneDelta": -21,
+      "atSec": 218.104545
+    },
+    {
+      "fromEventId": 669,
+      "toEventId": 670,
+      "fromPitch": "C#3",
+      "toPitch": "C5",
+      "semitoneDelta": 23,
+      "atSec": 218.244318
+    },
+    {
+      "fromEventId": 671,
+      "toEventId": 672,
+      "fromPitch": "B4",
+      "toPitch": "A#2",
+      "semitoneDelta": -25,
+      "atSec": 218.413636
+    }
+  ],
+  "limitations": [
+    "Audio stem alignment has not been measured.",
+    "The vocal file may contain a secondary vocal; pitch extraction must distinguish lead and backing vocals.",
+    "The current draft's pitch contour is not verified against the vocal stem.",
+    "Consonant/vowel/release boundaries are missing."
+  ],
+  "nextPass": [
+    "Align vocal and instrumental stems using shared musical transients or known offset.",
+    "Measure lead-vocal F0 with harmonic/percussive and multi-pitch separation; manually review backing-vocal overlaps.",
+    "Correct all flagged octave-or-greater pitch transitions against audio.",
+    "Populate consonantStartSec, vowelStartSec and releaseSec from the actual phoneme boundaries.",
+    "Render and listen to a short phrase before full-song validation."
+  ]
+}
