@@ -496,27 +496,32 @@ async function playNotes(notes,options={}){
   // Prepare distinct source WAVs concurrently instead of serial decode/analyze.
   const neededByPath=new Map();
   for(const item of batchPlans)if(!neededByPath.has(item.plan.row.file))neededByPath.set(item.plan.row.file,item);
-  await Promise.all([...neededByPath.entries()].map(async([path])=>{
+  await Promise.all([...neededByPath.entries()].map(async([path,item])=>{
    if(monoByPath.has(path)&&featuresByPath.has(path))return;
    const decodeStarted=clock();
    const buffer=await sampleBuffer(path);
    const mono=audioBufferToMono44100(buffer);
    timingStats.decodeMs+=clock()-decodeStarted;
    monoByPath.set(path,mono);
+   // Analysis previously went through one coordinator worker, serializing the
+   // heaviest stage. Use the note's synthesis worker for independent analyses.
+   const slot=batchPlans.findIndex(candidate=>candidate.planIndex===item.planIndex);
+   const worker=getWorldlineSynthesisClient(Math.max(0,slot));
    const analyzeStarted=clock();
-   const features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
+   const features=await worker.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
    timingStats.analysisMs+=clock()-analyzeStarted;
    featuresByPath.set(path,features);
   }));
   for(const {planIndex,plan} of batchPlans){
    const {row,n,playPitch}=plan;
-   batch.push({planIndex,plan,row,n,playPitch,mono:monoByPath.get(row.file),features:featuresByPath.get(row.file),timing:timeline.items[planIndex]});
+   const slot=batchPlans.findIndex(candidate=>candidate.planIndex===planIndex);
+   batch.push({planIndex,plan,row,n,playPitch,worker:getWorldlineSynthesisClient(Math.max(0,slot)),mono:monoByPath.get(row.file),features:featuresByPath.get(row.file),timing:timeline.items[planIndex]});
   }
   const synthesisBatchStarted=clock();
   const results=await Promise.all(batch.map(async(entry,slot)=>{
    const {row,n,playPitch,mono,features,timing}=entry;
    const duration=Math.max(.02,timing.durationMs/1000),midi=pitchNumber(playPitch);
-   const worker=getWorldlineSynthesisClient(slot);
+   const worker=entry.worker||getWorldlineSynthesisClient(slot);
    const started=clock();
    const result=await window.VBSOpenUtauWorldline.resampleWorldline(
     mono,
