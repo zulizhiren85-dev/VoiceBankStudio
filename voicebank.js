@@ -250,17 +250,18 @@ function getWorldlineSynthesisClient(index){
 function getWorkerLimits(options={}){
  const requested=Math.floor(Number(options.workerCount)||0);
  if(options.workerMode!=="auto"&&requested>=1)return {min:requested,max:requested,fixed:true};
- const cores=Math.max(1,Number(navigator.hardwareConcurrency)||2);
+ const cores=Math.max(1,Number(navigator.hardwareConcurrency)||4);
  const memory=Number(navigator.deviceMemory)||0;
- let max=Math.min(4,Math.max(1,cores-1));
- if(memory>0)max=Math.min(max,memory<=2?1:memory<=4?2:4);
- else max=Math.min(max,3);
+ // Safari/iPad may omit deviceMemory; begin with a stronger pool and adapt
+ // from measured latency so fast devices can use more parallel workers.
+ let max=Math.min(8,Math.max(1,cores-1));
+ if(memory>0)max=Math.min(max,memory<=2?1:memory<=4?4:8);
  return {min:1,max};
 }
 function adjustWorkerCount(current,batchMs,noteCount,limits){
  if(noteCount<=0)return current;
- if(batchMs>1800)return Math.max(limits.min,current-1);
- if(batchMs<650)return Math.min(limits.max,current+1);
+ if(batchMs>3200)return Math.max(limits.min,current-1);
+ if(batchMs<1100)return Math.min(limits.max,current+1);
  return Math.min(limits.max,Math.max(limits.min,current));
 }
 function audioBufferToMono44100(buffer){
@@ -481,7 +482,7 @@ async function playNotes(notes,options={}){
  const progress=typeof options.onProgress==="function"?options.onProgress:null;
  const workerLimits=getWorkerLimits(options);
  currentWorkerPolicy=workerLimits.fixed?"fixed":"adaptive";
- let parallelism=workerLimits.fixed?workerLimits.max:Math.min(workerLimits.max,Math.max(1,Math.min(2,plans.length)));
+ let parallelism=workerLimits.fixed?workerLimits.max:Math.min(workerLimits.max,Math.max(1,Math.min(4,plans.length)));
  let maxWorkersUsed=parallelism;
  if(progress){try{progress({completed:0,total:plans.length,stage:"start",workers:parallelism,maxWorkers:workerLimits.max});}catch(_){}}
 
@@ -491,25 +492,25 @@ async function playNotes(notes,options={}){
   assertSynthesisActive(runToken);
   const batch=[];
   const batchSize=Math.min(parallelism,plans.length-batchStart);
-  for(let slot=0;slot<batchSize;slot++){
-   const planIndex=batchStart+slot;
-   const plan=plans[planIndex],{row,n,playPitch}=plan;
-   let mono=monoByPath.get(row.file);
-   if(!mono){
-    const stageStarted=clock();
-    const buffer=await sampleBuffer(row.file);
-    mono=audioBufferToMono44100(buffer);
-    timingStats.decodeMs+=clock()-stageStarted;
-    monoByPath.set(row.file,mono);
-   }
-   let features=featuresByPath.get(row.file);
-   if(!features){
-    const stageStarted=clock();
-    features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
-    timingStats.analysisMs+=clock()-stageStarted;
-    featuresByPath.set(row.file,features);
-   }
-   batch.push({planIndex,plan,row,n,playPitch,mono,features,timing:timeline.items[planIndex]});
+  const batchPlans=Array.from({length:batchSize},(_,slot)=>({planIndex:batchStart+slot,plan:plans[batchStart+slot]}));
+  // Prepare distinct source WAVs concurrently instead of serial decode/analyze.
+  const neededByPath=new Map();
+  for(const item of batchPlans)if(!neededByPath.has(item.plan.row.file))neededByPath.set(item.plan.row.file,item);
+  await Promise.all([...neededByPath.entries()].map(async([path])=>{
+   if(monoByPath.has(path)&&featuresByPath.has(path))return;
+   const decodeStarted=clock();
+   const buffer=await sampleBuffer(path);
+   const mono=audioBufferToMono44100(buffer);
+   timingStats.decodeMs+=clock()-decodeStarted;
+   monoByPath.set(path,mono);
+   const analyzeStarted=clock();
+   const features=await client.analyze(mono,{sampleRate:44100,hopSize:441,fftSize:2048,method:2});
+   timingStats.analysisMs+=clock()-analyzeStarted;
+   featuresByPath.set(path,features);
+  }));
+  for(const {planIndex,plan} of batchPlans){
+   const {row,n,playPitch}=plan;
+   batch.push({planIndex,plan,row,n,playPitch,mono:monoByPath.get(row.file),features:featuresByPath.get(row.file),timing:timeline.items[planIndex]});
   }
   const synthesisBatchStarted=clock();
   const results=await Promise.all(batch.map(async(entry,slot)=>{
