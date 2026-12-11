@@ -6,16 +6,33 @@
   "createdAt": "2026-12-11",
   "sourceAudio": {
     "vocalDurationSec": 231.340408,
-    "instrumentalDurationSec": 240.1942857142857,
-    "durationDifferenceSec": 8.8538775510204,
+    "instrumentalDurationSec": 232,
+    "durationDifferenceSec": 0.659592,
     "alignmentVerified": false,
     "alignmentEstimate": {
-      "method": "10ms RMS-envelope cross-correlation with local 20s windows",
-      "instrumentalDelayRelativeToVocalSec": 2.624,
-      "measuredPeakSec": 2.63,
-      "peakCorrelation": 0.546,
-      "interpretation": "The same musical envelope features generally appear about 2.62-2.64s later in the instrumental file. Chart event timestamps were shifted by +2.624s to use the instrumental timeline.",
+      "method": "Direct source-to-source waveform comparison plus prior vocal-to-instrumental RMS-envelope alignment",
+      "instrumentalDelayRelativeToVocalSec": 0.624,
+      "measuredPeakSec": 0.624,
+      "peakCorrelation": 0.93,
+      "interpretation": "The chorus instrumental is 2.000s earlier than the previous instrumental. Direct waveform correlation is 0.930 over a 5s sample and 0.986 across the aligned full overlap. Applying the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s delay for the chorus instrumental. Chart events were shifted 2.000s earlier.",
       "verifiedByRenderedOutput": false
+    },
+    "instrumentalComparison": {
+      "previousInstrumentalFile": "バイスタンダーサラマンダーinst.wav",
+      "chorusInstrumentalFile": "バイスタンダーサラマンダーinst（コーラス有り）.wav",
+      "chorusDurationSec": 232,
+      "sampleRateHz": 48000,
+      "channels": 2,
+      "sampleFormat": "32-bit float",
+      "chorusRelativeShiftSec": -2,
+      "sampleWaveformCorrelation": {
+        "durationSec": 5,
+        "atPreviousInstrumentalTimeSec": 40,
+        "correlation": 0.9304
+      },
+      "alignedFullOverlapCorrelation": 0.986,
+      "residualRmsAsFractionOfChorusRms": 0.167,
+      "residualInterpretation": "After gain-matched subtraction of the previous instrumental shifted by 2.000s, the residual contains additional melodic content. It is not a clean isolated vocal stem; accompaniment differences and harmonic tracking remain possible."
     }
   },
   "summary": {
@@ -556,17 +573,27 @@
     }
   ],
   "limitations": [
-    "Vocal/instrumental alignment has an estimated +2.624s offset from RMS-envelope cross-correlation, but final rendered-output alignment has not been verified.",
-    "The vocal file may contain secondary vocals; the current F0 track does not distinguish lead and backing vocals reliably.",
+    "The +0.624s vocal-to-chorus-instrumental offset is inferred from direct comparison with the previous instrumental and still requires verification against rendered output.",
+    "The added melodic layer has not yet been isolated as a clean sub-vocal stem; pitch tracking of the difference signal is affected by accompaniment and harmonics.",
     "The current draft pitch contour has not been verified for all events against the vocal stem.",
+    "66 octave-or-greater pitch transitions still require source-audio review.",
     "Consonant/vowel/release boundaries are missing for all 667 note events.",
     "The WAV filename references inside the nested ZIP banks have not yet been fully validated against ZIP filename encoding."
   ],
   "nextPass": [
-    "Refine the +2.624s vocal-to-instrumental offset using multiple distinct transients and verify against a rendered phrase.",
-    "Measure lead-vocal F0 with multi-pitch separation; manually review backing-vocal overlaps.",
+    "Use the chorus instrumental and its added melodic layer to identify sub-vocal passages without mistaking harmonics for independent notes.",
+    "Refine the lead-vocal F0 track using multi-pitch evidence and manually review backing-vocal overlaps.",
     "Review all 66 octave-or-greater pitch transitions against source audio; do not apply automatic octave correction.",
-    "Populate consonantStartSec, vowelStartSec and releaseSec from actual phoneme boundaries and the selected oto.ini records.",
-    "Render the full chart, align the generated vocal with the instrumental, and compare timing, pitch, phoneme boundaries and rests before marking release-ready."
-  ]
+    "Populate consonantStartSec, vowelStartSec and releaseSec from actual phoneme boundaries and selected oto.ini records.",
+    "Render the full chart, align the generated vocal with the chorus instrumental, and compare timing, pitch, phoneme boundaries and rests before marking release-ready."
+  ],
+  "secondaryVocalReview": {
+    "status": "candidate-layer-detected-not-isolated",
+    "findings": [
+      "The new file is stereo and contains additional melodic content relative to the previous instrumental.",
+      "The gain-matched difference signal is audible and has an RMS level about 16.7% of the chorus-instrumental mix.",
+      "Pitch tracking of the difference signal is polyphonic and frequently locks to octave or harmonic intervals; it cannot yet be treated as a reliable sub-vocal melody transcription."
+    ],
+    "verifiedSubVocalNotes": false
+  }
 }
