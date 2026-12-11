@@ -4,16 +4,17 @@
   "title": "バイスタンダーサラマンダー",
   "source": {
     "vocalFile": "バイスタンダーサラマンダー.mp3",
-    "instrumentalFile": "バイスタンダーサラマンダーinst.wav",
+    "instrumentalFile": "バイスタンダーサラマンダーinst（コーラス有り）.wav",
     "vocalDurationSec": 231.340408,
-    "instrumentalDurationSec": 240.194,
+    "instrumentalDurationSec": 232,
     "voicebankArchiveFiles": [
       "原音のzipまとめ用.zip",
       "原音のzipまとめ用 2.zip",
       "otoiniまとめ.zip"
     ],
-    "vocalToInstrumentalOffsetSec": 2.624,
-    "timeAlignmentMethod": "RMS-envelope cross-correlation; local windows mostly support +2.62 to +2.64s on instrumental timeline"
+    "vocalToInstrumentalOffsetSec": 0.624,
+    "timeAlignmentMethod": "Previous instrumental and chorus instrumental waveform comparison: chorus version is 2.000s earlier (sample waveform correlation 0.930 over a 5s segment; aligned full-track correlation 0.986). Combined with the previous +2.624s vocal-to-instrumental estimate, inferred chorus-instrumental delay is +0.624s. Requires final rendered-output verification.",
+    "previousInstrumentalFile": "バイスタンダーサラマンダーinst.wav"
   },
   "tempo": {
     "bpm": 110,
@@ -26,12 +27,12 @@
     "verifiedAgainstAudio": false,
     "aliasCoverage": "all non-rest events assigned explicit aliases using supplied oto.ini pitch banks",
     "sourcePitchSelection": "nearest available recording pitch to target pitch with no global transposition; any transposition must be explicit per user setting",
-    "notes": "This chart remains a transcription draft. Uploaded vocal and instrumental durations differ by 8.853878 seconds, so their alignment must be measured before comparing onsets. 66 adjacent note transitions jump by at least an octave and require source-audio review. Consonant, vowel and release boundaries are not yet populated; do not treat the draft as a verified performance chart. Preliminary source check: the opening event is charted as A3 at 27.904545s; Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement. Global keyShift was therefore set to 0. This only corrects the global transposition risk; the full melody and articulation remain unverified. Timing correction: event timestamps matched the vocal-file timeline. Cross-correlation of the vocal and instrumental RMS envelopes peaks at an instrumental delay of about 2.63s (263 x 10ms frames); prior 672-row audit reports a consistent +2.624s instrumental_time_sec minus vocal_time_sec. All event startSec values have been shifted +2.624s so chart events use the instrumental playback timeline. This is an alignment estimate, not yet a full generated-audio acceptance test.",
+    "notes": "This chart remains a transcription draft. The opening event is charted as A3 on the vocal timeline; Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement, so keyShift is 0. The chorus instrumental was compared directly with the previous instrumental: it is shifted 2.000s earlier, with 0.930 waveform correlation in a 5s sample and 0.986 correlation over the aligned full overlap. Combining this with the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s offset for the chorus instrumental. All event startSec values were moved 2.000s earlier to match that timeline. This timing is strongly supported by the source-to-source comparison but still requires rendered-output verification. The full melody remains unverified: 66 adjacent note transitions jump by at least an octave, and consonant, vowel and release boundaries are not yet populated.",
     "auditUpdated": "2026-12-11",
     "audioFacts": {
       "vocalDurationSec": 231.340408,
-      "instrumentalDurationSec": 240.1942857142857,
-      "durationDifferenceSec": 8.8538775510204,
+      "instrumentalDurationSec": 232,
+      "durationDifferenceSec": 0.659592,
       "alignmentVerified": false
     },
     "qualityAudit": {
@@ -47,7 +48,7 @@
     {
       "id": 1,
       "kind": "note",
-      "startSec": 30.528545,
+      "startSec": 28.528545,
       "durationSec": 0.059091,
       "phoneme": "あ",
       "pitch": "A3",
@@ -69,7 +70,7 @@
     {
       "id": 2,
       "kind": "note",
-      "startSec": 30.587637,
+      "startSec": 28.587637,
       "durationSec": 0.05,
       "phoneme": "ー",
       "pitch": "A#3",
@@ -91,7 +92,7 @@
     {
       "id": 3,
       "kind": "note",
-      "startSec": 30.747864,
+      "startSec": 28.747864,
       "durationSec": 0.079545,
       "phoneme": "い",
       "pitch": "F4",
@@ -113,7 +114,7 @@
     {
       "id": 4,
       "kind": "note",
-      "startSec": 30.868318,
+      "startSec": 28.868318,
       "durationSec": 0.589767,
       "phoneme": "わ",
       "pitch": "F4",
@@ -135,7 +136,7 @@
     {
       "id": 5,
       "kind": "note",
-      "startSec": 31.458091,
+      "startSec": 29.458091,
       "durationSec": 0.079545,
       "phoneme": "な",
       "pitch": "E4",
@@ -157,7 +158,7 @@
     {
       "id": 6,
       "kind": "note",
-      "startSec": 31.668318,
+      "startSec": 29.668318,
       "durationSec": 0.139773,
       "phoneme": "び",
       "pitch": "D#4",
@@ -179,7 +180,7 @@
     {
       "id": 7,
       "kind": "note",
-      "startSec": 31.868318,
+      "startSec": 29.868318,
       "durationSec": 0.089773,
       "phoneme": "あ",
       "pitch": "D4",
@@ -201,7 +202,7 @@
     {
       "id": 8,
       "kind": "note",
-      "startSec": 31.958091,
+      "startSec": 29.958091,
       "durationSec": 0.060221,
       "phoneme": "す",
       "pitch": "C#4",
@@ -223,7 +224,7 @@
     {
       "id": 9,
       "kind": "note",
-      "startSec": 32.018318,
+      "startSec": 30.018318,
       "durationSec": 0.139773,
       "phoneme": "と",
       "pitch": "C4",
@@ -245,7 +246,7 @@
     {
       "id": 10,
       "kind": "note",
-      "startSec": 32.178545,
+      "startSec": 30.178545,
       "durationSec": 0.119318,
       "phoneme": "ろ",
       "pitch": "D4",
@@ -267,7 +268,7 @@
     {
       "id": 11,
       "kind": "note",
-      "startSec": 32.297863,
+      "startSec": 30.297863,
       "durationSec": 0.05,
       "phoneme": "ん",
       "pitch": "C#4",
@@ -289,7 +290,7 @@
     {
       "id": 12,
       "kind": "note",
-      "startSec": 32.347864,
+      "startSec": 30.347864,
       "durationSec": 0.089773,
       "phoneme": "が",
       "pitch": "C4",
@@ -311,7 +312,7 @@
     {
       "id": 13,
       "kind": "note",
-      "startSec": 32.437636,
+      "startSec": 30.437636,
       "durationSec": 0.070455,
       "phoneme": "ー",
       "pitch": "B3",
@@ -333,7 +334,7 @@
     {
       "id": 14,
       "kind": "note",
-      "startSec": 32.508091,
+      "startSec": 30.508091,
       "durationSec": 0.470455,
       "phoneme": "さ",
       "pitch": "A#3",
@@ -355,7 +356,7 @@
     {
       "id": 15,
       "kind": "note",
-      "startSec": 33.118318,
+      "startSec": 31.118318,
       "durationSec": 0.089773,
       "phoneme": "ら",
       "pitch": "A3",
@@ -377,7 +378,7 @@
     {
       "id": 16,
       "kind": "note",
-      "startSec": 33.278545,
+      "startSec": 31.278545,
       "durationSec": 0.05,
       "phoneme": "ま",
       "pitch": "A#3",
@@ -399,7 +400,7 @@
     {
       "id": 17,
       "kind": "note",
-      "startSec": 33.368318,
+      "startSec": 31.368318,
       "durationSec": 0.1,
       "phoneme": "ん",
       "pitch": "C4",
@@ -421,7 +422,7 @@
     {
       "id": 18,
       "kind": "note",
-      "startSec": 33.468318,
+      "startSec": 31.468318,
       "durationSec": 0.049994,
       "phoneme": "だ",
       "pitch": "B3",
@@ -443,7 +444,7 @@
     {
       "id": 19,
       "kind": "note",
-      "startSec": 33.518318,
+      "startSec": 31.518318,
       "durationSec": 0.119318,
       "phoneme": "ー",
       "pitch": "A#3",
@@ -465,7 +466,7 @@
     {
       "id": 20,
       "kind": "note",
-      "startSec": 33.637636,
+      "startSec": 31.637636,
       "durationSec": 0.060222,
       "phoneme": "あ",
       "pitch": "B3",
@@ -487,7 +488,7 @@
     {
       "id": 21,
       "kind": "note",
-      "startSec": 33.697864,
+      "startSec": 31.697864,
       "durationSec": 0.120454,
       "phoneme": "い",
       "pitch": "C4",
@@ -509,7 +510,7 @@
     {
       "id": 22,
       "kind": "note",
-      "startSec": 33.897864,
+      "startSec": 31.897864,
       "durationSec": 0.079545,
       "phoneme": "つ",
       "pitch": "A#3",
@@ -531,7 +532,7 @@
     {
       "id": 23,
       "kind": "note",
-      "startSec": 34.018318,
+      "startSec": 32.018318,
       "durationSec": 0.15,
       "phoneme": "ら",
       "pitch": "C4",
@@ -553,7 +554,7 @@
     {
       "id": 24,
       "kind": "note",
-      "startSec": 34.197864,
+      "startSec": 32.197864,
       "durationSec": 0.1,
       "phoneme": "わ",
       "pitch": "D4",
@@ -575,7 +576,7 @@
     {
       "id": 25,
       "kind": "note",
-      "startSec": 34.368318,
+      "startSec": 32.368318,
       "durationSec": 0.079545,
       "phoneme": "い",
       "pitch": "D#4",
@@ -597,7 +598,7 @@
     {
       "id": 26,
       "kind": "note",
-      "startSec": 34.447864,
+      "startSec": 32.447864,
       "durationSec": 0.089773,
       "phoneme": "ー",
       "pitch": "D4",
@@ -619,7 +620,7 @@
     {
       "id": 27,
       "kind": "note",
-      "startSec": 34.537636,
+      "startSec": 32.537636,
       "durationSec": 0.060227,
       "phoneme": "わ",
       "pitch": "C#4",
@@ -641,7 +642,7 @@
     {
       "id": 28,
       "kind": "note",
-      "startSec": 34.628545,
+      "startSec": 32.628545,
       "durationSec": 0.179546,
       "phoneme": "ば",
       "pitch": "D#4",
@@ -663,7 +664,7 @@
     {
       "id": 29,
       "kind": "note",
-      "startSec": 34.808091,
+      "startSec": 32.808091,
       "durationSec": 0.139773,
       "phoneme": "しゅ",
       "pitch": "D4",
@@ -685,7 +686,7 @@
     {
       "id": 30,
       "kind": "note",
-      "startSec": 35.078545,
+      "startSec": 33.078545,
       "durationSec": 0.15,
       "phoneme": "う",
       "pitch": "C4",
@@ -707,7 +708,7 @@
     {
       "id": 31,
       "kind": "note",
-      "startSec": 35.368318,
+      "startSec": 33.368318,
       "durationSec": 0.189773,
       "phoneme": "ご",
       "pitch": "D4",
@@ -729,7 +730,7 @@
     {
       "id": 32,
       "kind": "note",
-      "startSec": 35.868318,
+      "startSec": 33.868318,
       "durationSec": 0.079545,
       "phoneme": "う",
       "pitch": "A#3",
@@ -751,7 +752,7 @@
     {
       "id": 33,
       "kind": "note",
-      "startSec": 36.087636,
+      "startSec": 34.087636,
       "durationSec": 0.05,
       "phoneme": "た",
       "pitch": "F4",
@@ -773,7 +774,7 @@
     {
       "id": 34,
       "kind": "note",
-      "startSec": 36.197863,
+      "startSec": 34.197863,
       "durationSec": 0.1,
       "phoneme": "い",
       "pitch": "F4",
@@ -795,7 +796,7 @@
     {
       "id": 35,
       "kind": "note",
-      "startSec": 36.358091,
+      "startSec": 34.358091,
       "durationSec": 0.1,
       "phoneme": "み",
       "pitch": "F4",
@@ -817,7 +818,7 @@
     {
       "id": 36,
       "kind": "note",
-      "startSec": 36.487636,
+      "startSec": 34.487636,
       "durationSec": 0.070455,
       "phoneme": "ん",
       "pitch": "D#4",
@@ -839,7 +840,7 @@
     {
       "id": 37,
       "kind": "note",
-      "startSec": 36.568318,
+      "startSec": 34.568318,
       "durationSec": 0.25,
       "phoneme": "な",
       "pitch": "F4",
@@ -861,7 +862,7 @@
     {
       "id": 38,
       "kind": "note",
-      "startSec": 36.868318,
+      "startSec": 34.868318,
       "durationSec": 0.05,
       "phoneme": "で",
       "pitch": "D4",
@@ -883,7 +884,7 @@
     {
       "id": 39,
       "kind": "note",
-      "startSec": 36.978545,
+      "startSec": 34.978545,
       "durationSec": 0.05,
       "phoneme": "ひ",
       "pitch": "E4",
@@ -905,7 +906,7 @@
     {
       "id": 40,
       "kind": "note",
-      "startSec": 37.028545,
+      "startSec": 35.028545,
       "durationSec": 0.1,
       "phoneme": "と",
       "pitch": "D#4",
@@ -927,7 +928,7 @@
     {
       "id": 41,
       "kind": "note",
-      "startSec": 37.187637,
+      "startSec": 35.187637,
       "durationSec": 0.120454,
       "phoneme": "つ",
       "pitch": "D4",
@@ -949,7 +950,7 @@
     {
       "id": 42,
       "kind": "note",
-      "startSec": 37.368318,
+      "startSec": 35.368318,
       "durationSec": 0.1,
       "phoneme": "さ",
       "pitch": "C4",
@@ -971,7 +972,7 @@
     {
       "id": 43,
       "kind": "note",
-      "startSec": 37.497864,
+      "startSec": 35.497864,
       "durationSec": 0.139767,
       "phoneme": "な",
       "pitch": "D4",
@@ -993,7 +994,7 @@
     {
       "id": 44,
       "kind": "note",
-      "startSec": 37.637637,
+      "startSec": 35.637637,
       "durationSec": 0.049994,
       "phoneme": "ん",
       "pitch": "C#4",
@@ -1015,7 +1016,7 @@
     {
       "id": 45,
       "kind": "note",
-      "startSec": 37.687636,
+      "startSec": 35.687636,
       "durationSec": 0.139773,
       "phoneme": "て",
       "pitch": "C4",
@@ -1037,7 +1038,7 @@
     {
       "id": 46,
       "kind": "note",
-      "startSec": 37.868318,
+      "startSec": 35.868318,
       "durationSec": 0.4,
       "phoneme": "こ",
       "pitch": "A#3",
@@ -1059,7 +1060,7 @@
     {
       "id": 47,
       "kind": "rest",
-      "startSec": 38.458091,
+      "startSec": 36.458091,
       "durationSec": 0.089773,
       "phoneme": "っ",
       "pitch": "A3",
@@ -1080,7 +1081,7 @@
     {
       "id": 48,
       "kind": "note",
-      "startSec": 38.608091,
+      "startSec": 36.608091,
       "durationSec": 0.05,
       "phoneme": "た",
       "pitch": "A#3",
@@ -1102,7 +1103,7 @@
     {
       "id": 49,
       "kind": "note",
-      "startSec": 38.697864,
+      "startSec": 36.697864,
       "durationSec": 0.110227,
       "phoneme": "い",
       "pitch": "C4",
@@ -1124,7 +1125,7 @@
     {
       "id": 50,
       "kind": "note",
-      "startSec": 38.847864,
+      "startSec": 36.847864,
       "durationSec": 0.15,
       "phoneme": "ー",
       "pitch": "A#3",
@@ -1146,7 +1147,7 @@
     {
       "id": 51,
       "kind": "note",
-      "startSec": 39.018318,
+      "startSec": 37.018318,
       "durationSec": 0.129545,
       "phoneme": "じゃ",
       "pitch": "C4",
@@ -1168,7 +1169,7 @@
     {
       "id": 52,
       "kind": "note",
-      "startSec": 39.147864,
+      "startSec": 37.147864,
       "durationSec": 0.049994,
       "phoneme": "く",
       "pitch": "B3",
@@ -1190,7 +1191,7 @@
     {
       "id": 53,
       "kind": "note",
-      "startSec": 39.197863,
+      "startSec": 37.197863,
       "durationSec": 0.1,
       "phoneme": "しゃ",
       "pitch": "A#3",
@@ -1212,7 +1213,7 @@
     {
       "id": 54,
       "kind": "note",
-      "startSec": 39.297864,
+      "startSec": 37.297864,
       "durationSec": 0.070449,
       "phoneme": "と",
       "pitch": "B3",
@@ -1234,7 +1235,7 @@
     {
       "id": 55,
       "kind": "note",
-      "startSec": 39.368318,
+      "startSec": 37.368318,
       "durationSec": 0.110227,
       "phoneme": "み",
       "pitch": "C4",
@@ -1256,7 +1257,7 @@
     {
       "id": 56,
       "kind": "note",
-      "startSec": 39.478546,
+      "startSec": 37.478546,
       "durationSec": 0.049994,
       "phoneme": "な",
       "pitch": "C#4",
@@ -1278,7 +1279,7 @@
     {
       "id": 57,
       "kind": "note",
-      "startSec": 39.528545,
+      "startSec": 37.528545,
       "durationSec": 0.15,
       "phoneme": "さ",
       "pitch": "D4",
@@ -1300,7 +1301,7 @@
     {
       "id": 58,
       "kind": "note",
-      "startSec": 39.678545,
+      "startSec": 37.678545,
       "durationSec": 0.149995,
       "phoneme": "れ",
       "pitch": "D#4",
@@ -1322,7 +1323,7 @@
     {
       "id": 59,
       "kind": "note",
-      "startSec": 39.828545,
+      "startSec": 37.828545,
       "durationSec": 0.210227,
       "phoneme": "て",
       "pitch": "D4",
@@ -1344,7 +1345,7 @@
     {
       "id": 60,
       "kind": "note",
-      "startSec": 40.097863,
+      "startSec": 38.097863,
       "durationSec": 0.079545,
       "phoneme": "し",
       "pitch": "F3",
@@ -1366,7 +1367,7 @@
     {
       "id": 61,
       "kind": "note",
-      "startSec": 40.197864,
+      "startSec": 38.197864,
       "durationSec": 0.210221,
       "phoneme": "ま",
       "pitch": "C4",
@@ -1388,7 +1389,7 @@
     {
       "id": 62,
       "kind": "note",
-      "startSec": 40.408091,
+      "startSec": 38.408091,
       "durationSec": 0.05,
       "phoneme": "え",
       "pitch": "B3",
@@ -1410,7 +1411,7 @@
     {
       "id": 63,
       "kind": "note",
-      "startSec": 40.528546,
+      "startSec": 38.528546,
       "durationSec": 0.289773,
       "phoneme": "ば",
       "pitch": "A#3",
@@ -1432,7 +1433,7 @@
     {
       "id": 64,
       "kind": "note",
-      "startSec": 40.818318,
+      "startSec": 38.818318,
       "durationSec": 0.199994,
       "phoneme": "ま",
       "pitch": "A3",
@@ -1454,7 +1455,7 @@
     {
       "id": 65,
       "kind": "note",
-      "startSec": 41.018318,
+      "startSec": 39.018318,
       "durationSec": 0.270454,
       "phoneme": "な",
       "pitch": "A#3",
@@ -1476,7 +1477,7 @@
     {
       "id": 66,
       "kind": "note",
-      "startSec": 41.418318,
+      "startSec": 39.418318,
       "durationSec": 0.529545,
       "phoneme": "い",
       "pitch": "F4",
@@ -1498,7 +1499,7 @@
     {
       "id": 67,
       "kind": "note",
-      "startSec": 42.128545,
+      "startSec": 40.128545,
       "durationSec": 0.159091,
       "phoneme": "た",
       "pitch": "F4",
@@ -1520,7 +1521,7 @@
     {
       "id": 68,
       "kind": "note",
-      "startSec": 42.287637,
+      "startSec": 40.287637,
       "durationSec": 0.049994,
       "phoneme": "の",
       "pitch": "E4",
@@ -1542,7 +1543,7 @@
     {
       "id": 69,
       "kind": "note",
-      "startSec": 42.337636,
+      "startSec": 40.337636,
       "durationSec": 0.110227,
       "phoneme": "う",
       "pitch": "D#4",
@@ -1564,7 +1565,7 @@
     {
       "id": 70,
       "kind": "note",
-      "startSec": 42.447864,
+      "startSec": 40.447864,
       "durationSec": 0.049994,
       "phoneme": "え",
       "pitch": "D4",
@@ -1586,7 +1587,7 @@
     {
       "id": 71,
       "kind": "note",
-      "startSec": 42.497863,
+      "startSec": 40.497863,
       "durationSec": 0.079545,
       "phoneme": "で",
       "pitch": "C#4",
@@ -1608,7 +1609,7 @@
     {
       "id": 72,
       "kind": "note",
-      "startSec": 42.578545,
+      "startSec": 40.578545,
       "durationSec": 0.070455,
       "phoneme": "だ",
       "pitch": "D4",
@@ -1630,7 +1631,7 @@
     {
       "id": 73,
       "kind": "note",
-      "startSec": 42.697864,
+      "startSec": 40.697864,
       "durationSec": 0.120454,
       "phoneme": "ん",
       "pitch": "C4",
@@ -1652,7 +1653,7 @@
     {
       "id": 74,
       "kind": "note",
-      "startSec": 42.868318,
+      "startSec": 40.868318,
       "durationSec": 0.05,
       "phoneme": "ー",
       "pitch": "C#4",
@@ -1674,7 +1675,7 @@
     {
       "id": 75,
       "kind": "note",
-      "startSec": 42.918318,
+      "startSec": 40.918318,
       "durationSec": 0.05,
       "phoneme": "し",
       "pitch": "D4",
@@ -1696,7 +1697,7 @@
     {
       "id": 76,
       "kind": "note",
-      "startSec": 43.028545,
+      "startSec": 41.028545,
       "durationSec": 0.079545,
       "phoneme": "ん",
       "pitch": "C4",
@@ -1718,7 +1719,7 @@
     {
       "id": 77,
       "kind": "note",
-      "startSec": 43.197864,
+      "startSec": 41.197864,
       "durationSec": 0.439773,
       "phoneme": "ぐ",
       "pitch": "A#3",
@@ -1740,7 +1741,7 @@
     {
       "id": 78,
       "kind": "note",
-      "startSec": 43.958091,
+      "startSec": 41.958091,
       "durationSec": 0.05,
       "phoneme": "ふぉ",
       "pitch": "A#3",
@@ -1762,7 +1763,7 @@
     {
       "id": 79,
       "kind": "note",
-      "startSec": 44.028545,
+      "startSec": 42.028545,
       "durationSec": 0.109091,
       "phoneme": "ー",
       "pitch": "C4",
@@ -1784,7 +1785,7 @@
     {
       "id": 80,
       "kind": "note",
-      "startSec": 44.137636,
+      "startSec": 42.137636,
       "durationSec": 0.060222,
       "phoneme": "え",
       "pitch": "B3",
@@ -1806,7 +1807,7 @@
     {
       "id": 81,
       "kind": "note",
-      "startSec": 44.197864,
+      "startSec": 42.197864,
       "durationSec": 0.120449,
       "phoneme": "ば",
       "pitch": "A#3",
@@ -1828,7 +1829,7 @@
     {
       "id": 82,
       "kind": "note",
-      "startSec": 44.318318,
+      "startSec": 42.318318,
       "durationSec": 0.05,
       "phoneme": "ー",
       "pitch": "B3",
@@ -1850,7 +1851,7 @@
     {
       "id": 83,
       "kind": "note",
-      "startSec": 44.368318,
+      "startSec": 42.368318,
       "durationSec": 0.120454,
       "phoneme": "だ",
       "pitch": "C4",
@@ -1872,7 +1873,7 @@
     {
       "id": 84,
       "kind": "note",
-      "startSec": 44.518318,
+      "startSec": 42.518318,
       "durationSec": 0.099994,
       "phoneme": "れ",
       "pitch": "A#3",
@@ -1894,7 +1895,7 @@
     {
       "id": 85,
       "kind": "note",
-      "startSec": 44.618318,
+      "startSec": 42.618318,
       "durationSec": 0.060222,
       "phoneme": "よ",
       "pitch": "B3",
@@ -1916,7 +1917,7 @@
     {
       "id": 86,
       "kind": "note",
-      "startSec": 44.678545,
+      "startSec": 42.678545,
       "durationSec": 0.089773,
       "phoneme": "り",
       "pitch": "C4",
@@ -1938,7 +1939,7 @@
     {
       "id": 87,
       "kind": "note",
-      "startSec": 44.768318,
+      "startSec": 42.768318,
       "durationSec": 0.069318,
       "phoneme": "も",
       "pitch": "C#4",
@@ -1960,7 +1961,7 @@
     {
       "id": 88,
       "kind": "note",
-      "startSec": 44.837637,
+      "startSec": 42.837637,
       "durationSec": 0.139773,
       "phoneme": "き",
       "pitch": "D4",
@@ -1982,7 +1983,7 @@
     {
       "id": 89,
       "kind": "note",
-      "startSec": 44.978545,
+      "startSec": 42.978545,
       "durationSec": 0.519313,
       "phoneme": "み",
       "pitch": "D#4",
@@ -2004,7 +2005,7 @@
     {
       "id": 90,
       "kind": "note",
-      "startSec": 45.497863,
+      "startSec": 43.497863,
       "durationSec": 0.139773,
       "phoneme": "わ",
       "pitch": "D4",
@@ -2026,7 +2027,7 @@
     {
       "id": 91,
       "kind": "note",
-      "startSec": 45.697864,
+      "startSec": 43.697864,
       "durationSec": 0.120454,
       "phoneme": "や",
       "pitch": "C4",
@@ -2048,7 +2049,7 @@
     {
       "id": 92,
       "kind": "note",
-      "startSec": 46.028545,
+      "startSec": 44.028545,
       "durationSec": 0.279545,
       "phoneme": "さ",
       "pitch": "D4",
@@ -2070,7 +2071,7 @@
     {
       "id": 93,
       "kind": "note",
-      "startSec": 46.478545,
+      "startSec": 44.478545,
       "durationSec": 0.089773,
       "phoneme": "し",
       "pitch": "A3",
@@ -2092,7 +2093,7 @@
     {
       "id": 94,
       "kind": "note",
-      "startSec": 46.868318,
+      "startSec": 44.868318,
       "durationSec": 0.129545,
       "phoneme": "く",
       "pitch": "F4",
@@ -2114,7 +2115,7 @@
     {
       "id": 95,
       "kind": "note",
-      "startSec": 47.037636,
+      "startSec": 45.037636,
       "durationSec": 0.360227,
       "phoneme": "て",
       "pitch": "F4",
@@ -2136,7 +2137,7 @@
     {
       "id": 96,
       "kind": "note",
-      "startSec": 47.437636,
+      "startSec": 45.437636,
       "durationSec": 0.060227,
       "phoneme": "そ",
       "pitch": "F4",
@@ -2158,7 +2159,7 @@
     {
       "id": 97,
       "kind": "note",
-      "startSec": 47.528545,
+      "startSec": 45.528545,
       "durationSec": 0.1,
       "phoneme": "れ",
       "pitch": "F4",
@@ -2180,7 +2181,7 @@
     {
       "id": 98,
       "kind": "note",
-      "startSec": 47.697864,
+      "startSec": 45.697864,
       "durationSec": 0.120454,
       "phoneme": "ー",
       "pitch": "D#3",
@@ -2202,7 +2203,7 @@
     {
       "id": 99,
       "kind": "note",
-      "startSec": 47.868318,
+      "startSec": 45.868318,
       "durationSec": 0.110227,
       "phoneme": "ゆ",
       "pitch": "D4",
@@ -2224,7 +2225,7 @@
     {
       "id": 100,
       "kind": "note",
-      "startSec": 47.978545,
+      "startSec": 45.978545,
       "durationSec": 0.05,
       "phoneme": "え",
       "pitch": "C#4",
@@ -2246,7 +2247,7 @@
     {
       "id": 101,
       "kind": "note",
-      "startSec": 48.028546,
+      "startSec": 46.028546,
       "durationSec": 0.089767,
       "phoneme": "に",
       "pitch": "C4",
@@ -2268,7 +2269,7 @@
     {
       "id": 102,
       "kind": "note",
-      "startSec": 48.118318,
+      "startSec": 46.118318,
       "durationSec": 0.060222,
       "phoneme": "い",
       "pitch": "C#4",
@@ -2290,7 +2291,7 @@
     {
       "id": 103,
       "kind": "note",
-      "startSec": 48.178546,
+      "startSec": 46.178546,
       "durationSec": 0.160227,
       "phoneme": "や",
       "pitch": "D4",
@@ -2312,7 +2313,7 @@
     {
       "id": 104,
       "kind": "note",
-      "startSec": 48.358091,
+      "startSec": 46.358091,
       "durationSec": 0.120454,
       "phoneme": "お",
       "pitch": "C4",
@@ -2334,7 +2335,7 @@
     {
       "id": 105,
       "kind": "note",
-      "startSec": 48.478546,
+      "startSec": 46.478546,
       "durationSec": 0.049994,
       "phoneme": "い",
       "pitch": "B3",
@@ -2356,7 +2357,7 @@
     {
       "id": 106,
       "kind": "note",
-      "startSec": 48.528545,
+      "startSec": 46.528545,
       "durationSec": 0.389773,
       "phoneme": "え",
       "pitch": "A#3",
@@ -2378,7 +2379,7 @@
     {
       "id": 107,
       "kind": "note",
-      "startSec": 49.297864,
+      "startSec": 47.297864,
       "durationSec": 0.05,
       "phoneme": "な",
       "pitch": "A#3",
@@ -2400,7 +2401,7 @@
     {
       "id": 108,
       "kind": "note",
-      "startSec": 49.358091,
+      "startSec": 47.358091,
       "durationSec": 0.110222,
       "phoneme": "く",
       "pitch": "C4",
@@ -2422,7 +2423,7 @@
     {
       "id": 109,
       "kind": "note",
-      "startSec": 49.468318,
+      "startSec": 47.468318,
       "durationSec": 0.060227,
       "phoneme": "て",
       "pitch": "B3",
@@ -2444,7 +2445,7 @@
     {
       "id": 110,
       "kind": "note",
-      "startSec": 49.528546,
+      "startSec": 47.528546,
       "durationSec": 0.109085,
       "phoneme": "な",
       "pitch": "A#3",
@@ -2466,7 +2467,7 @@
     {
       "id": 111,
       "kind": "note",
-      "startSec": 49.637637,
+      "startSec": 47.637637,
       "durationSec": 0.1,
       "phoneme": "げ",
       "pitch": "B3",
@@ -2488,7 +2489,7 @@
     {
       "id": 112,
       "kind": "note",
-      "startSec": 49.858091,
+      "startSec": 47.858091,
       "durationSec": 0.12954,
       "phoneme": "か",
       "pitch": "D4",
@@ -2510,7 +2511,7 @@
     {
       "id": 113,
       "kind": "note",
-      "startSec": 49.987636,
+      "startSec": 47.987636,
       "durationSec": 0.170455,
       "phoneme": "け",
       "pitch": "D#4",
@@ -2532,7 +2533,7 @@
     {
       "id": 114,
       "kind": "note",
-      "startSec": 50.197864,
+      "startSec": 48.197864,
       "durationSec": 0.120449,
       "phoneme": "ら",
       "pitch": "D4",
@@ -2554,7 +2555,7 @@
     {
       "id": 115,
       "kind": "note",
-      "startSec": 50.318318,
+      "startSec": 48.318318,
       "durationSec": 0.060222,
       "phoneme": "れ",
       "pitch": "C#4",
@@ -2576,7 +2577,7 @@
     {
       "id": 116,
       "kind": "note",
-      "startSec": 50.378545,
+      "startSec": 48.378545,
       "durationSec": 0.110227,
       "phoneme": "て",
       "pitch": "C4",
@@ -2598,7 +2599,7 @@
     {
       "id": 117,
       "kind": "note",
-      "startSec": 50.528545,
+      "startSec": 48.528545,
       "durationSec": 0.529545,
       "phoneme": "く",
       "pitch": "A#3",
@@ -2620,7 +2621,7 @@
     {
       "id": 118,
       "kind": "note",
-      "startSec": 51.318318,
+      "startSec": 49.318318,
       "durationSec": 0.049994,
       "phoneme": "こ",
       "pitch": "G3",
@@ -2642,7 +2643,7 @@
     {
       "id": 119,
       "kind": "note",
-      "startSec": 51.368318,
+      "startSec": 49.368318,
       "durationSec": 0.060227,
       "phoneme": "と",
       "pitch": "G#3",
@@ -2664,7 +2665,7 @@
     {
       "id": 120,
       "kind": "note",
-      "startSec": 51.447864,
+      "startSec": 49.447864,
       "durationSec": 0.1,
       "phoneme": "の",
       "pitch": "A#3",
@@ -2686,7 +2687,7 @@
     {
       "id": 121,
       "kind": "note",
-      "startSec": 51.568318,
+      "startSec": 49.568318,
       "durationSec": 0.060227,
       "phoneme": "は",
       "pitch": "C4",
@@ -2708,7 +2709,7 @@
     {
       "id": 122,
       "kind": "note",
-      "startSec": 51.737637,
+      "startSec": 49.737637,
       "durationSec": 0.1,
       "phoneme": "ー",
       "pitch": "D4",
@@ -2730,7 +2731,7 @@
     {
       "id": 123,
       "kind": "note",
-      "startSec": 51.918318,
+      "startSec": 49.918318,
       "durationSec": 0.45,
       "phoneme": "わ",
       "pitch": "F4",
@@ -2752,7 +2753,7 @@
     {
       "id": 124,
       "kind": "note",
-      "startSec": 52.747864,
+      "startSec": 50.747864,
       "durationSec": 0.1,
       "phoneme": "と",
       "pitch": "A#3",
@@ -2774,7 +2775,7 @@
     {
       "id": 125,
       "kind": "note",
-      "startSec": 52.847863,
+      "startSec": 50.847863,
       "durationSec": 0.05,
       "phoneme": "げ",
       "pitch": "B3",
@@ -2796,7 +2797,7 @@
     {
       "id": 126,
       "kind": "note",
-      "startSec": 52.897864,
+      "startSec": 50.897864,
       "durationSec": 0.120449,
       "phoneme": "お",
       "pitch": "C4",
@@ -2818,7 +2819,7 @@
     {
       "id": 127,
       "kind": "note",
-      "startSec": 53.018318,
+      "startSec": 51.018318,
       "durationSec": 0.060222,
       "phoneme": "お",
       "pitch": "C#4",
@@ -2840,7 +2841,7 @@
     {
       "id": 128,
       "kind": "note",
-      "startSec": 53.078545,
+      "startSec": 51.078545,
       "durationSec": 0.089773,
       "phoneme": "び",
       "pitch": "D4",
@@ -2862,7 +2863,7 @@
     {
       "id": 129,
       "kind": "note",
-      "startSec": 53.208091,
+      "startSec": 51.208091,
       "durationSec": 0.05,
       "phoneme": "は",
       "pitch": "E4",
@@ -2884,7 +2885,7 @@
     {
       "id": 130,
       "kind": "note",
-      "startSec": 53.258091,
+      "startSec": 51.258091,
       "durationSec": 0.229545,
       "phoneme": "じ",
       "pitch": "F4",
@@ -2906,7 +2907,7 @@
     {
       "id": 131,
       "kind": "note",
-      "startSec": 53.558091,
+      "startSec": 51.558091,
       "durationSec": 0.289773,
       "phoneme": "め",
       "pitch": "D4",
@@ -2928,7 +2929,7 @@
     {
       "id": 132,
       "kind": "note",
-      "startSec": 53.887636,
+      "startSec": 51.887636,
       "durationSec": 0.060227,
       "phoneme": "た",
       "pitch": "C4",
@@ -2950,7 +2951,7 @@
     {
       "id": 133,
       "kind": "note",
-      "startSec": 53.968318,
+      "startSec": 51.968318,
       "durationSec": 0.05,
       "phoneme": "ゆ",
       "pitch": "A#3",
@@ -2972,7 +2973,7 @@
     {
       "id": 134,
       "kind": "note",
-      "startSec": 54.037636,
+      "startSec": 52.037636,
       "durationSec": 0.1,
       "phoneme": "る",
       "pitch": "C4",
@@ -2994,7 +2995,7 @@
     {
       "id": 135,
       "kind": "note",
-      "startSec": 54.137637,
+      "startSec": 52.137637,
       "durationSec": 0.070449,
       "phoneme": "せ",
       "pitch": "B3",
@@ -3016,7 +3017,7 @@
     {
       "id": 136,
       "kind": "note",
-      "startSec": 54.208091,
+      "startSec": 52.208091,
       "durationSec": 0.210227,
       "phoneme": "な",
       "pitch": "A#3",
@@ -3038,7 +3039,7 @@
     {
       "id": 137,
       "kind": "note",
-      "startSec": 54.537636,
+      "startSec": 52.537636,
       "durationSec": 0.170455,
       "phoneme": "い",
       "pitch": "A#3",
@@ -3060,7 +3061,7 @@
     {
       "id": 138,
       "kind": "note",
-      "startSec": 54.747864,
+      "startSec": 52.747864,
       "durationSec": 0.139773,
       "phoneme": "し",
       "pitch": "C4",
@@ -3082,7 +3083,7 @@
     {
       "id": 139,
       "kind": "note",
-      "startSec": 54.897864,
+      "startSec": 52.897864,
       "durationSec": 0.05,
       "phoneme": "い",
       "pitch": "A3",
@@ -3104,7 +3105,7 @@
     {
       "id": 140,
       "kind": "note",
-      "startSec": 55.068318,
+      "startSec": 53.068318,
       "durationSec": 0.119318,
       "phoneme": "に",
       "pitch": "A#3",
@@ -3126,7 +3127,7 @@
     {
       "id": 141,
       "kind": "note",
-      "startSec": 55.187637,
+      "startSec": 53.187637,
       "durationSec": 0.320455,
       "phoneme": "ま",
       "pitch": "A3",
@@ -3148,7 +3149,7 @@
     {
       "id": 142,
       "kind": "note",
-      "startSec": 55.547863,
+      "startSec": 53.547863,
       "durationSec": 0.75,
       "phoneme": "み",
       "pitch": "A#3",
@@ -3170,7 +3171,7 @@
     {
       "id": 143,
       "kind": "note",
-      "startSec": 56.297863,
+      "startSec": 54.297863,
       "durationSec": 0.079545,
       "phoneme": "れ",
       "pitch": "A3",
@@ -3192,7 +3193,7 @@
     {
       "id": 144,
       "kind": "note",
-      "startSec": 56.528545,
+      "startSec": 54.528545,
       "durationSec": 0.079545,
       "phoneme": "た",
       "pitch": "A#3",
@@ -3214,7 +3215,7 @@
     {
       "id": 145,
       "kind": "note",
-      "startSec": 56.728546,
+      "startSec": 54.728546,
       "durationSec": 0.089773,
       "phoneme": "そ",
       "pitch": "F4",
@@ -3236,7 +3237,7 @@
     {
       "id": 146,
       "kind": "note",
-      "startSec": 56.858091,
+      "startSec": 54.858091,
       "durationSec": 0.129545,
       "phoneme": "ー",
       "pitch": "D#4",
@@ -3258,7 +3259,7 @@
     {
       "id": 147,
       "kind": "note",
-      "startSec": 57.058091,
+      "startSec": 55.058091,
       "durationSec": 0.1,
       "phoneme": "の",
       "pitch": "D4",
@@ -3280,7 +3281,7 @@
     {
       "id": 148,
       "kind": "note",
-      "startSec": 57.158091,
+      "startSec": 55.158091,
       "durationSec": 0.049994,
       "phoneme": "か",
       "pitch": "C#4",
@@ -3302,7 +3303,7 @@
     {
       "id": 149,
       "kind": "note",
-      "startSec": 57.208091,
+      "startSec": 55.208091,
       "durationSec": 0.079545,
       "phoneme": "ん",
       "pitch": "C4",
@@ -3324,7 +3325,7 @@
     {
       "id": 150,
       "kind": "note",
-      "startSec": 57.287637,
+      "startSec": 55.287637,
       "durationSec": 0.049994,
       "phoneme": "じょ",
       "pitch": "B3",
@@ -3346,7 +3347,7 @@
     {
       "id": 151,
       "kind": "note",
-      "startSec": 57.337636,
+      "startSec": 55.337636,
       "durationSec": 0.4,
       "phoneme": "う",
       "pitch": "A#3",
@@ -3368,7 +3369,7 @@
     {
       "id": 152,
       "kind": "note",
-      "startSec": 57.858091,
+      "startSec": 55.858091,
       "durationSec": 0.110227,
       "phoneme": "も",
       "pitch": "A#3",
@@ -3390,7 +3391,7 @@
     {
       "id": 153,
       "kind": "note",
-      "startSec": 58.028545,
+      "startSec": 56.028545,
       "durationSec": 0.089773,
       "phoneme": "ひ",
       "pitch": "D#4",
@@ -3412,7 +3413,7 @@
     {
       "id": 154,
       "kind": "note",
-      "startSec": 58.197864,
+      "startSec": 56.197864,
       "durationSec": 0.139767,
       "phoneme": "と",
       "pitch": "D#4",
@@ -3434,7 +3435,7 @@
     {
       "id": 155,
       "kind": "note",
-      "startSec": 58.337637,
+      "startSec": 56.337637,
       "durationSec": 0.139773,
       "phoneme": "ひ",
       "pitch": "D4",
@@ -3456,7 +3457,7 @@
     {
       "id": 156,
       "kind": "note",
-      "startSec": 58.478545,
+      "startSec": 56.478545,
       "durationSec": 0.05,
       "phoneme": "と",
       "pitch": "C#4",
@@ -3478,7 +3479,7 @@
     {
       "id": 157,
       "kind": "note",
-      "startSec": 58.528546,
+      "startSec": 56.528546,
       "durationSec": 0.120454,
       "phoneme": "り",
       "pitch": "C4",
@@ -3500,7 +3501,7 @@
     {
       "id": 158,
       "kind": "note",
-      "startSec": 58.697863,
+      "startSec": 56.697863,
       "durationSec": 0.110227,
       "phoneme": "の",
       "pitch": "A#3",
@@ -3522,7 +3523,7 @@
     {
       "id": 159,
       "kind": "note",
-      "startSec": 58.858091,
+      "startSec": 56.858091,
       "durationSec": 0.129545,
       "phoneme": "こ",
       "pitch": "C4",
@@ -3544,7 +3545,7 @@
     {
       "id": 160,
       "kind": "note",
-      "startSec": 59.028545,
+      "startSec": 57.028545,
       "durationSec": 0.159091,
       "phoneme": "ど",
       "pitch": "C#4",
@@ -3566,7 +3567,7 @@
     {
       "id": 161,
       "kind": "note",
-      "startSec": 59.187636,
+      "startSec": 57.187636,
       "durationSec": 0.370455,
       "phoneme": "く",
       "pitch": "D4",
@@ -3588,7 +3589,7 @@
     {
       "id": 162,
       "kind": "note",
-      "startSec": 59.687637,
+      "startSec": 57.687637,
       "durationSec": 0.060227,
       "phoneme": "に",
       "pitch": "D#4",
@@ -3610,7 +3611,7 @@
     {
       "id": 163,
       "kind": "note",
-      "startSec": 59.768318,
+      "startSec": 57.768318,
       "durationSec": 0.15,
       "phoneme": "い",
       "pitch": "F4",
@@ -3632,7 +3633,7 @@
     {
       "id": 164,
       "kind": "note",
-      "startSec": 60.147864,
+      "startSec": 58.147864,
       "durationSec": 0.2,
       "phoneme": "ち",
       "pitch": "G4",
@@ -3654,7 +3655,7 @@
     {
       "id": 165,
       "kind": "note",
-      "startSec": 60.397864,
+      "startSec": 58.397864,
       "durationSec": 0.249994,
       "phoneme": "た",
       "pitch": "D4",
@@ -3676,7 +3677,7 @@
     {
       "id": 166,
       "kind": "note",
-      "startSec": 60.647863,
+      "startSec": 58.647863,
       "durationSec": 0.060222,
       "phoneme": "せ",
       "pitch": "C#4",
@@ -3698,7 +3699,7 @@
     {
       "id": 167,
       "kind": "note",
-      "startSec": 60.708091,
+      "startSec": 58.708091,
       "durationSec": 0.110227,
       "phoneme": "りゃ",
       "pitch": "C4",
@@ -3720,7 +3721,7 @@
     {
       "id": 168,
       "kind": "note",
-      "startSec": 60.818318,
+      "startSec": 58.818318,
       "durationSec": 0.05,
       "phoneme": "きゅ",
       "pitch": "C#4",
@@ -3742,7 +3743,7 @@
     {
       "id": 169,
       "kind": "note",
-      "startSec": 60.868318,
+      "startSec": 58.868318,
       "durationSec": 0.120454,
       "phoneme": "う",
       "pitch": "D4",
@@ -3764,7 +3765,7 @@
     {
       "id": 170,
       "kind": "note",
-      "startSec": 61.018318,
+      "startSec": 59.018318,
       "durationSec": 0.099994,
       "phoneme": "ー",
       "pitch": "C4",
@@ -3786,7 +3787,7 @@
     {
       "id": 171,
       "kind": "note",
-      "startSec": 61.118318,
+      "startSec": 59.118318,
       "durationSec": 0.060222,
       "phoneme": "さ",
       "pitch": "B3",
@@ -3808,7 +3809,7 @@
     {
       "id": 172,
       "kind": "note",
-      "startSec": 61.178545,
+      "startSec": 59.178545,
       "durationSec": 0.35,
       "phoneme": "い",
       "pitch": "A#3",
@@ -3830,7 +3831,7 @@
     {
       "id": 173,
       "kind": "note",
-      "startSec": 63.037636,
+      "startSec": 61.037636,
       "durationSec": 0.110227,
       "phoneme": "に",
       "pitch": "G3",
@@ -3852,7 +3853,7 @@
     {
       "id": 174,
       "kind": "note",
-      "startSec": 63.228545,
+      "startSec": 61.228545,
       "durationSec": 0.05,
       "phoneme": "な",
       "pitch": "D#3",
@@ -3874,7 +3875,7 @@
     {
       "id": 175,
       "kind": "note",
-      "startSec": 63.358091,
+      "startSec": 61.358091,
       "durationSec": 0.05,
       "phoneme": "り",
       "pitch": "A3",
@@ -3896,7 +3897,7 @@
     {
       "id": 176,
       "kind": "note",
-      "startSec": 63.458091,
+      "startSec": 61.458091,
       "durationSec": 0.160227,
       "phoneme": "え",
       "pitch": "A#3",
@@ -3918,7 +3919,7 @@
     {
       "id": 177,
       "kind": "note",
-      "startSec": 63.708091,
+      "startSec": 61.708091,
       "durationSec": 0.089773,
       "phoneme": "る",
       "pitch": "C4",
@@ -3940,7 +3941,7 @@
     {
       "id": 178,
       "kind": "note",
-      "startSec": 63.858091,
+      "startSec": 61.858091,
       "durationSec": 0.220455,
       "phoneme": "の",
       "pitch": "C#4",
@@ -3962,7 +3963,7 @@
     {
       "id": 179,
       "kind": "note",
-      "startSec": 64.128545,
+      "startSec": 62.128545,
       "durationSec": 0.060227,
       "phoneme": "お",
       "pitch": "D4",
@@ -3984,7 +3985,7 @@
     {
       "id": 180,
       "kind": "note",
-      "startSec": 64.218318,
+      "startSec": 62.218318,
       "durationSec": 0.089773,
       "phoneme": "い",
       "pitch": "C4",
@@ -4006,7 +4007,7 @@
     {
       "id": 181,
       "kind": "note",
-      "startSec": 64.378546,
+      "startSec": 62.378546,
       "durationSec": 0.079545,
       "phoneme": "ど",
       "pitch": "A#3",
@@ -4028,7 +4029,7 @@
     {
       "id": 182,
       "kind": "note",
-      "startSec": 64.528546,
+      "startSec": 62.528546,
       "durationSec": 0.15,
       "phoneme": "う",
       "pitch": "C4",
@@ -4050,7 +4051,7 @@
     {
       "id": 183,
       "kind": "note",
-      "startSec": 64.718318,
+      "startSec": 62.718318,
       "durationSec": 0.160227,
       "phoneme": "し",
       "pitch": "D4",
@@ -4072,7 +4073,7 @@
     {
       "id": 184,
       "kind": "note",
-      "startSec": 65.197864,
+      "startSec": 63.197864,
       "durationSec": 0.160227,
       "phoneme": "た",
       "pitch": "D4",
@@ -4094,7 +4095,7 @@
     {
       "id": 185,
       "kind": "note",
-      "startSec": 65.358091,
+      "startSec": 63.358091,
       "durationSec": 0.149995,
       "phoneme": "ふ",
       "pitch": "D#4",
@@ -4116,7 +4117,7 @@
     {
       "id": 186,
       "kind": "note",
-      "startSec": 65.508091,
+      "startSec": 63.508091,
       "durationSec": 0.320455,
       "phoneme": "み",
       "pitch": "D4",
@@ -4138,7 +4139,7 @@
     {
       "id": 187,
       "kind": "note",
-      "startSec": 65.828545,
+      "startSec": 63.828545,
       "durationSec": 0.059091,
       "phoneme": "だ",
       "pitch": "C#4",
@@ -4160,7 +4161,7 @@
     {
       "id": 188,
       "kind": "note",
-      "startSec": 65.887636,
+      "startSec": 63.887636,
       "durationSec": 0.089773,
       "phoneme": "せ",
       "pitch": "C4",
@@ -4182,7 +4183,7 @@
     {
       "id": 189,
       "kind": "note",
-      "startSec": 66.008091,
+      "startSec": 64.008091,
       "durationSec": 0.310227,
       "phoneme": "よ",
       "pitch": "A#3",
@@ -4204,7 +4205,7 @@
     {
       "id": 190,
       "kind": "note",
-      "startSec": 66.468318,
+      "startSec": 64.468318,
       "durationSec": 0.110227,
       "phoneme": "と",
       "pitch": "C4",
@@ -4226,7 +4227,7 @@
     {
       "id": 191,
       "kind": "note",
-      "startSec": 66.597864,
+      "startSec": 64.597864,
       "durationSec": 0.049994,
       "phoneme": "め",
       "pitch": "D4",
@@ -4248,7 +4249,7 @@
     {
       "id": 192,
       "kind": "note",
-      "startSec": 66.647863,
+      "startSec": 64.647863,
       "durationSec": 0.05,
       "phoneme": "る",
       "pitch": "D#4",
@@ -4270,7 +4271,7 @@
     {
       "id": 193,
       "kind": "note",
-      "startSec": 66.718318,
+      "startSec": 64.718318,
       "durationSec": 0.070455,
       "phoneme": "ん",
       "pitch": "F4",
@@ -4292,7 +4293,7 @@
     {
       "id": 194,
       "kind": "note",
-      "startSec": 66.858091,
+      "startSec": 64.858091,
       "durationSec": 0.289773,
       "phoneme": "ー",
       "pitch": "D4",
@@ -4314,7 +4315,7 @@
     {
       "id": 195,
       "kind": "note",
-      "startSec": 67.187637,
+      "startSec": 65.187637,
       "durationSec": 0.079545,
       "phoneme": "だ",
       "pitch": "C4",
@@ -4336,7 +4337,7 @@
     {
       "id": 196,
       "kind": "note",
-      "startSec": 67.868318,
+      "startSec": 65.868318,
       "durationSec": 0.110227,
       "phoneme": "ろ",
       "pitch": "A#3",
@@ -4358,7 +4359,7 @@
     {
       "id": 197,
       "kind": "note",
-      "startSec": 68.037636,
+      "startSec": 66.037636,
       "durationSec": 0.060222,
       "phoneme": "ま",
       "pitch": "B3",
@@ -4380,7 +4381,7 @@
     {
       "id": 198,
       "kind": "note",
-      "startSec": 68.097864,
+      "startSec": 66.097864,
       "durationSec": 0.170455,
       "phoneme": "も",
       "pitch": "C4",
@@ -4402,7 +4403,7 @@
     {
       "id": 199,
       "kind": "note",
-      "startSec": 68.268318,
+      "startSec": 66.268318,
       "durationSec": 0.05,
       "phoneme": "る",
       "pitch": "B3",
@@ -4424,7 +4425,7 @@
     {
       "id": 200,
       "kind": "note",
-      "startSec": 68.528545,
+      "startSec": 66.528545,
       "durationSec": 0.120454,
       "phoneme": "ん",
       "pitch": "A#3",
@@ -4446,7 +4447,7 @@
     {
       "id": 201,
       "kind": "note",
-      "startSec": 68.697864,
+      "startSec": 66.697864,
       "durationSec": 0.060221,
       "phoneme": "だ",
       "pitch": "B3",
@@ -4468,7 +4469,7 @@
     {
       "id": 202,
       "kind": "note",
-      "startSec": 68.758091,
+      "startSec": 66.758091,
       "durationSec": 0.149995,
       "phoneme": "ろ",
       "pitch": "C4",
@@ -4490,7 +4491,7 @@
     {
       "id": 203,
       "kind": "note",
-      "startSec": 68.908091,
+      "startSec": 66.908091,
       "durationSec": 0.089773,
       "phoneme": "く",
       "pitch": "B3",
@@ -4512,7 +4513,7 @@
     {
       "id": 204,
       "kind": "note",
-      "startSec": 69.208091,
+      "startSec": 67.208091,
       "durationSec": 0.089773,
       "phoneme": "ち",
       "pitch": "A#3",
@@ -4534,7 +4535,7 @@
     {
       "id": 205,
       "kind": "note",
-      "startSec": 69.378545,
+      "startSec": 67.378545,
       "durationSec": 0.110227,
       "phoneme": "さ",
       "pitch": "C4",
@@ -4556,7 +4557,7 @@
     {
       "id": 206,
       "kind": "note",
-      "startSec": 69.518318,
+      "startSec": 67.518318,
       "durationSec": 0.110227,
       "phoneme": "き",
       "pitch": "D4",
@@ -4578,7 +4579,7 @@
     {
       "id": 207,
       "kind": "note",
-      "startSec": 69.708091,
+      "startSec": 67.708091,
       "durationSec": 0.110227,
       "phoneme": "だ",
       "pitch": "D#4",
@@ -4600,7 +4601,7 @@
     {
       "id": 208,
       "kind": "note",
-      "startSec": 69.858091,
+      "startSec": 67.858091,
       "durationSec": 0.110227,
       "phoneme": "け",
       "pitch": "F4",
@@ -4622,7 +4623,7 @@
     {
       "id": 209,
       "kind": "note",
-      "startSec": 70.168318,
+      "startSec": 68.168318,
       "durationSec": 0.210227,
       "phoneme": "の",
       "pitch": "F#4",
@@ -4644,7 +4645,7 @@
     {
       "id": 210,
       "kind": "note",
-      "startSec": 70.378546,
+      "startSec": 68.378546,
       "durationSec": 0.079545,
       "phoneme": "せ",
       "pitch": "G4",
@@ -4666,7 +4667,7 @@
     {
       "id": 211,
       "kind": "note",
-      "startSec": 70.468318,
+      "startSec": 68.468318,
       "durationSec": 0.05,
       "phoneme": "い",
       "pitch": "F4",
@@ -4688,7 +4689,7 @@
     {
       "id": 212,
       "kind": "note",
-      "startSec": 70.537636,
+      "startSec": 68.537636,
       "durationSec": 0.329546,
       "phoneme": "ぎ",
       "pitch": "D3",
@@ -4710,7 +4711,7 @@
     {
       "id": 213,
       "kind": "note",
-      "startSec": 70.868318,
+      "startSec": 68.868318,
       "durationSec": 0.17954,
       "phoneme": "わ",
       "pitch": "B2",
@@ -4732,7 +4733,7 @@
     {
       "id": 214,
       "kind": "note",
-      "startSec": 71.047864,
+      "startSec": 69.047864,
       "durationSec": 0.079545,
       "phoneme": "ど",
       "pitch": "D3",
@@ -4754,7 +4755,7 @@
     {
       "id": 215,
       "kind": "note",
-      "startSec": 71.318318,
+      "startSec": 69.318318,
       "durationSec": 0.060227,
       "phoneme": "こ",
       "pitch": "F#3",
@@ -4776,7 +4777,7 @@
     {
       "id": 216,
       "kind": "note",
-      "startSec": 72.068318,
+      "startSec": 70.068318,
       "durationSec": 0.05,
       "phoneme": "え",
       "pitch": "B3",
@@ -4798,7 +4799,7 @@
     {
       "id": 217,
       "kind": "note",
-      "startSec": 72.147864,
+      "startSec": 70.147864,
       "durationSec": 0.160227,
       "phoneme": "う",
       "pitch": "D4",
@@ -4820,7 +4821,7 @@
     {
       "id": 218,
       "kind": "note",
-      "startSec": 72.397864,
+      "startSec": 70.397864,
       "durationSec": 0.229545,
       "phoneme": "ー",
       "pitch": "G4",
@@ -4842,7 +4843,7 @@
     {
       "id": 219,
       "kind": "note",
-      "startSec": 72.818318,
+      "startSec": 70.818318,
       "durationSec": 0.129545,
       "phoneme": "わ",
       "pitch": "D3",
@@ -4864,7 +4865,7 @@
     {
       "id": 220,
       "kind": "note",
-      "startSec": 73.047864,
+      "startSec": 71.047864,
       "durationSec": 0.210227,
       "phoneme": "べ",
       "pitch": "D3",
@@ -4886,7 +4887,7 @@
     {
       "id": 221,
       "kind": "note",
-      "startSec": 74.368318,
+      "startSec": 72.368318,
       "durationSec": 0.110227,
       "phoneme": "の",
       "pitch": "G3",
@@ -4908,7 +4909,7 @@
     {
       "id": 222,
       "kind": "note",
-      "startSec": 74.518318,
+      "startSec": 72.518318,
       "durationSec": 0.079545,
       "phoneme": "きょ",
       "pitch": "G4",
@@ -4930,7 +4931,7 @@
     {
       "id": 223,
       "kind": "note",
-      "startSec": 74.818318,
+      "startSec": 72.818318,
       "durationSec": 0.060227,
       "phoneme": "う",
       "pitch": "C3",
@@ -4952,7 +4953,7 @@
     {
       "id": 224,
       "kind": "note",
-      "startSec": 75.037636,
+      "startSec": 73.037636,
       "durationSec": 0.1,
       "phoneme": "じ",
       "pitch": "C3",
@@ -4974,7 +4975,7 @@
     {
       "id": 225,
       "kind": "note",
-      "startSec": 75.137637,
+      "startSec": 73.137637,
       "durationSec": 0.060227,
       "phoneme": "ば",
       "pitch": "B2",
@@ -4996,7 +4997,7 @@
     {
       "id": 226,
       "kind": "note",
-      "startSec": 75.578545,
+      "startSec": 73.578545,
       "durationSec": 0.210227,
       "phoneme": "い",
       "pitch": "G3",
@@ -5018,7 +5019,7 @@
     {
       "id": 227,
       "kind": "note",
-      "startSec": 75.878545,
+      "startSec": 73.878545,
       "durationSec": 0.089773,
       "phoneme": "す",
       "pitch": "G4",
@@ -5040,7 +5041,7 @@
     {
       "id": 228,
       "kind": "note",
-      "startSec": 76.047864,
+      "startSec": 74.047864,
       "durationSec": 0.260227,
       "phoneme": "た",
       "pitch": "A4",
@@ -5062,7 +5063,7 @@
     {
       "id": 229,
       "kind": "note",
-      "startSec": 76.387636,
+      "startSec": 74.387636,
       "durationSec": 0.089773,
       "phoneme": "ん",
       "pitch": "G4",
@@ -5084,7 +5085,7 @@
     {
       "id": 230,
       "kind": "note",
-      "startSec": 76.868318,
+      "startSec": 74.868318,
       "durationSec": 0.45,
       "phoneme": "だ",
       "pitch": "G4",
@@ -5106,7 +5107,7 @@
     {
       "id": 231,
       "kind": "note",
-      "startSec": 77.368318,
+      "startSec": 75.368318,
       "durationSec": 0.05,
       "phoneme": "ー",
       "pitch": "F#4",
@@ -5128,7 +5129,7 @@
     {
       "id": 232,
       "kind": "note",
-      "startSec": 77.418318,
+      "startSec": 75.418318,
       "durationSec": 0.079545,
       "phoneme": "み",
       "pitch": "G4",
@@ -5150,7 +5151,7 @@
     {
       "id": 233,
       "kind": "note",
-      "startSec": 78.708091,
+      "startSec": 76.708091,
       "durationSec": 0.120454,
       "phoneme": "て",
       "pitch": "E4",
@@ -5172,7 +5173,7 @@
     {
       "id": 234,
       "kind": "note",
-      "startSec": 78.887637,
+      "startSec": 76.887637,
       "durationSec": 0.210221,
       "phoneme": "み",
       "pitch": "G4",
@@ -5194,7 +5195,7 @@
     {
       "id": 235,
       "kind": "note",
-      "startSec": 79.097863,
+      "startSec": 77.097863,
       "durationSec": 0.089773,
       "phoneme": "ぬ",
       "pitch": "G#4",
@@ -5216,7 +5217,7 @@
     {
       "id": 236,
       "kind": "note",
-      "startSec": 79.187637,
+      "startSec": 77.187637,
       "durationSec": 0.229545,
       "phoneme": "ふ",
       "pitch": "A4",
@@ -5238,7 +5239,7 @@
     {
       "id": 237,
       "kind": "note",
-      "startSec": 79.447864,
+      "startSec": 77.447864,
       "durationSec": 0.070449,
       "phoneme": "り",
       "pitch": "G4",
@@ -5260,7 +5261,7 @@
     {
       "id": 238,
       "kind": "note",
-      "startSec": 79.518318,
+      "startSec": 77.518318,
       "durationSec": 0.049994,
       "phoneme": "き",
       "pitch": "F#4",
@@ -5282,7 +5283,7 @@
     {
       "id": 239,
       "kind": "note",
-      "startSec": 79.568318,
+      "startSec": 77.568318,
       "durationSec": 0.060227,
       "phoneme": "み",
       "pitch": "F4",
@@ -5304,7 +5305,7 @@
     {
       "id": 240,
       "kind": "note",
-      "startSec": 79.878545,
+      "startSec": 77.878545,
       "durationSec": 0.259085,
       "phoneme": "お",
       "pitch": "A2",
@@ -5326,7 +5327,7 @@
     {
       "id": 241,
       "kind": "note",
-      "startSec": 80.137636,
+      "startSec": 78.137636,
       "durationSec": 0.05,
       "phoneme": "な",
       "pitch": "A#2",
@@ -5348,7 +5349,7 @@
     {
       "id": 242,
       "kind": "note",
-      "startSec": 80.897863,
+      "startSec": 78.897863,
       "durationSec": 0.070455,
       "phoneme": "ー",
       "pitch": "E4",
@@ -5370,7 +5371,7 @@
     {
       "id": 243,
       "kind": "note",
-      "startSec": 81.068318,
+      "startSec": 79.068318,
       "durationSec": 0.229545,
       "phoneme": "ぶ",
       "pitch": "A3",
@@ -5392,7 +5393,7 @@
     {
       "id": 244,
       "kind": "note",
-      "startSec": 81.397864,
+      "startSec": 79.397864,
       "durationSec": 0.060227,
       "phoneme": "る",
       "pitch": "E4",
@@ -5414,7 +5415,7 @@
     {
       "id": 245,
       "kind": "note",
-      "startSec": 81.547864,
+      "startSec": 79.547864,
       "durationSec": 0.079545,
       "phoneme": "ほ",
       "pitch": "G4",
@@ -5436,7 +5437,7 @@
     {
       "id": 246,
       "kind": "note",
-      "startSec": 81.908091,
+      "startSec": 79.908091,
       "durationSec": 0.05,
       "phoneme": "の",
       "pitch": "G4",
@@ -5458,7 +5459,7 @@
     {
       "id": 247,
       "kind": "note",
-      "startSec": 81.978545,
+      "startSec": 79.978545,
       "durationSec": 0.139773,
       "phoneme": "お",
       "pitch": "A4",
@@ -5480,7 +5481,7 @@
     {
       "id": 248,
       "kind": "note",
-      "startSec": 82.147864,
+      "startSec": 80.147864,
       "durationSec": 0.220455,
       "phoneme": "お",
       "pitch": "G4",
@@ -5502,7 +5503,7 @@
     {
       "id": 249,
       "kind": "note",
-      "startSec": 82.518318,
+      "startSec": 80.518318,
       "durationSec": 0.049994,
       "phoneme": "も",
       "pitch": "C#3",
@@ -5524,7 +5525,7 @@
     {
       "id": 250,
       "kind": "note",
-      "startSec": 82.568318,
+      "startSec": 80.568318,
       "durationSec": 0.05,
       "phoneme": "け",
       "pitch": "C3",
@@ -5546,7 +5547,7 @@
     {
       "id": 251,
       "kind": "note",
-      "startSec": 82.637637,
+      "startSec": 80.637637,
       "durationSec": 0.179546,
       "phoneme": "し",
       "pitch": "D3",
@@ -5568,7 +5569,7 @@
     {
       "id": 252,
       "kind": "note",
-      "startSec": 82.818318,
+      "startSec": 80.818318,
       "durationSec": 0.049994,
       "phoneme": "さ",
       "pitch": "C#3",
@@ -5590,7 +5591,7 @@
     {
       "id": 253,
       "kind": "note",
-      "startSec": 82.868318,
+      "startSec": 80.868318,
       "durationSec": 0.110227,
       "phoneme": "る",
       "pitch": "C3",
@@ -5612,7 +5613,7 @@
     {
       "id": 254,
       "kind": "note",
-      "startSec": 83.037636,
+      "startSec": 81.037636,
       "durationSec": 0.149995,
       "phoneme": "ゆ",
       "pitch": "B2",
@@ -5634,7 +5635,7 @@
     {
       "id": 255,
       "kind": "note",
-      "startSec": 83.187636,
+      "startSec": 81.187636,
       "durationSec": 0.129545,
       "phoneme": "う",
       "pitch": "C3",
@@ -5656,7 +5657,7 @@
     {
       "id": 256,
       "kind": "note",
-      "startSec": 83.528545,
+      "startSec": 81.528545,
       "durationSec": 0.079545,
       "phoneme": "き",
       "pitch": "A4",
@@ -5678,7 +5679,7 @@
     {
       "id": 257,
       "kind": "note",
-      "startSec": 83.708091,
+      "startSec": 81.708091,
       "durationSec": 0.110222,
       "phoneme": "お",
       "pitch": "G4",
@@ -5700,7 +5701,7 @@
     {
       "id": 258,
       "kind": "note",
-      "startSec": 83.818318,
+      "startSec": 81.818318,
       "durationSec": 0.060227,
       "phoneme": "ひ",
       "pitch": "G#4",
@@ -5722,7 +5723,7 @@
     {
       "id": 259,
       "kind": "note",
-      "startSec": 83.878546,
+      "startSec": 81.878546,
       "durationSec": 0.089773,
       "phoneme": "りょ",
       "pitch": "A4",
@@ -5744,7 +5745,7 @@
     {
       "id": 260,
       "kind": "note",
-      "startSec": 84.547864,
+      "startSec": 82.547864,
       "durationSec": 0.060227,
       "phoneme": "く",
       "pitch": "B2",
@@ -5766,7 +5767,7 @@
     {
       "id": 261,
       "kind": "note",
-      "startSec": 84.728545,
+      "startSec": 82.728545,
       "durationSec": 0.089773,
       "phoneme": "の",
       "pitch": "B2",
@@ -5788,7 +5789,7 @@
     {
       "id": 262,
       "kind": "note",
-      "startSec": 85.037637,
+      "startSec": 83.037637,
       "durationSec": 0.110222,
       "phoneme": "きょ",
       "pitch": "G3",
@@ -5810,7 +5811,7 @@
     {
       "id": 263,
       "kind": "note",
-      "startSec": 85.147864,
+      "startSec": 83.147864,
       "durationSec": 0.079545,
       "phoneme": "う",
       "pitch": "G#3",
@@ -5832,7 +5833,7 @@
     {
       "id": 264,
       "kind": "note",
-      "startSec": 85.247863,
+      "startSec": 83.247863,
       "durationSec": 0.070455,
       "phoneme": "ち",
       "pitch": "A4",
@@ -5854,7 +5855,7 @@
     {
       "id": 265,
       "kind": "note",
-      "startSec": 85.378546,
+      "startSec": 83.378546,
       "durationSec": 0.129545,
       "phoneme": "ば",
       "pitch": "B4",
@@ -5876,7 +5877,7 @@
     {
       "id": 266,
       "kind": "note",
-      "startSec": 85.537636,
+      "startSec": 83.537636,
       "durationSec": 0.089773,
       "phoneme": "ー",
       "pitch": "C#5",
@@ -5898,7 +5899,7 @@
     {
       "id": 267,
       "kind": "note",
-      "startSec": 85.628545,
+      "startSec": 83.628545,
       "durationSec": 0.060227,
       "phoneme": "い",
       "pitch": "C#4",
@@ -5920,7 +5921,7 @@
     {
       "id": 268,
       "kind": "note",
-      "startSec": 85.697863,
+      "startSec": 83.697863,
       "durationSec": 0.129545,
       "phoneme": "す",
       "pitch": "D3",
@@ -5942,7 +5943,7 @@
     {
       "id": 269,
       "kind": "note",
-      "startSec": 85.868318,
+      "startSec": 83.868318,
       "durationSec": 0.27954,
       "phoneme": "た",
       "pitch": "B2",
@@ -5964,7 +5965,7 @@
     {
       "id": 270,
       "kind": "note",
-      "startSec": 86.147863,
+      "startSec": 84.147863,
       "durationSec": 0.089773,
       "phoneme": "ん",
       "pitch": "D4",
@@ -5986,7 +5987,7 @@
     {
       "id": 271,
       "kind": "note",
-      "startSec": 86.458091,
+      "startSec": 84.458091,
       "durationSec": 0.05,
       "phoneme": "だ",
       "pitch": "B3",
@@ -6008,7 +6009,7 @@
     {
       "id": 272,
       "kind": "note",
-      "startSec": 86.537637,
+      "startSec": 84.537637,
       "durationSec": 0.120449,
       "phoneme": "ー",
       "pitch": "G3",
@@ -6030,7 +6031,7 @@
     {
       "id": 273,
       "kind": "note",
-      "startSec": 86.658091,
+      "startSec": 84.658091,
       "durationSec": 0.079545,
       "phoneme": "え",
       "pitch": "G#3",
@@ -6052,7 +6053,7 @@
     {
       "id": 274,
       "kind": "note",
-      "startSec": 86.737636,
+      "startSec": 84.737636,
       "durationSec": 0.05,
       "phoneme": "が",
       "pitch": "G3",
@@ -6074,7 +6075,7 @@
     {
       "id": 275,
       "kind": "note",
-      "startSec": 86.818318,
+      "startSec": 84.818318,
       "durationSec": 0.160227,
       "phoneme": "お",
       "pitch": "A2",
@@ -6096,7 +6097,7 @@
     {
       "id": 276,
       "kind": "note",
-      "startSec": 87.258091,
+      "startSec": 85.258091,
       "durationSec": 0.229545,
       "phoneme": "の",
       "pitch": "A2",
@@ -6118,7 +6119,7 @@
     {
       "id": 277,
       "kind": "note",
-      "startSec": 87.547864,
+      "startSec": 85.547864,
       "durationSec": 0.239773,
       "phoneme": "う",
       "pitch": "C3",
@@ -6140,7 +6141,7 @@
     {
       "id": 278,
       "kind": "note",
-      "startSec": 87.868318,
+      "startSec": 85.868318,
       "durationSec": 0.110227,
       "phoneme": "ら",
       "pitch": "C4",
@@ -6162,7 +6163,7 @@
     {
       "id": 279,
       "kind": "note",
-      "startSec": 88.037637,
+      "startSec": 86.037637,
       "durationSec": 0.139773,
       "phoneme": "に",
       "pitch": "B2",
@@ -6184,7 +6185,7 @@
     {
       "id": 280,
       "kind": "note",
-      "startSec": 88.368318,
+      "startSec": 86.368318,
       "durationSec": 0.129545,
       "phoneme": "か",
       "pitch": "A3",
@@ -6206,7 +6207,7 @@
     {
       "id": 281,
       "kind": "note",
-      "startSec": 89.037636,
+      "startSec": 87.037636,
       "durationSec": 0.279545,
       "phoneme": "く",
       "pitch": "A3",
@@ -6228,7 +6229,7 @@
     {
       "id": 282,
       "kind": "note",
-      "startSec": 89.328545,
+      "startSec": 87.328545,
       "durationSec": 0.079545,
       "phoneme": "さ",
       "pitch": "A#4",
@@ -6250,7 +6251,7 @@
     {
       "id": 283,
       "kind": "note",
-      "startSec": 89.868318,
+      "startSec": 87.868318,
       "durationSec": 0.510227,
       "phoneme": "れ",
       "pitch": "G3",
@@ -6272,7 +6273,7 @@
     {
       "id": 284,
       "kind": "note",
-      "startSec": 91.968318,
+      "startSec": 89.968318,
       "durationSec": 0.070455,
       "phoneme": "た",
       "pitch": "D4",
@@ -6294,7 +6295,7 @@
     {
       "id": 285,
       "kind": "note",
-      "startSec": 92.128546,
+      "startSec": 90.128546,
       "durationSec": 0.070455,
       "phoneme": "や",
       "pitch": "E4",
@@ -6316,7 +6317,7 @@
     {
       "id": 286,
       "kind": "note",
-      "startSec": 92.208091,
+      "startSec": 90.208091,
       "durationSec": 0.189773,
       "phoneme": "み",
       "pitch": "G4",
@@ -6338,7 +6339,7 @@
     {
       "id": 287,
       "kind": "note",
-      "startSec": 92.568318,
+      "startSec": 90.568318,
       "durationSec": 0.05,
       "phoneme": "と",
       "pitch": "G4",
@@ -6360,7 +6361,7 @@
     {
       "id": 288,
       "kind": "note",
-      "startSec": 92.647864,
+      "startSec": 90.647864,
       "durationSec": 0.139773,
       "phoneme": "よ",
       "pitch": "A4",
@@ -6382,7 +6383,7 @@
     {
       "id": 289,
       "kind": "note",
-      "startSec": 92.787636,
+      "startSec": 90.787636,
       "durationSec": 0.070449,
       "phoneme": "り",
       "pitch": "G#4",
@@ -6404,7 +6405,7 @@
     {
       "id": 290,
       "kind": "note",
-      "startSec": 92.858091,
+      "startSec": 90.858091,
       "durationSec": 0.279545,
       "phoneme": "ー",
       "pitch": "G4",
@@ -6426,7 +6427,7 @@
     {
       "id": 291,
       "kind": "note",
-      "startSec": 93.237636,
+      "startSec": 91.237636,
       "durationSec": 0.3,
       "phoneme": "そ",
       "pitch": "A3",
@@ -6448,7 +6449,7 @@
     {
       "id": 292,
       "kind": "note",
-      "startSec": 94.108091,
+      "startSec": 92.108091,
       "durationSec": 0.089773,
       "phoneme": "い",
       "pitch": "B2",
@@ -6470,7 +6471,7 @@
     {
       "id": 293,
       "kind": "note",
-      "startSec": 94.287636,
+      "startSec": 92.287636,
       "durationSec": 0.05,
       "phoneme": "た",
       "pitch": "G4",
@@ -6492,7 +6493,7 @@
     {
       "id": 294,
       "kind": "note",
-      "startSec": 94.378546,
+      "startSec": 92.378546,
       "durationSec": 0.1,
       "phoneme": "い",
       "pitch": "F#4",
@@ -6514,7 +6515,7 @@
     {
       "id": 295,
       "kind": "note",
-      "startSec": 94.528546,
+      "startSec": 92.528546,
       "durationSec": 0.1,
       "phoneme": "ん",
       "pitch": "F4",
@@ -6536,7 +6537,7 @@
     {
       "id": 296,
       "kind": "note",
-      "startSec": 94.708091,
+      "startSec": 92.708091,
       "durationSec": 0.079545,
       "phoneme": "だ",
       "pitch": "E4",
@@ -6558,7 +6559,7 @@
     {
       "id": 297,
       "kind": "note",
-      "startSec": 94.887636,
+      "startSec": 92.887636,
       "durationSec": 0.210227,
       "phoneme": "だ",
       "pitch": "G3",
@@ -6580,7 +6581,7 @@
     {
       "id": 298,
       "kind": "note",
-      "startSec": 95.118318,
+      "startSec": 93.118318,
       "durationSec": 0.110227,
       "phoneme": "け",
       "pitch": "G#4",
@@ -6602,7 +6603,7 @@
     {
       "id": 299,
       "kind": "note",
-      "startSec": 95.228545,
+      "startSec": 93.228545,
       "durationSec": 0.069313,
       "phoneme": "ど",
       "pitch": "G4",
@@ -6624,7 +6625,7 @@
     {
       "id": 300,
       "kind": "note",
-      "startSec": 95.297863,
+      "startSec": 93.297863,
       "durationSec": 0.15,
       "phoneme": "こ",
       "pitch": "A3",
@@ -6646,7 +6647,7 @@
     {
       "id": 301,
       "kind": "note",
-      "startSec": 95.528545,
+      "startSec": 93.528545,
       "durationSec": 0.129545,
       "phoneme": "こ",
       "pitch": "G4",
@@ -6668,7 +6669,7 @@
     {
       "id": 302,
       "kind": "note",
-      "startSec": 95.847864,
+      "startSec": 93.847864,
       "durationSec": 0.049994,
       "phoneme": "ろ",
       "pitch": "C#3",
@@ -6690,7 +6691,7 @@
     {
       "id": 303,
       "kind": "note",
-      "startSec": 95.897863,
+      "startSec": 93.897863,
       "durationSec": 0.05,
       "phoneme": "の",
       "pitch": "C3",
@@ -6712,7 +6713,7 @@
     {
       "id": 304,
       "kind": "note",
-      "startSec": 95.968318,
+      "startSec": 93.968318,
       "durationSec": 0.15,
       "phoneme": "ど",
       "pitch": "D3",
@@ -6734,7 +6735,7 @@
     {
       "id": 305,
       "kind": "note",
-      "startSec": 96.197863,
+      "startSec": 94.197863,
       "durationSec": 0.139773,
       "phoneme": "こ",
       "pitch": "C3",
@@ -6756,7 +6757,7 @@
     {
       "id": 306,
       "kind": "note",
-      "startSec": 96.378545,
+      "startSec": 94.378545,
       "durationSec": 0.120454,
       "phoneme": "か",
       "pitch": "B2",
@@ -6778,7 +6779,7 @@
     {
       "id": 307,
       "kind": "note",
-      "startSec": 96.537636,
+      "startSec": 94.537636,
       "durationSec": 0.129545,
       "phoneme": "で",
       "pitch": "C3",
@@ -6800,7 +6801,7 @@
     {
       "id": 308,
       "kind": "note",
-      "startSec": 96.668318,
+      "startSec": 94.668318,
       "durationSec": 0.139773,
       "phoneme": "お",
       "pitch": "B2",
@@ -6822,7 +6823,7 @@
     {
       "id": 309,
       "kind": "note",
-      "startSec": 96.868318,
+      "startSec": 94.868318,
       "durationSec": 0.110222,
       "phoneme": "そ",
       "pitch": "A2",
@@ -6844,7 +6845,7 @@
     {
       "id": 310,
       "kind": "note",
-      "startSec": 96.978545,
+      "startSec": 94.978545,
       "durationSec": 0.05,
       "phoneme": "ら",
       "pitch": "G#3",
@@ -6866,7 +6867,7 @@
     {
       "id": 311,
       "kind": "note",
-      "startSec": 97.028545,
+      "startSec": 95.028545,
       "durationSec": 0.110227,
       "phoneme": "く",
       "pitch": "G3",
@@ -6888,7 +6889,7 @@
     {
       "id": 312,
       "kind": "note",
-      "startSec": 97.208091,
+      "startSec": 95.208091,
       "durationSec": 0.070455,
       "phoneme": "あ",
       "pitch": "D3",
@@ -6910,7 +6911,7 @@
     {
       "id": 313,
       "kind": "note",
-      "startSec": 97.378546,
+      "startSec": 95.378546,
       "durationSec": 0.079545,
       "phoneme": "き",
       "pitch": "E4",
@@ -6932,7 +6933,7 @@
     {
       "id": 314,
       "kind": "note",
-      "startSec": 97.537636,
+      "startSec": 95.537636,
       "durationSec": 0.239773,
       "phoneme": "ー",
       "pitch": "G4",
@@ -6954,7 +6955,7 @@
     {
       "id": 315,
       "kind": "note",
-      "startSec": 97.778545,
+      "startSec": 95.778545,
       "durationSec": 0.129545,
       "phoneme": "ら",
       "pitch": "G#4",
@@ -6976,7 +6977,7 @@
     {
       "id": 316,
       "kind": "note",
-      "startSec": 97.968318,
+      "startSec": 95.968318,
       "durationSec": 0.139773,
       "phoneme": "め",
       "pitch": "A3",
@@ -6998,7 +6999,7 @@
     {
       "id": 317,
       "kind": "note",
-      "startSec": 98.147863,
+      "startSec": 96.147863,
       "durationSec": 0.189773,
       "phoneme": "ちゃ",
       "pitch": "G4",
@@ -7020,7 +7021,7 @@
     {
       "id": 318,
       "kind": "rest",
-      "startSec": 98.628545,
+      "startSec": 96.628545,
       "durationSec": 0.079545,
       "phoneme": "っ",
       "pitch": "A3",
@@ -7041,7 +7042,7 @@
     {
       "id": 319,
       "kind": "note",
-      "startSec": 98.908091,
+      "startSec": 96.908091,
       "durationSec": 0.189767,
       "phoneme": "た",
       "pitch": "F#4",
@@ -7063,7 +7064,7 @@
     {
       "id": 320,
       "kind": "note",
-      "startSec": 99.097864,
+      "startSec": 97.097864,
       "durationSec": 0.070455,
       "phoneme": "ん",
       "pitch": "G4",
@@ -7085,7 +7086,7 @@
     {
       "id": 321,
       "kind": "note",
-      "startSec": 99.178546,
+      "startSec": 97.178546,
       "durationSec": 0.110227,
       "phoneme": "だ",
       "pitch": "A4",
@@ -7107,7 +7108,7 @@
     {
       "id": 322,
       "kind": "note",
-      "startSec": 99.647863,
+      "startSec": 97.647863,
       "durationSec": 0.05,
       "phoneme": "す",
       "pitch": "B2",
@@ -7129,7 +7130,7 @@
     {
       "id": 323,
       "kind": "note",
-      "startSec": 100.058091,
+      "startSec": 98.058091,
       "durationSec": 0.05,
       "phoneme": "で",
       "pitch": "D4",
@@ -7151,7 +7152,7 @@
     {
       "id": 324,
       "kind": "note",
-      "startSec": 100.128545,
+      "startSec": 98.128545,
       "durationSec": 0.229545,
       "phoneme": "に",
       "pitch": "E4",
@@ -7173,7 +7174,7 @@
     {
       "id": 325,
       "kind": "note",
-      "startSec": 100.418318,
+      "startSec": 98.418318,
       "durationSec": 0.060227,
       "phoneme": "あ",
       "pitch": "G4",
@@ -7195,7 +7196,7 @@
     {
       "id": 326,
       "kind": "note",
-      "startSec": 100.528546,
+      "startSec": 98.528546,
       "durationSec": 0.15,
       "phoneme": "い",
       "pitch": "G4",
@@ -7217,7 +7218,7 @@
     {
       "id": 327,
       "kind": "note",
-      "startSec": 100.678546,
+      "startSec": 98.678546,
       "durationSec": 0.05,
       "phoneme": "も",
       "pitch": "G#4",
@@ -7239,7 +7240,7 @@
     {
       "id": 328,
       "kind": "note",
-      "startSec": 100.797864,
+      "startSec": 98.797864,
       "durationSec": 0.049994,
       "phoneme": "か",
       "pitch": "A4",
@@ -7261,7 +7262,7 @@
     {
       "id": 329,
       "kind": "note",
-      "startSec": 100.847863,
+      "startSec": 98.847863,
       "durationSec": 0.05,
       "phoneme": "わ",
       "pitch": "G#4",
@@ -7283,7 +7284,7 @@
     {
       "id": 330,
       "kind": "note",
-      "startSec": 100.897864,
+      "startSec": 98.897864,
       "durationSec": 0.1,
       "phoneme": "ら",
       "pitch": "G4",
@@ -7305,7 +7306,7 @@
     {
       "id": 331,
       "kind": "note",
-      "startSec": 101.228545,
+      "startSec": 99.228545,
       "durationSec": 0.069313,
       "phoneme": "ず",
       "pitch": "G4",
@@ -7327,7 +7328,7 @@
     {
       "id": 332,
       "kind": "note",
-      "startSec": 101.297863,
+      "startSec": 99.297863,
       "durationSec": 0.160227,
       "phoneme": "きょ",
       "pitch": "A3",
@@ -7349,7 +7350,7 @@
     {
       "id": 333,
       "kind": "note",
-      "startSec": 101.537637,
+      "startSec": 99.537637,
       "durationSec": 0.110227,
       "phoneme": "う",
       "pitch": "F#3",
@@ -7371,7 +7372,7 @@
     {
       "id": 334,
       "kind": "note",
-      "startSec": 101.708091,
+      "startSec": 99.708091,
       "durationSec": 0.1,
       "phoneme": "お",
       "pitch": "G3",
@@ -7393,7 +7394,7 @@
     {
       "id": 335,
       "kind": "note",
-      "startSec": 101.808091,
+      "startSec": 99.808091,
       "durationSec": 0.05,
       "phoneme": "ば",
       "pitch": "G#3",
@@ -7415,7 +7416,7 @@
     {
       "id": 336,
       "kind": "note",
-      "startSec": 101.878546,
+      "startSec": 99.878546,
       "durationSec": 0.089773,
       "phoneme": "い",
       "pitch": "G4",
@@ -7437,7 +7438,7 @@
     {
       "id": 337,
       "kind": "note",
-      "startSec": 102.208091,
+      "startSec": 100.208091,
       "durationSec": 0.070449,
       "phoneme": "す",
       "pitch": "B2",
@@ -7459,7 +7460,7 @@
     {
       "id": 338,
       "kind": "note",
-      "startSec": 102.278545,
+      "startSec": 100.278545,
       "durationSec": 0.059091,
       "phoneme": "ー",
       "pitch": "A#2",
@@ -7481,7 +7482,7 @@
     {
       "id": 339,
       "kind": "note",
-      "startSec": 102.337636,
+      "startSec": 100.337636,
       "durationSec": 0.120454,
       "phoneme": "た",
       "pitch": "A2",
@@ -7503,7 +7504,7 @@
     {
       "id": 340,
       "kind": "note",
-      "startSec": 105.787636,
+      "startSec": 103.787636,
       "durationSec": 0.079545,
       "phoneme": "ん",
       "pitch": "D3",
@@ -7525,7 +7526,7 @@
     {
       "id": 341,
       "kind": "note",
-      "startSec": 116.118318,
+      "startSec": 114.118318,
       "durationSec": 0.079545,
       "phoneme": "ど",
       "pitch": "F3",
@@ -7547,7 +7548,7 @@
     {
       "id": 342,
       "kind": "note",
-      "startSec": 116.468318,
+      "startSec": 114.468318,
       "durationSec": 0.060227,
       "phoneme": "ど",
       "pitch": "F3",
@@ -7569,7 +7570,7 @@
     {
       "id": 343,
       "kind": "note",
-      "startSec": 123.508091,
+      "startSec": 121.508091,
       "durationSec": 0.060227,
       "phoneme": "う",
       "pitch": "A3",
@@ -7591,7 +7592,7 @@
     {
       "id": 344,
       "kind": "note",
-      "startSec": 123.868318,
+      "startSec": 121.868318,
       "durationSec": 0.129545,
       "phoneme": "ざ",
       "pitch": "D#4",
@@ -7613,7 +7614,7 @@
     {
       "id": 345,
       "kind": "note",
-      "startSec": 123.997864,
+      "startSec": 121.997864,
       "durationSec": 0.099994,
       "phoneme": "い",
       "pitch": "E4",
@@ -7635,7 +7636,7 @@
     {
       "id": 346,
       "kind": "note",
-      "startSec": 124.097863,
+      "startSec": 122.097863,
       "durationSec": 0.229545,
       "phoneme": "そ",
       "pitch": "F4",
@@ -7657,7 +7658,7 @@
     {
       "id": 347,
       "kind": "note",
-      "startSec": 126.097864,
+      "startSec": 124.097864,
       "durationSec": 0.05,
       "phoneme": "の",
       "pitch": "G4",
@@ -7679,7 +7680,7 @@
     {
       "id": 348,
       "kind": "note",
-      "startSec": 126.197863,
+      "startSec": 124.197863,
       "durationSec": 0.089773,
       "phoneme": "こ",
       "pitch": "F4",
@@ -7701,7 +7702,7 @@
     {
       "id": 349,
       "kind": "note",
-      "startSec": 126.368318,
+      "startSec": 124.368318,
       "durationSec": 0.129545,
       "phoneme": "と",
       "pitch": "D#4",
@@ -7723,7 +7724,7 @@
     {
       "id": 350,
       "kind": "note",
-      "startSec": 126.537636,
+      "startSec": 124.537636,
       "durationSec": 0.060227,
       "phoneme": "ば",
       "pitch": "F#4",
@@ -7745,7 +7746,7 @@
     {
       "id": 351,
       "kind": "note",
-      "startSec": 126.718318,
+      "startSec": 124.718318,
       "durationSec": 0.160227,
       "phoneme": "で",
       "pitch": "A#2",
@@ -7767,7 +7768,7 @@
     {
       "id": 352,
       "kind": "note",
-      "startSec": 128.558091,
+      "startSec": 126.558091,
       "durationSec": 0.05,
       "phoneme": "い",
       "pitch": "G#3",
@@ -7789,7 +7790,7 @@
     {
       "id": 353,
       "kind": "note",
-      "startSec": 128.868318,
+      "startSec": 126.868318,
       "durationSec": 0.160227,
       "phoneme": "ち",
       "pitch": "F3",
@@ -7811,7 +7812,7 @@
     {
       "id": 354,
       "kind": "note",
-      "startSec": 129.068318,
+      "startSec": 127.068318,
       "durationSec": 0.1,
       "phoneme": "ど",
       "pitch": "D4",
@@ -7833,7 +7834,7 @@
     {
       "id": 355,
       "kind": "note",
-      "startSec": 129.397864,
+      "startSec": 127.397864,
       "durationSec": 0.060227,
       "phoneme": "き",
       "pitch": "C4",
@@ -7855,7 +7856,7 @@
     {
       "id": 356,
       "kind": "note",
-      "startSec": 129.478546,
+      "startSec": 127.478546,
       "durationSec": 0.210227,
       "phoneme": "り",
       "pitch": "D4",
@@ -7877,7 +7878,7 @@
     {
       "id": 357,
       "kind": "note",
-      "startSec": 129.868318,
+      "startSec": 127.868318,
       "durationSec": 0.160227,
       "phoneme": "す",
       "pitch": "D4",
@@ -7899,7 +7900,7 @@
     {
       "id": 358,
       "kind": "note",
-      "startSec": 130.487637,
+      "startSec": 128.487637,
       "durationSec": 0.049994,
       "phoneme": "て",
       "pitch": "D#4",
@@ -7921,7 +7922,7 @@
     {
       "id": 359,
       "kind": "note",
-      "startSec": 130.537636,
+      "startSec": 128.537636,
       "durationSec": 0.329546,
       "phoneme": "ら",
       "pitch": "D4",
@@ -7943,7 +7944,7 @@
     {
       "id": 360,
       "kind": "note",
-      "startSec": 130.908091,
+      "startSec": 128.908091,
       "durationSec": 0.179546,
       "phoneme": "れ",
       "pitch": "D#3",
@@ -7965,7 +7966,7 @@
     {
       "id": 361,
       "kind": "note",
-      "startSec": 131.197864,
+      "startSec": 129.197864,
       "durationSec": 0.1,
       "phoneme": "て",
       "pitch": "D4",
@@ -7987,7 +7988,7 @@
     {
       "id": 362,
       "kind": "note",
-      "startSec": 131.378545,
+      "startSec": 129.378545,
       "durationSec": 0.089767,
       "phoneme": "ー",
       "pitch": "C4",
@@ -8009,7 +8010,7 @@
     {
       "id": 363,
       "kind": "note",
-      "startSec": 131.468318,
+      "startSec": 129.468318,
       "durationSec": 0.089773,
       "phoneme": "し",
       "pitch": "B3",
@@ -8031,7 +8032,7 @@
     {
       "id": 364,
       "kind": "note",
-      "startSec": 131.558091,
+      "startSec": 129.558091,
       "durationSec": 0.1,
       "phoneme": "ま",
       "pitch": "A#3",
@@ -8053,7 +8054,7 @@
     {
       "id": 365,
       "kind": "note",
-      "startSec": 131.658091,
+      "startSec": 129.658091,
       "durationSec": 0.2,
       "phoneme": "え",
       "pitch": "A3",
@@ -8075,7 +8076,7 @@
     {
       "id": 366,
       "kind": "note",
-      "startSec": 131.858091,
+      "startSec": 129.858091,
       "durationSec": 0.279545,
       "phoneme": "ば",
       "pitch": "A#3",
@@ -8097,7 +8098,7 @@
     {
       "id": 367,
       "kind": "note",
-      "startSec": 133.437636,
+      "startSec": 131.437636,
       "durationSec": 0.260227,
       "phoneme": "ど",
       "pitch": "A#2",
@@ -8119,7 +8120,7 @@
     {
       "id": 368,
       "kind": "note",
-      "startSec": 133.928545,
+      "startSec": 131.928545,
       "durationSec": 0.089773,
       "phoneme": "う",
       "pitch": "A#2",
@@ -8141,7 +8142,7 @@
     {
       "id": 369,
       "kind": "note",
-      "startSec": 134.368318,
+      "startSec": 132.368318,
       "durationSec": 0.089767,
       "phoneme": "だ",
       "pitch": "B3",
@@ -8163,7 +8164,7 @@
     {
       "id": 370,
       "kind": "note",
-      "startSec": 134.458091,
+      "startSec": 132.458091,
       "durationSec": 0.05,
       "phoneme": "い",
       "pitch": "C4",
@@ -8185,7 +8186,7 @@
     {
       "id": 371,
       "kind": "note",
-      "startSec": 134.547864,
+      "startSec": 132.547864,
       "durationSec": 0.120449,
       "phoneme": "せ",
       "pitch": "A#3",
@@ -8207,7 +8208,7 @@
     {
       "id": 372,
       "kind": "note",
-      "startSec": 134.668318,
+      "startSec": 132.668318,
       "durationSec": 0.07954,
       "phoneme": "き",
       "pitch": "B3",
@@ -8229,7 +8230,7 @@
     {
       "id": 373,
       "kind": "note",
-      "startSec": 134.747863,
+      "startSec": 132.747863,
       "durationSec": 0.170455,
       "phoneme": "ね",
       "pitch": "A#3",
@@ -8251,7 +8252,7 @@
     {
       "id": 374,
       "kind": "note",
-      "startSec": 136.697863,
+      "startSec": 134.697863,
       "durationSec": 0.05,
       "phoneme": "ん",
       "pitch": "C#4",
@@ -8273,7 +8274,7 @@
     {
       "id": 375,
       "kind": "note",
-      "startSec": 136.747864,
+      "startSec": 134.747864,
       "durationSec": 0.060227,
       "phoneme": "の",
       "pitch": "D4",
@@ -8295,7 +8296,7 @@
     {
       "id": 376,
       "kind": "note",
-      "startSec": 136.897864,
+      "startSec": 134.897864,
       "durationSec": 0.260227,
       "phoneme": "へ",
       "pitch": "D#4",
@@ -8317,7 +8318,7 @@
     {
       "id": 377,
       "kind": "note",
-      "startSec": 137.158091,
+      "startSec": 135.158091,
       "durationSec": 0.05,
       "phoneme": "り",
       "pitch": "E4",
@@ -8339,7 +8340,7 @@
     {
       "id": 378,
       "kind": "note",
-      "startSec": 137.208091,
+      "startSec": 135.208091,
       "durationSec": 0.079545,
       "phoneme": "く",
       "pitch": "F4",
@@ -8361,7 +8362,7 @@
     {
       "id": 379,
       "kind": "note",
-      "startSec": 137.428546,
+      "startSec": 135.428546,
       "durationSec": 0.179546,
       "phoneme": "つ",
       "pitch": "A#2",
@@ -8383,7 +8384,7 @@
     {
       "id": 380,
       "kind": "note",
-      "startSec": 137.737636,
+      "startSec": 135.737636,
       "durationSec": 0.05,
       "phoneme": "も",
       "pitch": "F4",
@@ -8405,7 +8406,7 @@
     {
       "id": 381,
       "kind": "note",
-      "startSec": 139.018318,
+      "startSec": 137.018318,
       "durationSec": 0.139767,
       "phoneme": "は",
       "pitch": "D4",
@@ -8427,7 +8428,7 @@
     {
       "id": 382,
       "kind": "note",
-      "startSec": 139.158091,
+      "startSec": 137.158091,
       "durationSec": 0.170455,
       "phoneme": "り",
       "pitch": "D#4",
@@ -8449,7 +8450,7 @@
     {
       "id": 383,
       "kind": "note",
-      "startSec": 139.328545,
+      "startSec": 137.328545,
       "durationSec": 0.120454,
       "phoneme": "ぼ",
       "pitch": "D4",
@@ -8471,7 +8472,7 @@
     {
       "id": 384,
       "kind": "note",
-      "startSec": 139.547863,
+      "startSec": 137.547863,
       "durationSec": 0.079545,
       "phoneme": "て",
       "pitch": "C4",
@@ -8493,7 +8494,7 @@
     {
       "id": 385,
       "kind": "note",
-      "startSec": 139.628545,
+      "startSec": 137.628545,
       "durationSec": 0.05,
       "phoneme": "く",
       "pitch": "F#3",
@@ -8515,7 +8516,7 @@
     {
       "id": 386,
       "kind": "note",
-      "startSec": 139.708091,
+      "startSec": 137.708091,
       "durationSec": 0.220455,
       "phoneme": "ー",
       "pitch": "A#3",
@@ -8537,7 +8538,7 @@
     {
       "id": 387,
       "kind": "note",
-      "startSec": 140.697864,
+      "startSec": 138.697864,
       "durationSec": 0.060221,
       "phoneme": "ず",
       "pitch": "C#4",
@@ -8559,7 +8560,7 @@
     {
       "id": 388,
       "kind": "note",
-      "startSec": 140.758091,
+      "startSec": 138.758091,
       "durationSec": 0.070455,
       "phoneme": "れ",
       "pitch": "D4",
@@ -8581,7 +8582,7 @@
     {
       "id": 389,
       "kind": "note",
-      "startSec": 140.878546,
+      "startSec": 138.878546,
       "durationSec": 0.109085,
       "phoneme": "て",
       "pitch": "D#4",
@@ -8603,7 +8604,7 @@
     {
       "id": 390,
       "kind": "note",
-      "startSec": 140.987637,
+      "startSec": 138.987637,
       "durationSec": 0.049994,
       "phoneme": "じゅ",
       "pitch": "E4",
@@ -8625,7 +8626,7 @@
     {
       "id": 391,
       "kind": "note",
-      "startSec": 141.037636,
+      "startSec": 139.037636,
       "durationSec": 0.089773,
       "phoneme": "は",
       "pitch": "F4",
@@ -8647,7 +8648,7 @@
     {
       "id": 392,
       "kind": "note",
-      "startSec": 141.197863,
+      "startSec": 139.197863,
       "durationSec": 0.15,
       "phoneme": "ん",
       "pitch": "D4",
@@ -8669,7 +8670,7 @@
     {
       "id": 393,
       "kind": "note",
-      "startSec": 142.537636,
+      "startSec": 140.537636,
       "durationSec": 0.070455,
       "phoneme": "え",
       "pitch": "G#3",
@@ -8691,7 +8692,7 @@
     {
       "id": 394,
       "kind": "note",
-      "startSec": 142.718318,
+      "startSec": 140.718318,
       "durationSec": 0.3,
       "phoneme": "ふぉ",
       "pitch": "C4",
@@ -8713,7 +8714,7 @@
     {
       "id": 395,
       "kind": "note",
-      "startSec": 143.058091,
+      "startSec": 141.058091,
       "durationSec": 0.1,
       "phoneme": "ー",
       "pitch": "A#3",
@@ -8735,7 +8736,7 @@
     {
       "id": 396,
       "kind": "note",
-      "startSec": 143.237637,
+      "startSec": 141.237637,
       "durationSec": 0.05,
       "phoneme": "り",
       "pitch": "G3",
@@ -8757,7 +8758,7 @@
     {
       "id": 397,
       "kind": "note",
-      "startSec": 143.308091,
+      "startSec": 141.308091,
       "durationSec": 0.170455,
       "phoneme": "ん",
       "pitch": "A3",
@@ -8779,7 +8780,7 @@
     {
       "id": 398,
       "kind": "note",
-      "startSec": 143.478545,
+      "startSec": 141.478545,
       "durationSec": 0.520455,
       "phoneme": "ぐ",
       "pitch": "A#3",
@@ -8801,7 +8802,7 @@
     {
       "id": 399,
       "kind": "note",
-      "startSec": 144.818318,
+      "startSec": 142.818318,
       "durationSec": 0.049995,
       "phoneme": "お",
       "pitch": "B3",
@@ -8823,7 +8824,7 @@
     {
       "id": 400,
       "kind": "note",
-      "startSec": 144.868318,
+      "startSec": 142.868318,
       "durationSec": 0.089773,
       "phoneme": "ふ",
       "pitch": "C4",
@@ -8845,7 +8846,7 @@
     {
       "id": 401,
       "kind": "note",
-      "startSec": 145.028545,
+      "startSec": 143.028545,
       "durationSec": 0.129545,
       "phoneme": "そ",
       "pitch": "D4",
@@ -8867,7 +8868,7 @@
     {
       "id": 402,
       "kind": "note",
-      "startSec": 145.208091,
+      "startSec": 143.208091,
       "durationSec": 0.410227,
       "phoneme": "れ",
       "pitch": "F4",
@@ -8889,7 +8890,7 @@
     {
       "id": 403,
       "kind": "note",
-      "startSec": 146.047864,
+      "startSec": 144.047864,
       "durationSec": 0.060227,
       "phoneme": "く",
       "pitch": "G#3",
@@ -8911,7 +8912,7 @@
     {
       "id": 404,
       "kind": "note",
-      "startSec": 146.187636,
+      "startSec": 144.187636,
       "durationSec": 0.120454,
       "phoneme": "ら",
       "pitch": "C4",
@@ -8933,7 +8934,7 @@
     {
       "id": 405,
       "kind": "note",
-      "startSec": 146.308091,
+      "startSec": 144.308091,
       "durationSec": 0.060222,
       "phoneme": "い",
       "pitch": "C#4",
@@ -8955,7 +8956,7 @@
     {
       "id": 406,
       "kind": "note",
-      "startSec": 146.368318,
+      "startSec": 144.368318,
       "durationSec": 0.119318,
       "phoneme": "じ",
       "pitch": "D4",
@@ -8977,7 +8978,7 @@
     {
       "id": 407,
       "kind": "note",
-      "startSec": 146.487636,
+      "startSec": 144.487636,
       "durationSec": 0.079545,
       "phoneme": "ぶ",
       "pitch": "D#4",
@@ -8999,7 +9000,7 @@
     {
       "id": 408,
       "kind": "note",
-      "startSec": 146.587636,
+      "startSec": 144.587636,
       "durationSec": 0.179546,
       "phoneme": "ん",
       "pitch": "F4",
@@ -9021,7 +9022,7 @@
     {
       "id": 409,
       "kind": "note",
-      "startSec": 146.797864,
+      "startSec": 144.797864,
       "durationSec": 0.060222,
       "phoneme": "が",
       "pitch": "D#4",
@@ -9043,7 +9044,7 @@
     {
       "id": 410,
       "kind": "note",
-      "startSec": 146.858091,
+      "startSec": 144.858091,
       "durationSec": 0.2,
       "phoneme": "ー",
       "pitch": "D4",
@@ -9065,7 +9066,7 @@
     {
       "id": 411,
       "kind": "note",
-      "startSec": 147.208091,
+      "startSec": 145.208091,
       "durationSec": 0.220455,
       "phoneme": "い",
       "pitch": "C4",
@@ -9087,7 +9088,7 @@
     {
       "id": 412,
       "kind": "note",
-      "startSec": 147.428545,
+      "startSec": 145.428545,
       "durationSec": 0.109085,
       "phoneme": "ち",
       "pitch": "B3",
@@ -9109,7 +9110,7 @@
     {
       "id": 413,
       "kind": "note",
-      "startSec": 147.537636,
+      "startSec": 145.537636,
       "durationSec": 0.25,
       "phoneme": "ば",
       "pitch": "A#3",
@@ -9131,7 +9132,7 @@
     {
       "id": 414,
       "kind": "note",
-      "startSec": 147.858091,
+      "startSec": 145.858091,
       "durationSec": 0.110227,
       "phoneme": "ん",
       "pitch": "A#3",
@@ -9153,7 +9154,7 @@
     {
       "id": 415,
       "kind": "note",
-      "startSec": 148.028545,
+      "startSec": 146.028545,
       "durationSec": 0.139773,
       "phoneme": "わ",
       "pitch": "C4",
@@ -9175,7 +9176,7 @@
     {
       "id": 416,
       "kind": "note",
-      "startSec": 148.368318,
+      "startSec": 146.368318,
       "durationSec": 0.1,
       "phoneme": "か",
       "pitch": "A#3",
@@ -9197,7 +9198,7 @@
     {
       "id": 417,
       "kind": "rest",
-      "startSec": 148.468318,
+      "startSec": 146.468318,
       "durationSec": 0.420454,
       "phoneme": "っ",
       "pitch": "A3",
@@ -9218,7 +9219,7 @@
     {
       "id": 418,
       "kind": "note",
-      "startSec": 148.947864,
+      "startSec": 146.947864,
       "durationSec": 0.4,
       "phoneme": "て",
       "pitch": "A#3",
@@ -9240,7 +9241,7 @@
     {
       "id": 419,
       "kind": "note",
-      "startSec": 149.837637,
+      "startSec": 147.837637,
       "durationSec": 0.060227,
       "phoneme": "る",
       "pitch": "A#3",
@@ -9262,7 +9263,7 @@
     {
       "id": 420,
       "kind": "note",
-      "startSec": 150.087636,
+      "startSec": 148.087636,
       "durationSec": 0.049995,
       "phoneme": "ん",
       "pitch": "F4",
@@ -9284,7 +9285,7 @@
     {
       "id": 421,
       "kind": "note",
-      "startSec": 150.137637,
+      "startSec": 148.137637,
       "durationSec": 0.049994,
       "phoneme": "だ",
       "pitch": "E4",
@@ -9306,7 +9307,7 @@
     {
       "id": 422,
       "kind": "note",
-      "startSec": 150.187636,
+      "startSec": 148.187636,
       "durationSec": 0.149995,
       "phoneme": "ろ",
       "pitch": "D#4",
@@ -9328,7 +9329,7 @@
     {
       "id": 423,
       "kind": "note",
-      "startSec": 150.337636,
+      "startSec": 148.337636,
       "durationSec": 0.129545,
       "phoneme": "む",
       "pitch": "D4",
@@ -9350,7 +9351,7 @@
     {
       "id": 424,
       "kind": "note",
-      "startSec": 150.528545,
+      "startSec": 148.528545,
       "durationSec": 0.079545,
       "phoneme": "ね",
       "pitch": "C4",
@@ -9372,7 +9373,7 @@
     {
       "id": 425,
       "kind": "note",
-      "startSec": 150.608091,
+      "startSec": 148.608091,
       "durationSec": 0.070449,
       "phoneme": "の",
       "pitch": "B3",
@@ -9394,7 +9395,7 @@
     {
       "id": 426,
       "kind": "note",
-      "startSec": 150.678545,
+      "startSec": 148.678545,
       "durationSec": 0.229545,
       "phoneme": "な",
       "pitch": "A#3",
@@ -9416,7 +9417,7 @@
     {
       "id": 427,
       "kind": "note",
-      "startSec": 151.418318,
+      "startSec": 149.418318,
       "durationSec": 0.070455,
       "phoneme": "か",
       "pitch": "F4",
@@ -9438,7 +9439,7 @@
     {
       "id": 428,
       "kind": "note",
-      "startSec": 151.697863,
+      "startSec": 149.697863,
       "durationSec": 0.089773,
       "phoneme": "で",
       "pitch": "D4",
@@ -9460,7 +9461,7 @@
     {
       "id": 429,
       "kind": "note",
-      "startSec": 151.787637,
+      "startSec": 149.787637,
       "durationSec": 0.070449,
       "phoneme": "お",
       "pitch": "C#4",
@@ -9482,7 +9483,7 @@
     {
       "id": 430,
       "kind": "note",
-      "startSec": 151.858091,
+      "startSec": 149.858091,
       "durationSec": 0.120454,
       "phoneme": "り",
       "pitch": "C4",
@@ -9504,7 +9505,7 @@
     {
       "id": 431,
       "kind": "note",
-      "startSec": 152.018318,
+      "startSec": 150.018318,
       "durationSec": 0.120454,
       "phoneme": "く",
       "pitch": "A#3",
@@ -9526,7 +9527,7 @@
     {
       "id": 432,
       "kind": "note",
-      "startSec": 152.197864,
+      "startSec": 150.197864,
       "durationSec": 0.120454,
       "phoneme": "す",
       "pitch": "C4",
@@ -9548,7 +9549,7 @@
     {
       "id": 433,
       "kind": "note",
-      "startSec": 152.368318,
+      "startSec": 150.368318,
       "durationSec": 0.149995,
       "phoneme": "ぶ",
       "pitch": "C#4",
@@ -9570,7 +9571,7 @@
     {
       "id": 434,
       "kind": "note",
-      "startSec": 152.518318,
+      "startSec": 150.518318,
       "durationSec": 0.229545,
       "phoneme": "ー",
       "pitch": "D4",
@@ -9592,7 +9593,7 @@
     {
       "id": 435,
       "kind": "note",
-      "startSec": 152.747863,
+      "startSec": 150.747863,
       "durationSec": 0.079545,
       "phoneme": "ら",
       "pitch": "A#3",
@@ -9614,7 +9615,7 @@
     {
       "id": 436,
       "kind": "note",
-      "startSec": 153.028546,
+      "startSec": 151.028546,
       "durationSec": 0.070455,
       "phoneme": "せ",
       "pitch": "D#4",
@@ -9636,7 +9637,7 @@
     {
       "id": 437,
       "kind": "note",
-      "startSec": 153.118318,
+      "startSec": 151.118318,
       "durationSec": 0.060227,
       "phoneme": "て",
       "pitch": "F4",
@@ -9658,7 +9659,7 @@
     {
       "id": 438,
       "kind": "note",
-      "startSec": 153.218318,
+      "startSec": 151.218318,
       "durationSec": 0.089773,
       "phoneme": "も",
       "pitch": "F4",
@@ -9680,7 +9681,7 @@
     {
       "id": 439,
       "kind": "note",
-      "startSec": 153.378545,
+      "startSec": 151.378545,
       "durationSec": 0.25,
       "phoneme": "う",
       "pitch": "G4",
@@ -9702,7 +9703,7 @@
     {
       "id": 440,
       "kind": "note",
-      "startSec": 153.787636,
+      "startSec": 151.787636,
       "durationSec": 0.189773,
       "phoneme": "ご",
       "pitch": "D4",
@@ -9724,7 +9725,7 @@
     {
       "id": 441,
       "kind": "note",
-      "startSec": 154.018318,
+      "startSec": 152.018318,
       "durationSec": 0.15,
       "phoneme": "か",
       "pitch": "C4",
@@ -9746,7 +9747,7 @@
     {
       "id": 442,
       "kind": "note",
-      "startSec": 154.168318,
+      "startSec": 152.168318,
       "durationSec": 0.069313,
       "phoneme": "な",
       "pitch": "C#4",
@@ -9768,7 +9769,7 @@
     {
       "id": 443,
       "kind": "note",
-      "startSec": 154.237636,
+      "startSec": 152.237636,
       "durationSec": 0.070449,
       "phoneme": "きゃ",
       "pitch": "D4",
@@ -9790,7 +9791,7 @@
     {
       "id": 444,
       "kind": "note",
-      "startSec": 154.308091,
+      "startSec": 152.308091,
       "durationSec": 0.05,
       "phoneme": "い",
       "pitch": "C#4",
@@ -9812,7 +9813,7 @@
     {
       "id": 445,
       "kind": "note",
-      "startSec": 154.358091,
+      "startSec": 152.358091,
       "durationSec": 0.129545,
       "phoneme": "み",
       "pitch": "C4",
@@ -9834,7 +9835,7 @@
     {
       "id": 446,
       "kind": "note",
-      "startSec": 154.487637,
+      "startSec": 152.487637,
       "durationSec": 0.079545,
       "phoneme": "な",
       "pitch": "B3",
@@ -9856,7 +9857,7 @@
     {
       "id": 447,
       "kind": "note",
-      "startSec": 154.568318,
+      "startSec": 152.568318,
       "durationSec": 0.210227,
       "phoneme": "い",
       "pitch": "A#3",
@@ -9878,7 +9879,7 @@
     {
       "id": 448,
       "kind": "note",
-      "startSec": 155.708091,
+      "startSec": 153.708091,
       "durationSec": 0.079545,
       "phoneme": "の",
       "pitch": "D#4",
@@ -9900,7 +9901,7 @@
     {
       "id": 449,
       "kind": "note",
-      "startSec": 155.787636,
+      "startSec": 153.787636,
       "durationSec": 0.110227,
       "phoneme": "う",
       "pitch": "E4",
@@ -9922,7 +9923,7 @@
     {
       "id": 450,
       "kind": "note",
-      "startSec": 155.897863,
+      "startSec": 153.897863,
       "durationSec": 0.079545,
       "phoneme": "ご",
       "pitch": "F4",
@@ -9944,7 +9945,7 @@
     {
       "id": 451,
       "kind": "note",
-      "startSec": 156.358091,
+      "startSec": 154.358091,
       "durationSec": 0.1,
       "phoneme": "け",
       "pitch": "C#4",
@@ -9966,7 +9967,7 @@
     {
       "id": 452,
       "kind": "note",
-      "startSec": 156.458091,
+      "startSec": 154.458091,
       "durationSec": 0.1,
       "phoneme": "な",
       "pitch": "D4",
@@ -9988,7 +9989,7 @@
     {
       "id": 453,
       "kind": "note",
-      "startSec": 156.578545,
+      "startSec": 154.578545,
       "durationSec": 0.049995,
       "phoneme": "きゃ",
       "pitch": "D4",
@@ -10010,7 +10011,7 @@
     {
       "id": 454,
       "kind": "note",
-      "startSec": 156.628546,
+      "startSec": 154.628546,
       "durationSec": 0.059091,
       "phoneme": "い",
       "pitch": "C#4",
@@ -10032,7 +10033,7 @@
     {
       "id": 455,
       "kind": "note",
-      "startSec": 156.687636,
+      "startSec": 154.687636,
       "durationSec": 0.15,
       "phoneme": "み",
       "pitch": "C4",
@@ -10054,7 +10055,7 @@
     {
       "id": 456,
       "kind": "note",
-      "startSec": 156.837636,
+      "startSec": 154.837636,
       "durationSec": 0.070449,
       "phoneme": "な",
       "pitch": "C#4",
@@ -10076,7 +10077,7 @@
     {
       "id": 457,
       "kind": "note",
-      "startSec": 156.908091,
+      "startSec": 154.908091,
       "durationSec": 0.070449,
       "phoneme": "い",
       "pitch": "D4",
@@ -10098,7 +10099,7 @@
     {
       "id": 458,
       "kind": "note",
-      "startSec": 156.978545,
+      "startSec": 154.978545,
       "durationSec": 0.049995,
       "phoneme": "ー",
       "pitch": "C#4",
@@ -10120,7 +10121,7 @@
     {
       "id": 459,
       "kind": "note",
-      "startSec": 157.028545,
+      "startSec": 155.028545,
       "durationSec": 0.079545,
       "phoneme": "の",
       "pitch": "C4",
@@ -10142,7 +10143,7 @@
     {
       "id": 460,
       "kind": "note",
-      "startSec": 157.108091,
+      "startSec": 155.108091,
       "durationSec": 0.120454,
       "phoneme": "ひ",
       "pitch": "B3",
@@ -10164,7 +10165,7 @@
     {
       "id": 461,
       "kind": "note",
-      "startSec": 157.228546,
+      "startSec": 155.228546,
       "durationSec": 0.170455,
       "phoneme": "と",
       "pitch": "A#3",
@@ -10186,7 +10187,7 @@
     {
       "id": 462,
       "kind": "note",
-      "startSec": 165.108091,
+      "startSec": 163.108091,
       "durationSec": 0.079545,
       "phoneme": "り",
       "pitch": "G3",
@@ -10208,7 +10209,7 @@
     {
       "id": 463,
       "kind": "note",
-      "startSec": 167.887636,
+      "startSec": 165.887636,
       "durationSec": 0.060227,
       "phoneme": "ひ",
       "pitch": "C4",
@@ -10230,7 +10231,7 @@
     {
       "id": 464,
       "kind": "note",
-      "startSec": 167.958091,
+      "startSec": 165.958091,
       "durationSec": 0.15,
       "phoneme": "の",
       "pitch": "D4",
@@ -10252,7 +10253,7 @@
     {
       "id": 465,
       "kind": "note",
-      "startSec": 168.187636,
+      "startSec": 166.187636,
       "durationSec": 0.120454,
       "phoneme": "な",
       "pitch": "C4",
@@ -10274,7 +10275,7 @@
     {
       "id": 466,
       "kind": "note",
-      "startSec": 168.308091,
+      "startSec": 166.308091,
       "durationSec": 0.060221,
       "phoneme": "か",
       "pitch": "B3",
@@ -10296,7 +10297,7 @@
     {
       "id": 467,
       "kind": "note",
-      "startSec": 168.368318,
+      "startSec": 166.368318,
       "durationSec": 0.110227,
       "phoneme": "つ",
       "pitch": "A#3",
@@ -10318,7 +10319,7 @@
     {
       "id": 468,
       "kind": "note",
-      "startSec": 168.537636,
+      "startSec": 166.537636,
       "durationSec": 0.129545,
       "phoneme": "つ",
       "pitch": "A3",
@@ -10340,7 +10341,7 @@
     {
       "id": 469,
       "kind": "note",
-      "startSec": 168.668318,
+      "startSec": 166.668318,
       "durationSec": 0.139773,
       "phoneme": "ま",
       "pitch": "A#3",
@@ -10362,7 +10363,7 @@
     {
       "id": 470,
       "kind": "note",
-      "startSec": 168.828545,
+      "startSec": 166.828545,
       "durationSec": 0.160227,
       "phoneme": "れ",
       "pitch": "C4",
@@ -10384,7 +10385,7 @@
     {
       "id": 471,
       "kind": "note",
-      "startSec": 169.028545,
+      "startSec": 167.028545,
       "durationSec": 0.079545,
       "phoneme": "て",
       "pitch": "D4",
@@ -10406,7 +10407,7 @@
     {
       "id": 472,
       "kind": "note",
-      "startSec": 169.208091,
+      "startSec": 167.208091,
       "durationSec": 0.070455,
       "phoneme": "ほ",
       "pitch": "G3",
@@ -10428,7 +10429,7 @@
     {
       "id": 473,
       "kind": "note",
-      "startSec": 169.387636,
+      "startSec": 167.387636,
       "durationSec": 0.129545,
       "phoneme": "ね",
       "pitch": "D#4",
@@ -10450,7 +10451,7 @@
     {
       "id": 474,
       "kind": "note",
-      "startSec": 169.518318,
+      "startSec": 167.518318,
       "durationSec": 0.120454,
       "phoneme": "も",
       "pitch": "D4",
@@ -10472,7 +10473,7 @@
     {
       "id": 475,
       "kind": "note",
-      "startSec": 169.678546,
+      "startSec": 167.678546,
       "durationSec": 0.120454,
       "phoneme": "の",
       "pitch": "C4",
@@ -10494,7 +10495,7 @@
     {
       "id": 476,
       "kind": "note",
-      "startSec": 169.858091,
+      "startSec": 167.858091,
       "durationSec": 0.17954,
       "phoneme": "こ",
       "pitch": "D4",
@@ -10516,7 +10517,7 @@
     {
       "id": 477,
       "kind": "note",
-      "startSec": 170.037636,
+      "startSec": 168.037636,
       "durationSec": 0.05,
       "phoneme": "ら",
       "pitch": "C#4",
@@ -10538,7 +10539,7 @@
     {
       "id": 478,
       "kind": "note",
-      "startSec": 170.287636,
+      "startSec": 168.287636,
       "durationSec": 0.160222,
       "phoneme": "ず",
       "pitch": "A#3",
@@ -10560,7 +10561,7 @@
     {
       "id": 479,
       "kind": "note",
-      "startSec": 170.447863,
+      "startSec": 168.447863,
       "durationSec": 0.110227,
       "phoneme": "に",
       "pitch": "B3",
@@ -10582,7 +10583,7 @@
     {
       "id": 480,
       "kind": "note",
-      "startSec": 170.558091,
+      "startSec": 168.558091,
       "durationSec": 0.05,
       "phoneme": "も",
       "pitch": "A#3",
@@ -10604,7 +10605,7 @@
     {
       "id": 481,
       "kind": "note",
-      "startSec": 170.637636,
+      "startSec": 168.637636,
       "durationSec": 0.160227,
       "phoneme": "え",
       "pitch": "C4",
@@ -10626,7 +10627,7 @@
     {
       "id": 482,
       "kind": "note",
-      "startSec": 170.868318,
+      "startSec": 168.868318,
       "durationSec": 0.139767,
       "phoneme": "ー",
       "pitch": "A3",
@@ -10648,7 +10649,7 @@
     {
       "id": 483,
       "kind": "note",
-      "startSec": 171.008091,
+      "startSec": 169.008091,
       "durationSec": 0.120454,
       "phoneme": "つ",
       "pitch": "A#3",
@@ -10670,7 +10671,7 @@
     {
       "id": 484,
       "kind": "note",
-      "startSec": 171.187636,
+      "startSec": 169.187636,
       "durationSec": 0.110227,
       "phoneme": "き",
       "pitch": "C4",
@@ -10692,7 +10693,7 @@
     {
       "id": 485,
       "kind": "note",
-      "startSec": 171.368318,
+      "startSec": 169.368318,
       "durationSec": 0.129545,
       "phoneme": "て",
       "pitch": "A3",
@@ -10714,7 +10715,7 @@
     {
       "id": 486,
       "kind": "note",
-      "startSec": 171.537636,
+      "startSec": 169.537636,
       "durationSec": 0.1,
       "phoneme": "ぼ",
       "pitch": "A#3",
@@ -10736,7 +10737,7 @@
     {
       "id": 487,
       "kind": "note",
-      "startSec": 171.637636,
+      "startSec": 169.637636,
       "durationSec": 0.049995,
       "phoneme": "く",
       "pitch": "B3",
@@ -10758,7 +10759,7 @@
     {
       "id": 488,
       "kind": "note",
-      "startSec": 171.687636,
+      "startSec": 169.687636,
       "durationSec": 0.089773,
       "phoneme": "が",
       "pitch": "C4",
@@ -10780,7 +10781,7 @@
     {
       "id": 489,
       "kind": "note",
-      "startSec": 171.887637,
+      "startSec": 169.887637,
       "durationSec": 0.05,
       "phoneme": "ぼ",
       "pitch": "F3",
@@ -10802,7 +10803,7 @@
     {
       "id": 490,
       "kind": "note",
-      "startSec": 172.058091,
+      "startSec": 170.058091,
       "durationSec": 0.070455,
       "phoneme": "く",
       "pitch": "D#4",
@@ -10824,7 +10825,7 @@
     {
       "id": 491,
       "kind": "note",
-      "startSec": 172.197864,
+      "startSec": 170.197864,
       "durationSec": 0.079545,
       "phoneme": "で",
       "pitch": "D4",
@@ -10846,7 +10847,7 @@
     {
       "id": 492,
       "kind": "note",
-      "startSec": 172.368318,
+      "startSec": 170.368318,
       "durationSec": 0.129545,
       "phoneme": "い",
       "pitch": "C4",
@@ -10868,7 +10869,7 @@
     {
       "id": 493,
       "kind": "note",
-      "startSec": 172.528546,
+      "startSec": 170.528546,
       "durationSec": 0.339773,
       "phoneme": "な",
       "pitch": "D4",
@@ -10890,7 +10891,7 @@
     {
       "id": 494,
       "kind": "note",
-      "startSec": 173.497864,
+      "startSec": 171.497864,
       "durationSec": 0.070455,
       "phoneme": "く",
       "pitch": "A3",
@@ -10912,7 +10913,7 @@
     {
       "id": 495,
       "kind": "note",
-      "startSec": 173.608091,
+      "startSec": 171.608091,
       "durationSec": 0.05,
       "phoneme": "な",
       "pitch": "A#3",
@@ -10934,7 +10935,7 @@
     {
       "id": 496,
       "kind": "note",
-      "startSec": 173.697864,
+      "startSec": 171.697864,
       "durationSec": 0.15,
       "phoneme": "る",
       "pitch": "C4",
@@ -10956,7 +10957,7 @@
     {
       "id": 497,
       "kind": "note",
-      "startSec": 173.858091,
+      "startSec": 171.858091,
       "durationSec": 0.139767,
       "phoneme": "の",
       "pitch": "D4",
@@ -10978,7 +10979,7 @@
     {
       "id": 498,
       "kind": "note",
-      "startSec": 173.997864,
+      "startSec": 171.997864,
       "durationSec": 0.05,
       "phoneme": "が",
       "pitch": "C#4",
@@ -11000,7 +11001,7 @@
     {
       "id": 499,
       "kind": "note",
-      "startSec": 174.158091,
+      "startSec": 172.158091,
       "durationSec": 0.070455,
       "phoneme": "こ",
       "pitch": "A3",
@@ -11022,7 +11023,7 @@
     {
       "id": 500,
       "kind": "note",
-      "startSec": 174.278545,
+      "startSec": 172.278545,
       "durationSec": 0.05,
       "phoneme": "わ",
       "pitch": "A#3",
@@ -11044,7 +11045,7 @@
     {
       "id": 501,
       "kind": "note",
-      "startSec": 174.368318,
+      "startSec": 172.368318,
       "durationSec": 0.110227,
       "phoneme": "い",
       "pitch": "C4",
@@ -11066,7 +11067,7 @@
     {
       "id": 502,
       "kind": "note",
-      "startSec": 174.478546,
+      "startSec": 172.478546,
       "durationSec": 0.049994,
       "phoneme": "の",
       "pitch": "C#4",
@@ -11088,7 +11089,7 @@
     {
       "id": 503,
       "kind": "note",
-      "startSec": 174.528545,
+      "startSec": 172.528545,
       "durationSec": 0.089773,
       "phoneme": "か",
       "pitch": "D4",
@@ -11110,7 +11111,7 @@
     {
       "id": 504,
       "kind": "note",
-      "startSec": 174.797863,
+      "startSec": 172.797863,
       "durationSec": 0.089773,
       "phoneme": "く",
       "pitch": "A#3",
@@ -11132,7 +11133,7 @@
     {
       "id": 505,
       "kind": "note",
-      "startSec": 174.887637,
+      "startSec": 172.887637,
       "durationSec": 0.1,
       "phoneme": "れ",
       "pitch": "B3",
@@ -11154,7 +11155,7 @@
     {
       "id": 506,
       "kind": "note",
-      "startSec": 174.987636,
+      "startSec": 172.987636,
       "durationSec": 0.129545,
       "phoneme": "ー",
       "pitch": "C4",
@@ -11176,7 +11177,7 @@
     {
       "id": 507,
       "kind": "note",
-      "startSec": 175.208091,
+      "startSec": 173.208091,
       "durationSec": 0.1,
       "phoneme": "た",
       "pitch": "D4",
@@ -11198,7 +11199,7 @@
     {
       "id": 508,
       "kind": "note",
-      "startSec": 175.378546,
+      "startSec": 173.378546,
       "durationSec": 0.05,
       "phoneme": "きょ",
       "pitch": "D#4",
@@ -11220,7 +11221,7 @@
     {
       "id": 509,
       "kind": "note",
-      "startSec": 175.458091,
+      "startSec": 173.458091,
       "durationSec": 0.070449,
       "phoneme": "う",
       "pitch": "F4",
@@ -11242,7 +11243,7 @@
     {
       "id": 510,
       "kind": "note",
-      "startSec": 175.528546,
+      "startSec": 173.528546,
       "durationSec": 0.060227,
       "phoneme": "き",
       "pitch": "E4",
@@ -11264,7 +11265,7 @@
     {
       "id": 511,
       "kind": "note",
-      "startSec": 176.128546,
+      "startSec": 174.128546,
       "durationSec": 0.139773,
       "phoneme": "ば",
       "pitch": "G4",
@@ -11286,7 +11287,7 @@
     {
       "id": 512,
       "kind": "note",
-      "startSec": 176.987637,
+      "startSec": 174.987637,
       "durationSec": 0.089773,
       "phoneme": "い",
       "pitch": "C#3",
@@ -11308,7 +11309,7 @@
     {
       "id": 513,
       "kind": "note",
-      "startSec": 177.118318,
+      "startSec": 175.118318,
       "durationSec": 0.17954,
       "phoneme": "す",
       "pitch": "A2",
@@ -11330,7 +11331,7 @@
     {
       "id": 514,
       "kind": "note",
-      "startSec": 177.297864,
+      "startSec": 175.297864,
       "durationSec": 0.939773,
       "phoneme": "た",
       "pitch": "D3",
@@ -11352,7 +11353,7 @@
     {
       "id": 515,
       "kind": "note",
-      "startSec": 178.328545,
+      "startSec": 176.328545,
       "durationSec": 0.05,
       "phoneme": "ん",
       "pitch": "A2",
@@ -11374,7 +11375,7 @@
     {
       "id": 516,
       "kind": "note",
-      "startSec": 180.028546,
+      "startSec": 178.028546,
       "durationSec": 0.05,
       "phoneme": "だ",
       "pitch": "C4",
@@ -11396,7 +11397,7 @@
     {
       "id": 517,
       "kind": "note",
-      "startSec": 180.137637,
+      "startSec": 178.137637,
       "durationSec": 0.170455,
       "phoneme": "ー",
       "pitch": "D4",
@@ -11418,7 +11419,7 @@
     {
       "id": 518,
       "kind": "note",
-      "startSec": 180.818318,
+      "startSec": 178.818318,
       "durationSec": 0.129545,
       "phoneme": "み",
       "pitch": "D3",
@@ -11440,7 +11441,7 @@
     {
       "id": 519,
       "kind": "note",
-      "startSec": 181.028545,
+      "startSec": 179.028545,
       "durationSec": 0.260227,
       "phoneme": "て",
       "pitch": "A3",
@@ -11462,7 +11463,7 @@
     {
       "id": 520,
       "kind": "note",
-      "startSec": 181.937637,
+      "startSec": 179.937637,
       "durationSec": 0.060227,
       "phoneme": "み",
       "pitch": "C3",
@@ -11484,7 +11485,7 @@
     {
       "id": 521,
       "kind": "note",
-      "startSec": 182.378545,
+      "startSec": 180.378545,
       "durationSec": 0.1,
       "phoneme": "ぬ",
       "pitch": "G4",
@@ -11506,7 +11507,7 @@
     {
       "id": 522,
       "kind": "note",
-      "startSec": 182.478545,
+      "startSec": 180.478545,
       "durationSec": 0.069318,
       "phoneme": "ふ",
       "pitch": "G#4",
@@ -11528,7 +11529,7 @@
     {
       "id": 523,
       "kind": "note",
-      "startSec": 182.547864,
+      "startSec": 180.547864,
       "durationSec": 0.060227,
       "phoneme": "り",
       "pitch": "G4",
@@ -11550,7 +11551,7 @@
     {
       "id": 524,
       "kind": "note",
-      "startSec": 182.828545,
+      "startSec": 180.828545,
       "durationSec": 0.060227,
       "phoneme": "な",
       "pitch": "C3",
@@ -11572,7 +11573,7 @@
     {
       "id": 525,
       "kind": "note",
-      "startSec": 183.037636,
+      "startSec": 181.037636,
       "durationSec": 0.1,
       "phoneme": "く",
       "pitch": "C3",
@@ -11594,7 +11595,7 @@
     {
       "id": 526,
       "kind": "note",
-      "startSec": 183.608091,
+      "startSec": 181.608091,
       "durationSec": 0.120454,
       "phoneme": "こ",
       "pitch": "C#3",
@@ -11616,7 +11617,7 @@
     {
       "id": 527,
       "kind": "note",
-      "startSec": 183.747864,
+      "startSec": 181.747864,
       "durationSec": 0.220455,
       "phoneme": "も",
       "pitch": "G#4",
@@ -11638,7 +11639,7 @@
     {
       "id": 528,
       "kind": "note",
-      "startSec": 184.368318,
+      "startSec": 182.368318,
       "durationSec": 0.110227,
       "phoneme": "だ",
       "pitch": "G#4",
@@ -11660,7 +11661,7 @@
     {
       "id": 529,
       "kind": "note",
-      "startSec": 184.868318,
+      "startSec": 182.868318,
       "durationSec": 0.420454,
       "phoneme": "ま",
       "pitch": "G#4",
@@ -11682,7 +11683,7 @@
     {
       "id": 530,
       "kind": "note",
-      "startSec": 185.308091,
+      "startSec": 183.308091,
       "durationSec": 0.049995,
       "phoneme": "ー",
       "pitch": "F#4",
@@ -11704,7 +11705,7 @@
     {
       "id": 531,
       "kind": "note",
-      "startSec": 185.358091,
+      "startSec": 183.358091,
       "durationSec": 0.089773,
       "phoneme": "る",
       "pitch": "G4",
@@ -11726,7 +11727,7 @@
     {
       "id": 532,
       "kind": "note",
-      "startSec": 186.687636,
+      "startSec": 184.687636,
       "durationSec": 0.120454,
       "phoneme": "ど",
       "pitch": "F4",
@@ -11748,7 +11749,7 @@
     {
       "id": 533,
       "kind": "note",
-      "startSec": 186.878545,
+      "startSec": 184.878545,
       "durationSec": 0.049995,
       "phoneme": "く",
       "pitch": "G4",
@@ -11770,7 +11771,7 @@
     {
       "id": 534,
       "kind": "note",
-      "startSec": 186.928546,
+      "startSec": 184.928546,
       "durationSec": 0.179546,
       "phoneme": "お",
       "pitch": "G#4",
@@ -11792,7 +11793,7 @@
     {
       "id": 535,
       "kind": "note",
-      "startSec": 187.568318,
+      "startSec": 185.568318,
       "durationSec": 0.05,
       "phoneme": "は",
       "pitch": "F#4",
@@ -11814,7 +11815,7 @@
     {
       "id": 536,
       "kind": "note",
-      "startSec": 187.637637,
+      "startSec": 185.637637,
       "durationSec": 0.079545,
       "phoneme": "き",
       "pitch": "G#4",
@@ -11836,7 +11837,7 @@
     {
       "id": 537,
       "kind": "note",
-      "startSec": 187.718318,
+      "startSec": 185.718318,
       "durationSec": 0.070455,
       "phoneme": "だ",
       "pitch": "G#3",
@@ -11858,7 +11859,7 @@
     {
       "id": 538,
       "kind": "note",
-      "startSec": 187.837636,
+      "startSec": 185.837636,
       "durationSec": 0.060222,
       "phoneme": "す",
       "pitch": "A3",
@@ -11880,7 +11881,7 @@
     {
       "id": 539,
       "kind": "note",
-      "startSec": 187.897864,
+      "startSec": 185.897864,
       "durationSec": 0.25,
       "phoneme": "も",
       "pitch": "A#2",
@@ -11902,7 +11903,7 @@
     {
       "id": 540,
       "kind": "note",
-      "startSec": 188.147863,
+      "startSec": 186.147863,
       "durationSec": 0.05,
       "phoneme": "う",
       "pitch": "B2",
@@ -11924,7 +11925,7 @@
     {
       "id": 541,
       "kind": "note",
-      "startSec": 188.208091,
+      "startSec": 186.208091,
       "durationSec": 0.15,
       "phoneme": "い",
       "pitch": "C4",
@@ -11946,7 +11947,7 @@
     {
       "id": 542,
       "kind": "note",
-      "startSec": 188.737636,
+      "startSec": 186.737636,
       "durationSec": 0.1,
       "phoneme": "お",
       "pitch": "B3",
@@ -11968,7 +11969,7 @@
     {
       "id": 543,
       "kind": "note",
-      "startSec": 188.878546,
+      "startSec": 186.878546,
       "durationSec": 0.060227,
       "phoneme": "か",
       "pitch": "F#4",
@@ -11990,7 +11991,7 @@
     {
       "id": 544,
       "kind": "note",
-      "startSec": 189.228545,
+      "startSec": 187.228545,
       "durationSec": 0.070455,
       "phoneme": "わ",
       "pitch": "A#3",
@@ -12012,7 +12013,7 @@
     {
       "id": 545,
       "kind": "note",
-      "startSec": 189.397864,
+      "startSec": 187.397864,
       "durationSec": 0.070455,
       "phoneme": "ら",
       "pitch": "F4",
@@ -12034,7 +12035,7 @@
     {
       "id": 546,
       "kind": "note",
-      "startSec": 189.547864,
+      "startSec": 187.547864,
       "durationSec": 0.139773,
       "phoneme": "ぬ",
       "pitch": "G#4",
@@ -12056,7 +12057,7 @@
     {
       "id": 547,
       "kind": "note",
-      "startSec": 189.887637,
+      "startSec": 187.887637,
       "durationSec": 0.070455,
       "phoneme": "きょ",
       "pitch": "G#3",
@@ -12078,7 +12079,7 @@
     {
       "id": 548,
       "kind": "note",
-      "startSec": 189.978545,
+      "startSec": 187.978545,
       "durationSec": 0.089773,
       "phoneme": "う",
       "pitch": "A#3",
@@ -12100,7 +12101,7 @@
     {
       "id": 549,
       "kind": "note",
-      "startSec": 190.187637,
+      "startSec": 188.187637,
       "durationSec": 0.179546,
       "phoneme": "に",
       "pitch": "G#4",
@@ -12122,7 +12123,7 @@
     {
       "id": 550,
       "kind": "note",
-      "startSec": 190.518318,
+      "startSec": 188.518318,
       "durationSec": 0.060227,
       "phoneme": "ば",
       "pitch": "D3",
@@ -12144,7 +12145,7 @@
     {
       "id": 551,
       "kind": "note",
-      "startSec": 190.637637,
+      "startSec": 188.637637,
       "durationSec": 0.170455,
       "phoneme": "い",
       "pitch": "D#3",
@@ -12166,7 +12167,7 @@
     {
       "id": 552,
       "kind": "note",
-      "startSec": 190.808091,
+      "startSec": 188.808091,
       "durationSec": 0.060221,
       "phoneme": "す",
       "pitch": "D3",
@@ -12188,7 +12189,7 @@
     {
       "id": 553,
       "kind": "note",
-      "startSec": 190.868318,
+      "startSec": 188.868318,
       "durationSec": 0.139773,
       "phoneme": "た",
       "pitch": "C#3",
@@ -12210,7 +12211,7 @@
     {
       "id": 554,
       "kind": "note",
-      "startSec": 191.008091,
+      "startSec": 189.008091,
       "durationSec": 0.170455,
       "phoneme": "ー",
       "pitch": "C3",
@@ -12232,7 +12233,7 @@
     {
       "id": 555,
       "kind": "note",
-      "startSec": 191.178545,
+      "startSec": 189.178545,
       "durationSec": 0.139773,
       "phoneme": "ん",
       "pitch": "C#3",
@@ -12254,7 +12255,7 @@
     {
       "id": 556,
       "kind": "note",
-      "startSec": 191.368318,
+      "startSec": 189.368318,
       "durationSec": 0.110227,
       "phoneme": "だ",
       "pitch": "C4",
@@ -12276,7 +12277,7 @@
     {
       "id": 557,
       "kind": "note",
-      "startSec": 191.478545,
+      "startSec": 189.478545,
       "durationSec": 0.059091,
       "phoneme": "ー",
       "pitch": "B3",
@@ -12298,7 +12299,7 @@
     {
       "id": 558,
       "kind": "note",
-      "startSec": 191.537637,
+      "startSec": 189.537637,
       "durationSec": 0.1,
       "phoneme": "な",
       "pitch": "A#3",
@@ -12320,7 +12321,7 @@
     {
       "id": 559,
       "kind": "note",
-      "startSec": 191.708091,
+      "startSec": 189.708091,
       "durationSec": 0.1,
       "phoneme": "に",
       "pitch": "G#3",
@@ -12342,7 +12343,7 @@
     {
       "id": 560,
       "kind": "note",
-      "startSec": 193.028545,
+      "startSec": 191.028545,
       "durationSec": 0.119318,
       "phoneme": "が",
       "pitch": "G#3",
@@ -12364,7 +12365,7 @@
     {
       "id": 561,
       "kind": "note",
-      "startSec": 193.147864,
+      "startSec": 191.147864,
       "durationSec": 0.079545,
       "phoneme": "こ",
       "pitch": "A3",
@@ -12386,7 +12387,7 @@
     {
       "id": 562,
       "kind": "note",
-      "startSec": 193.237636,
+      "startSec": 191.237636,
       "durationSec": 0.089773,
       "phoneme": "の",
       "pitch": "A#4",
@@ -12408,7 +12409,7 @@
     {
       "id": 563,
       "kind": "note",
-      "startSec": 193.368318,
+      "startSec": 191.368318,
       "durationSec": 0.149995,
       "phoneme": "み",
       "pitch": "C5",
@@ -12430,7 +12431,7 @@
     {
       "id": 564,
       "kind": "note",
-      "startSec": 193.518318,
+      "startSec": 191.518318,
       "durationSec": 0.05,
       "phoneme": "に",
       "pitch": "C#5",
@@ -12452,7 +12453,7 @@
     {
       "id": 565,
       "kind": "note",
-      "startSec": 193.687636,
+      "startSec": 191.687636,
       "durationSec": 0.129545,
       "phoneme": "ふ",
       "pitch": "D#3",
@@ -12474,7 +12475,7 @@
     {
       "id": 566,
       "kind": "note",
-      "startSec": 193.868318,
+      "startSec": 191.868318,
       "durationSec": 0.320455,
       "phoneme": "り",
       "pitch": "C3",
@@ -12496,7 +12497,7 @@
     {
       "id": 567,
       "kind": "note",
-      "startSec": 194.408091,
+      "startSec": 192.408091,
       "durationSec": 0.070455,
       "phoneme": "か",
       "pitch": "C5",
@@ -12518,7 +12519,7 @@
     {
       "id": 568,
       "kind": "note",
-      "startSec": 194.647864,
+      "startSec": 192.647864,
       "durationSec": 0.05,
       "phoneme": "か",
       "pitch": "A2",
@@ -12540,7 +12541,7 @@
     {
       "id": 569,
       "kind": "note",
-      "startSec": 194.737636,
+      "startSec": 192.737636,
       "durationSec": 0.05,
       "phoneme": "ろ",
       "pitch": "G#3",
@@ -12562,7 +12563,7 @@
     {
       "id": 570,
       "kind": "note",
-      "startSec": 194.847864,
+      "startSec": 192.847864,
       "durationSec": 0.1,
       "phoneme": "う",
       "pitch": "A#2",
@@ -12584,7 +12585,7 @@
     {
       "id": 571,
       "kind": "note",
-      "startSec": 195.037636,
+      "startSec": 193.037636,
       "durationSec": 0.15,
       "phoneme": "と",
       "pitch": "G#3",
@@ -12606,7 +12607,7 @@
     {
       "id": 572,
       "kind": "note",
-      "startSec": 195.187636,
+      "startSec": 193.187636,
       "durationSec": 0.070455,
       "phoneme": "み",
       "pitch": "A3",
@@ -12628,7 +12629,7 @@
     {
       "id": 573,
       "kind": "note",
-      "startSec": 195.297864,
+      "startSec": 193.297864,
       "durationSec": 0.2,
       "phoneme": "か",
       "pitch": "A#2",
@@ -12650,7 +12651,7 @@
     {
       "id": 574,
       "kind": "note",
-      "startSec": 195.547864,
+      "startSec": 193.547864,
       "durationSec": 0.429545,
       "phoneme": "た",
       "pitch": "C#3",
@@ -12672,7 +12673,7 @@
     {
       "id": 575,
       "kind": "note",
-      "startSec": 196.037637,
+      "startSec": 194.037637,
       "durationSec": 0.139773,
       "phoneme": "で",
       "pitch": "C3",
@@ -12694,7 +12695,7 @@
     {
       "id": 576,
       "kind": "note",
-      "startSec": 196.368318,
+      "startSec": 194.368318,
       "durationSec": 0.15,
       "phoneme": "い",
       "pitch": "A#2",
@@ -12716,7 +12717,7 @@
     {
       "id": 577,
       "kind": "note",
-      "startSec": 196.697863,
+      "startSec": 194.697863,
       "durationSec": 0.129545,
       "phoneme": "た",
       "pitch": "G#3",
@@ -12738,7 +12739,7 @@
     {
       "id": 578,
       "kind": "note",
-      "startSec": 197.047864,
+      "startSec": 195.047864,
       "durationSec": 0.260222,
       "phoneme": "ー",
       "pitch": "A#3",
@@ -12760,7 +12761,7 @@
     {
       "id": 579,
       "kind": "note",
-      "startSec": 197.308091,
+      "startSec": 195.308091,
       "durationSec": 0.089773,
       "phoneme": "い",
       "pitch": "B3",
@@ -12782,7 +12783,7 @@
     {
       "id": 580,
       "kind": "note",
-      "startSec": 197.397864,
+      "startSec": 195.397864,
       "durationSec": 0.070455,
       "phoneme": "ん",
       "pitch": "A#3",
@@ -12804,7 +12805,7 @@
     {
       "id": 581,
       "kind": "note",
-      "startSec": 197.868318,
+      "startSec": 195.868318,
       "durationSec": 0.510227,
       "phoneme": "だ",
       "pitch": "G#3",
@@ -12826,7 +12827,7 @@
     {
       "id": 582,
       "kind": "note",
-      "startSec": 198.458091,
+      "startSec": 196.458091,
       "durationSec": 0.089773,
       "phoneme": "だ",
       "pitch": "G3",
@@ -12848,7 +12849,7 @@
     {
       "id": 583,
       "kind": "note",
-      "startSec": 200.218318,
+      "startSec": 198.218318,
       "durationSec": 0.220455,
       "phoneme": "け",
       "pitch": "G#3",
@@ -12870,7 +12871,7 @@
     {
       "id": 584,
       "kind": "note",
-      "startSec": 200.568318,
+      "startSec": 198.568318,
       "durationSec": 0.060227,
       "phoneme": "ど",
       "pitch": "G#4",
@@ -12892,7 +12893,7 @@
     {
       "id": 585,
       "kind": "note",
-      "startSec": 200.647864,
+      "startSec": 198.647864,
       "durationSec": 0.079545,
       "phoneme": "こ",
       "pitch": "A#4",
@@ -12914,7 +12915,7 @@
     {
       "id": 586,
       "kind": "note",
-      "startSec": 200.728546,
+      "startSec": 198.728546,
       "durationSec": 0.060227,
       "phoneme": "こ",
       "pitch": "A#3",
@@ -12936,7 +12937,7 @@
     {
       "id": 587,
       "kind": "note",
-      "startSec": 200.868318,
+      "startSec": 198.868318,
       "durationSec": 0.260227,
       "phoneme": "ろ",
       "pitch": "G#4",
@@ -12958,7 +12959,7 @@
     {
       "id": 588,
       "kind": "note",
-      "startSec": 201.197863,
+      "startSec": 199.197863,
       "durationSec": 0.3,
       "phoneme": "の",
       "pitch": "A#3",
@@ -12980,7 +12981,7 @@
     {
       "id": 589,
       "kind": "note",
-      "startSec": 201.587637,
+      "startSec": 199.587637,
       "durationSec": 0.1,
       "phoneme": "ど",
       "pitch": "C#3",
@@ -13002,7 +13003,7 @@
     {
       "id": 590,
       "kind": "note",
-      "startSec": 201.908091,
+      "startSec": 199.908091,
       "durationSec": 0.060227,
       "phoneme": "こ",
       "pitch": "C3",
@@ -13024,7 +13025,7 @@
     {
       "id": 591,
       "kind": "note",
-      "startSec": 202.178545,
+      "startSec": 200.178545,
       "durationSec": 0.05,
       "phoneme": "か",
       "pitch": "G4",
@@ -13046,7 +13047,7 @@
     {
       "id": 592,
       "kind": "note",
-      "startSec": 202.287636,
+      "startSec": 200.287636,
       "durationSec": 0.05,
       "phoneme": "で",
       "pitch": "G#4",
@@ -13068,7 +13069,7 @@
     {
       "id": 593,
       "kind": "note",
-      "startSec": 202.368318,
+      "startSec": 200.368318,
       "durationSec": 0.110227,
       "phoneme": "お",
       "pitch": "G4",
@@ -13090,7 +13091,7 @@
     {
       "id": 594,
       "kind": "note",
-      "startSec": 202.528546,
+      "startSec": 200.528546,
       "durationSec": 0.1,
       "phoneme": "そ",
       "pitch": "F#4",
@@ -13112,7 +13113,7 @@
     {
       "id": 595,
       "kind": "note",
-      "startSec": 202.697863,
+      "startSec": 200.697863,
       "durationSec": 0.1,
       "phoneme": "ら",
       "pitch": "F4",
@@ -13134,7 +13135,7 @@
     {
       "id": 596,
       "kind": "note",
-      "startSec": 202.887636,
+      "startSec": 200.887636,
       "durationSec": 0.15,
       "phoneme": "く",
       "pitch": "C#3",
@@ -13156,7 +13157,7 @@
     {
       "id": 597,
       "kind": "note",
-      "startSec": 203.037636,
+      "startSec": 201.037636,
       "durationSec": 0.070455,
       "phoneme": "あ",
       "pitch": "G#3",
@@ -13178,7 +13179,7 @@
     {
       "id": 598,
       "kind": "note",
-      "startSec": 203.137636,
+      "startSec": 201.137636,
       "durationSec": 0.089773,
       "phoneme": "き",
       "pitch": "A4",
@@ -13200,7 +13201,7 @@
     {
       "id": 599,
       "kind": "note",
-      "startSec": 203.228545,
+      "startSec": 201.228545,
       "durationSec": 0.060227,
       "phoneme": "ら",
       "pitch": "G#4",
@@ -13222,7 +13223,7 @@
     {
       "id": 600,
       "kind": "note",
-      "startSec": 203.508091,
+      "startSec": 201.508091,
       "durationSec": 0.160227,
       "phoneme": "め",
       "pitch": "G#3",
@@ -13244,7 +13245,7 @@
     {
       "id": 601,
       "kind": "note",
-      "startSec": 203.847864,
+      "startSec": 201.847864,
       "durationSec": 0.049994,
       "phoneme": "ちゃ",
       "pitch": "D3",
@@ -13266,7 +13267,7 @@
     {
       "id": 602,
       "kind": "note",
-      "startSec": 203.897863,
+      "startSec": 201.897863,
       "durationSec": 0.05,
       "phoneme": "ー",
       "pitch": "C#3",
@@ -13288,7 +13289,7 @@
     {
       "id": 603,
       "kind": "rest",
-      "startSec": 203.968318,
+      "startSec": 201.968318,
       "durationSec": 0.189773,
       "phoneme": "っ",
       "pitch": "D#3",
@@ -13309,7 +13310,7 @@
     {
       "id": 604,
       "kind": "note",
-      "startSec": 204.197863,
+      "startSec": 202.197863,
       "durationSec": 0.170455,
       "phoneme": "た",
       "pitch": "C#3",
@@ -13331,7 +13332,7 @@
     {
       "id": 605,
       "kind": "note",
-      "startSec": 204.368318,
+      "startSec": 202.368318,
       "durationSec": 0.169318,
       "phoneme": "ん",
       "pitch": "C3",
@@ -13353,7 +13354,7 @@
     {
       "id": 606,
       "kind": "note",
-      "startSec": 204.537636,
+      "startSec": 202.537636,
       "durationSec": 0.129545,
       "phoneme": "だ",
       "pitch": "C#3",
@@ -13375,7 +13376,7 @@
     {
       "id": 607,
       "kind": "note",
-      "startSec": 204.668318,
+      "startSec": 202.668318,
       "durationSec": 0.139773,
       "phoneme": "す",
       "pitch": "C3",
@@ -13397,7 +13398,7 @@
     {
       "id": 608,
       "kind": "note",
-      "startSec": 204.868318,
+      "startSec": 202.868318,
       "durationSec": 0.110227,
       "phoneme": "で",
       "pitch": "A#2",
@@ -13419,7 +13420,7 @@
     {
       "id": 609,
       "kind": "note",
-      "startSec": 204.978545,
+      "startSec": 202.978545,
       "durationSec": 0.049995,
       "phoneme": "に",
       "pitch": "A3",
@@ -13441,7 +13442,7 @@
     {
       "id": 610,
       "kind": "note",
-      "startSec": 205.028545,
+      "startSec": 203.028545,
       "durationSec": 0.110227,
       "phoneme": "あ",
       "pitch": "G#3",
@@ -13463,7 +13464,7 @@
     {
       "id": 611,
       "kind": "note",
-      "startSec": 205.197864,
+      "startSec": 203.197864,
       "durationSec": 0.079545,
       "phoneme": "い",
       "pitch": "D#3",
@@ -13485,7 +13486,7 @@
     {
       "id": 612,
       "kind": "note",
-      "startSec": 205.328545,
+      "startSec": 203.328545,
       "durationSec": 0.049995,
       "phoneme": "も",
       "pitch": "F#4",
@@ -13507,7 +13508,7 @@
     {
       "id": 613,
       "kind": "note",
-      "startSec": 205.378546,
+      "startSec": 203.378546,
       "durationSec": 0.079545,
       "phoneme": "か",
       "pitch": "F4",
@@ -13529,7 +13530,7 @@
     {
       "id": 614,
       "kind": "note",
-      "startSec": 205.537636,
+      "startSec": 203.537636,
       "durationSec": 0.2,
       "phoneme": "わ",
       "pitch": "G#4",
@@ -13551,7 +13552,7 @@
     {
       "id": 615,
       "kind": "note",
-      "startSec": 205.808091,
+      "startSec": 203.808091,
       "durationSec": 0.089773,
       "phoneme": "ら",
       "pitch": "A4",
@@ -13573,7 +13574,7 @@
     {
       "id": 616,
       "kind": "note",
-      "startSec": 205.978546,
+      "startSec": 203.978546,
       "durationSec": 0.15,
       "phoneme": "ず",
       "pitch": "A#3",
@@ -13595,7 +13596,7 @@
     {
       "id": 617,
       "kind": "note",
-      "startSec": 206.168318,
+      "startSec": 204.168318,
       "durationSec": 0.170455,
       "phoneme": "きょ",
       "pitch": "G#4",
@@ -13617,7 +13618,7 @@
     {
       "id": 618,
       "kind": "note",
-      "startSec": 206.537637,
+      "startSec": 204.537637,
       "durationSec": 0.049994,
       "phoneme": "う",
       "pitch": "G#3",
@@ -13639,7 +13640,7 @@
     {
       "id": 619,
       "kind": "note",
-      "startSec": 206.587636,
+      "startSec": 204.587636,
       "durationSec": 0.05,
       "phoneme": "お",
       "pitch": "D3",
@@ -13661,7 +13662,7 @@
     {
       "id": 620,
       "kind": "note",
-      "startSec": 206.858091,
+      "startSec": 204.858091,
       "durationSec": 0.049994,
       "phoneme": "ば",
       "pitch": "G#4",
@@ -13683,7 +13684,7 @@
     {
       "id": 621,
       "kind": "note",
-      "startSec": 206.908091,
+      "startSec": 204.908091,
       "durationSec": 0.2,
       "phoneme": "い",
       "pitch": "G4",
@@ -13705,7 +13706,7 @@
     {
       "id": 622,
       "kind": "note",
-      "startSec": 207.108091,
+      "startSec": 205.108091,
       "durationSec": 0.05,
       "phoneme": "す",
       "pitch": "G#4",
@@ -13727,7 +13728,7 @@
     {
       "id": 623,
       "kind": "note",
-      "startSec": 207.178546,
+      "startSec": 205.178546,
       "durationSec": 0.110227,
       "phoneme": "た",
       "pitch": "A#3",
@@ -13749,7 +13750,7 @@
     {
       "id": 624,
       "kind": "note",
-      "startSec": 208.058091,
+      "startSec": 206.058091,
       "durationSec": 0.05,
       "phoneme": "ん",
       "pitch": "D#4",
@@ -13771,7 +13772,7 @@
     {
       "id": 625,
       "kind": "note",
-      "startSec": 208.128545,
+      "startSec": 206.128545,
       "durationSec": 0.210227,
       "phoneme": "ど",
       "pitch": "F4",
@@ -13793,7 +13794,7 @@
     {
       "id": 626,
       "kind": "note",
-      "startSec": 208.378546,
+      "startSec": 206.378546,
       "durationSec": 0.1,
       "phoneme": "ー",
       "pitch": "G#4",
@@ -13815,7 +13816,7 @@
     {
       "id": 627,
       "kind": "note",
-      "startSec": 208.528546,
+      "startSec": 206.528546,
       "durationSec": 0.139767,
       "phoneme": "そ",
       "pitch": "G#4",
@@ -13837,7 +13838,7 @@
     {
       "id": 628,
       "kind": "note",
-      "startSec": 208.668318,
+      "startSec": 206.668318,
       "durationSec": 0.060227,
       "phoneme": "れ",
       "pitch": "A4",
@@ -13859,7 +13860,7 @@
     {
       "id": 629,
       "kind": "note",
-      "startSec": 208.797864,
+      "startSec": 206.797864,
       "durationSec": 0.060227,
       "phoneme": "で",
       "pitch": "A#4",
@@ -13881,7 +13882,7 @@
     {
       "id": 630,
       "kind": "note",
-      "startSec": 208.897864,
+      "startSec": 206.897864,
       "durationSec": 0.089773,
       "phoneme": "も",
       "pitch": "G#4",
@@ -13903,7 +13904,7 @@
     {
       "id": 631,
       "kind": "note",
-      "startSec": 209.197864,
+      "startSec": 207.197864,
       "durationSec": 0.1,
       "phoneme": "こ",
       "pitch": "G#4",
@@ -13925,7 +13926,7 @@
     {
       "id": 632,
       "kind": "note",
-      "startSec": 209.537637,
+      "startSec": 207.537637,
       "durationSec": 0.110227,
       "phoneme": "こ",
       "pitch": "G3",
@@ -13947,7 +13948,7 @@
     {
       "id": 633,
       "kind": "note",
-      "startSec": 209.697864,
+      "startSec": 207.697864,
       "durationSec": 0.110227,
       "phoneme": "ろ",
       "pitch": "G#3",
@@ -13969,7 +13970,7 @@
     {
       "id": 634,
       "kind": "note",
-      "startSec": 210.197863,
+      "startSec": 208.197863,
       "durationSec": 0.079545,
       "phoneme": "の",
       "pitch": "C5",
@@ -13991,7 +13992,7 @@
     {
       "id": 635,
       "kind": "note",
-      "startSec": 210.278545,
+      "startSec": 208.278545,
       "durationSec": 0.05,
       "phoneme": "ど",
       "pitch": "B4",
@@ -14013,7 +14014,7 @@
     {
       "id": 636,
       "kind": "note",
-      "startSec": 210.368318,
+      "startSec": 208.368318,
       "durationSec": 0.1,
       "phoneme": "こ",
       "pitch": "A#2",
@@ -14035,7 +14036,7 @@
     {
       "id": 637,
       "kind": "note",
-      "startSec": 212.108091,
+      "startSec": 210.108091,
       "durationSec": 0.05,
       "phoneme": "か",
       "pitch": "G3",
@@ -14057,7 +14058,7 @@
     {
       "id": 638,
       "kind": "note",
-      "startSec": 213.368318,
+      "startSec": 211.368318,
       "durationSec": 0.1,
       "phoneme": "で",
       "pitch": "F4",
@@ -14079,7 +14080,7 @@
     {
       "id": 639,
       "kind": "note",
-      "startSec": 213.558091,
+      "startSec": 211.558091,
       "durationSec": 0.220455,
       "phoneme": "か",
       "pitch": "G#3",
@@ -14101,7 +14102,7 @@
     {
       "id": 640,
       "kind": "note",
-      "startSec": 213.787636,
+      "startSec": 211.787636,
       "durationSec": 0.1,
       "phoneme": "な",
       "pitch": "A4",
@@ -14123,7 +14124,7 @@
     {
       "id": 641,
       "kind": "note",
-      "startSec": 213.887637,
+      "startSec": 211.887637,
       "durationSec": 0.060227,
       "phoneme": "ら",
       "pitch": "G#4",
@@ -14145,7 +14146,7 @@
     {
       "id": 642,
       "kind": "note",
-      "startSec": 214.197864,
+      "startSec": 212.197864,
       "durationSec": 0.139773,
       "phoneme": "ず",
       "pitch": "G#3",
@@ -14167,7 +14168,7 @@
     {
       "id": 643,
       "kind": "note",
-      "startSec": 215.547864,
+      "startSec": 213.547864,
       "durationSec": 0.089767,
       "phoneme": "い",
       "pitch": "A#3",
@@ -14189,7 +14190,7 @@
     {
       "id": 644,
       "kind": "note",
-      "startSec": 215.637636,
+      "startSec": 213.637636,
       "durationSec": 0.060227,
       "phoneme": "つ",
       "pitch": "A3",
@@ -14211,7 +14212,7 @@
     {
       "id": 645,
       "kind": "note",
-      "startSec": 215.697864,
+      "startSec": 213.697864,
       "durationSec": 0.120454,
       "phoneme": "で",
       "pitch": "G#3",
@@ -14233,7 +14234,7 @@
     {
       "id": 646,
       "kind": "note",
-      "startSec": 216.047863,
+      "startSec": 214.047863,
       "durationSec": 0.079545,
       "phoneme": "も",
       "pitch": "F4",
@@ -14255,7 +14256,7 @@
     {
       "id": 647,
       "kind": "note",
-      "startSec": 216.208091,
+      "startSec": 214.208091,
       "durationSec": 0.17954,
       "phoneme": "よ",
       "pitch": "G#4",
@@ -14277,7 +14278,7 @@
     {
       "id": 648,
       "kind": "note",
-      "startSec": 216.387636,
+      "startSec": 214.387636,
       "durationSec": 0.05,
       "phoneme": "り",
       "pitch": "G4",
@@ -14299,7 +14300,7 @@
     {
       "id": 649,
       "kind": "note",
-      "startSec": 216.558091,
+      "startSec": 214.558091,
       "durationSec": 0.060227,
       "phoneme": "そ",
       "pitch": "C#3",
@@ -14321,7 +14322,7 @@
     {
       "id": 650,
       "kind": "note",
-      "startSec": 216.797863,
+      "startSec": 214.797863,
       "durationSec": 0.070455,
       "phoneme": "ー",
       "pitch": "G#4",
@@ -14343,7 +14344,7 @@
     {
       "id": 651,
       "kind": "rest",
-      "startSec": 216.878545,
+      "startSec": 214.878545,
       "durationSec": 0.1,
       "phoneme": "っ",
       "pitch": "G#3",
@@ -14364,7 +14365,7 @@
     {
       "id": 652,
       "kind": "note",
-      "startSec": 216.978545,
+      "startSec": 214.978545,
       "durationSec": 0.05,
       "phoneme": "て",
       "pitch": "F3",
@@ -14386,7 +14387,7 @@
     {
       "id": 653,
       "kind": "note",
-      "startSec": 217.137636,
+      "startSec": 215.137636,
       "durationSec": 0.070455,
       "phoneme": "る",
       "pitch": "A4",
@@ -14408,7 +14409,7 @@
     {
       "id": 654,
       "kind": "note",
-      "startSec": 217.228546,
+      "startSec": 215.228546,
       "durationSec": 0.05,
       "phoneme": "か",
       "pitch": "C#3",
@@ -14430,7 +14431,7 @@
     {
       "id": 655,
       "kind": "note",
-      "startSec": 217.868318,
+      "startSec": 215.868318,
       "durationSec": 0.05,
       "phoneme": "ら",
       "pitch": "G#4",
@@ -14452,7 +14453,7 @@
     {
       "id": 656,
       "kind": "note",
-      "startSec": 218.208091,
+      "startSec": 216.208091,
       "durationSec": 0.1,
       "phoneme": "い",
       "pitch": "A#3",
@@ -14474,7 +14475,7 @@
     {
       "id": 657,
       "kind": "note",
-      "startSec": 218.347864,
+      "startSec": 216.347864,
       "durationSec": 0.110227,
       "phoneme": "ま",
       "pitch": "G#3",
@@ -14496,7 +14497,7 @@
     {
       "id": 658,
       "kind": "note",
-      "startSec": 218.787636,
+      "startSec": 216.787636,
       "durationSec": 0.2,
       "phoneme": "わ",
       "pitch": "F4",
@@ -14518,7 +14519,7 @@
     {
       "id": 659,
       "kind": "note",
-      "startSec": 218.987637,
+      "startSec": 216.987637,
       "durationSec": 0.070455,
       "phoneme": "ゆ",
       "pitch": "F#4",
@@ -14540,7 +14541,7 @@
     {
       "id": 660,
       "kind": "note",
-      "startSec": 219.078545,
+      "startSec": 217.078545,
       "durationSec": 0.25,
       "phoneme": "る",
       "pitch": "G#4",
@@ -14562,7 +14563,7 @@
     {
       "id": 661,
       "kind": "note",
-      "startSec": 219.337636,
+      "startSec": 217.337636,
       "durationSec": 0.070455,
       "phoneme": "し",
       "pitch": "A#4",
@@ -14584,7 +14585,7 @@
     {
       "id": 662,
       "kind": "note",
-      "startSec": 219.447864,
+      "startSec": 217.447864,
       "durationSec": 0.05,
       "phoneme": "て",
       "pitch": "G#4",
@@ -14606,7 +14607,7 @@
     {
       "id": 663,
       "kind": "note",
-      "startSec": 219.528545,
+      "startSec": 217.528545,
       "durationSec": 0.070455,
       "phoneme": "き",
       "pitch": "G#4",
@@ -14628,7 +14629,7 @@
     {
       "id": 664,
       "kind": "note",
-      "startSec": 219.868318,
+      "startSec": 217.868318,
       "durationSec": 0.060227,
       "phoneme": "み",
       "pitch": "G#4",
@@ -14650,7 +14651,7 @@
     {
       "id": 665,
       "kind": "note",
-      "startSec": 220.187637,
+      "startSec": 218.187637,
       "durationSec": 0.139773,
       "phoneme": "の",
       "pitch": "G4",
@@ -14672,7 +14673,7 @@
     {
       "id": 666,
       "kind": "note",
-      "startSec": 220.378546,
+      "startSec": 218.378546,
       "durationSec": 0.1,
       "phoneme": "ば",
       "pitch": "G#4",
@@ -14694,7 +14695,7 @@
     {
       "id": 667,
       "kind": "note",
-      "startSec": 220.478545,
+      "startSec": 218.478545,
       "durationSec": 0.05,
       "phoneme": "い",
       "pitch": "A4",
@@ -14716,7 +14717,7 @@
     {
       "id": 668,
       "kind": "note",
-      "startSec": 220.528546,
+      "startSec": 218.528546,
       "durationSec": 0.110227,
       "phoneme": "す",
       "pitch": "A#4",
@@ -14738,7 +14739,7 @@
     {
       "id": 669,
       "kind": "note",
-      "startSec": 220.728545,
+      "startSec": 218.728545,
       "durationSec": 0.089773,
       "phoneme": "た",
       "pitch": "C#3",
@@ -14760,7 +14761,7 @@
     {
       "id": 670,
       "kind": "note",
-      "startSec": 220.868318,
+      "startSec": 218.868318,
       "durationSec": 0.079545,
       "phoneme": "ん",
       "pitch": "C5",
@@ -14782,7 +14783,7 @@
     {
       "id": 671,
       "kind": "note",
-      "startSec": 220.947864,
+      "startSec": 218.947864,
       "durationSec": 0.05,
       "phoneme": "だ",
       "pitch": "B4",
@@ -14804,7 +14805,7 @@
     {
       "id": 672,
       "kind": "note",
-      "startSec": 221.037636,
+      "startSec": 219.037636,
       "durationSec": 0.110227,
       "phoneme": "ー",
       "pitch": "A#2",
