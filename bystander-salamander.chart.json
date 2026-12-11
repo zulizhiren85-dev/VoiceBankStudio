@@ -16,16 +16,16 @@
   "tempo": {
     "bpm": 110,
     "meter": "4/4",
-    "keyShift": -5
+    "keyShift": 0
   },
   "timeUnit": "seconds",
   "review": {
     "status": "audio-review-required",
     "verifiedAgainstAudio": false,
     "aliasCoverage": "all non-rest events assigned explicit aliases using supplied oto.ini pitch banks",
-    "sourcePitchSelection": "nearest available recording pitch to target pitch after keyShift -5",
-    "notes": "This chart remains a transcription draft. Uploaded vocal and instrumental durations differ by 8.853878 seconds, so their alignment must be measured before comparing onsets. 66 adjacent note transitions jump by at least an octave and require source-audio review. Consonant, vowel and release boundaries are not yet populated; do not treat the draft as a verified performance chart.",
-    "auditUpdated": "2026-12-05",
+    "sourcePitchSelection": "nearest available recording pitch to target pitch with no global transposition; any transposition must be explicit per user setting",
+    "notes": "This chart remains a transcription draft. Uploaded vocal and instrumental durations differ by 8.853878 seconds, so their alignment must be measured before comparing onsets. 66 adjacent note transitions jump by at least an octave and require source-audio review. Consonant, vowel and release boundaries are not yet populated; do not treat the draft as a verified performance chart. Preliminary source check: the opening event is charted as A3 at 27.904545s; Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement. Global keyShift was therefore set to 0. This only corrects the global transposition risk; the full melody and articulation remain unverified.",
+    "auditUpdated": "2026-12-11",
     "audioFacts": {
       "vocalDurationSec": 231.340408,
       "instrumentalDurationSec": 240.1942857142857,
