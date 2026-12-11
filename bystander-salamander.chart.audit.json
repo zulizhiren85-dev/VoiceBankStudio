@@ -3,12 +3,20 @@
   "version": 1,
   "title": "バイスタンダーサラマンダー",
   "chartPath": "bystander-salamander.chart.json",
-  "createdAt": "2026-12-05",
+  "createdAt": "2026-12-11",
   "sourceAudio": {
     "vocalDurationSec": 231.340408,
     "instrumentalDurationSec": 240.1942857142857,
     "durationDifferenceSec": 8.8538775510204,
-    "alignmentVerified": false
+    "alignmentVerified": false,
+    "alignmentEstimate": {
+      "method": "10ms RMS-envelope cross-correlation with local 20s windows",
+      "instrumentalDelayRelativeToVocalSec": 2.624,
+      "measuredPeakSec": 2.63,
+      "peakCorrelation": 0.546,
+      "interpretation": "The same musical envelope features generally appear about 2.62-2.64s later in the instrumental file. Chart event timestamps were shifted by +2.624s to use the instrumental timeline.",
+      "verifiedByRenderedOutput": false
+    }
   },
   "summary": {
     "eventCount": 672,
@@ -548,16 +556,17 @@
     }
   ],
   "limitations": [
-    "Audio stem alignment has not been measured.",
-    "The vocal file may contain a secondary vocal; pitch extraction must distinguish lead and backing vocals.",
-    "The current draft's pitch contour is not verified against the vocal stem.",
-    "Consonant/vowel/release boundaries are missing."
+    "Vocal/instrumental alignment has an estimated +2.624s offset from RMS-envelope cross-correlation, but final rendered-output alignment has not been verified.",
+    "The vocal file may contain secondary vocals; the current F0 track does not distinguish lead and backing vocals reliably.",
+    "The current draft pitch contour has not been verified for all events against the vocal stem.",
+    "Consonant/vowel/release boundaries are missing for all 667 note events.",
+    "The WAV filename references inside the nested ZIP banks have not yet been fully validated against ZIP filename encoding."
   ],
   "nextPass": [
-    "Align vocal and instrumental stems using shared musical transients or known offset.",
-    "Measure lead-vocal F0 with harmonic/percussive and multi-pitch separation; manually review backing-vocal overlaps.",
-    "Correct all flagged octave-or-greater pitch transitions against audio.",
-    "Populate consonantStartSec, vowelStartSec and releaseSec from the actual phoneme boundaries.",
-    "Render and listen to a short phrase before full-song validation."
+    "Refine the +2.624s vocal-to-instrumental offset using multiple distinct transients and verify against a rendered phrase.",
+    "Measure lead-vocal F0 with multi-pitch separation; manually review backing-vocal overlaps.",
+    "Review all 66 octave-or-greater pitch transitions against source audio; do not apply automatic octave correction.",
+    "Populate consonantStartSec, vowelStartSec and releaseSec from actual phoneme boundaries and the selected oto.ini records.",
+    "Render the full chart, align the generated vocal with the instrumental, and compare timing, pitch, phoneme boundaries and rests before marking release-ready."
   ]
 }
