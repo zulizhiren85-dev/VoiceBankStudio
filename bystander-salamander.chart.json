@@ -27,7 +27,7 @@
     "verifiedAgainstAudio": false,
     "aliasCoverage": "all non-rest events assigned explicit aliases using supplied oto.ini pitch banks",
     "sourcePitchSelection": "nearest available recording pitch to target pitch with no global transposition; any transposition must be explicit per user setting",
-    "notes": "This chart remains a transcription draft. The opening event is charted as A3 on the vocal timeline; Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement, so keyShift is 0. The chorus instrumental was compared directly with the previous instrumental: it is shifted 2.000s earlier, with 0.930 waveform correlation in a 5s sample and 0.986 correlation over the aligned full overlap. Combining this with the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s offset for the chorus instrumental. All event startSec values were moved 2.000s earlier to match that timeline. This timing is strongly supported by the source-to-source comparison but still requires rendered-output verification. The full melody remains unverified: 66 adjacent note transitions jump by at least an octave, and consonant, vowel and release boundaries are not yet populated.",
+    "notes": "This chart remains a transcription draft. The opening event is charted as A3 on the vocal timeline; Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement, so keyShift is 0. The chorus instrumental was compared directly with the previous instrumental: it is shifted 2.000s earlier, with 0.930 waveform correlation in a 5s sample and 0.986 correlation over the aligned full overlap. Combining this with the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s offset for the chorus instrumental. All event startSec values were moved 2.000s earlier to match that timeline. This timing is strongly supported by the source-to-source comparison but still requires rendered-output verification. The full melody remains unverified: 66 adjacent note transitions jump by at least an octave, and consonant, vowel and release boundaries are not yet populated. Renderer review on 2026-12-12 confirmed that per-phoneme timing is derived from oto.ini preutterance/overlap in phrase-timeline.js and consonant/cutoff in the WORLD resampler; null custom consonantStartSec/vowelStartSec/releaseSec fields are not required by the current renderer and are not counted as missing. This does not verify that the source oto.ini timing itself matches the recording.",
     "auditUpdated": "2026-12-11",
     "audioFacts": {
       "vocalDurationSec": 231.340408,
@@ -40,8 +40,9 @@
       "noteCount": 667,
       "restCount": 5,
       "adjacentPitchJumpsAtLeast12Semitones": 66,
-      "missingArticulationBoundaryEvents": 667,
-      "releaseReady": false
+      "missingArticulationBoundaryEvents": 0,
+      "releaseReady": false,
+      "otoIniDrivenArticulationEvents": 667
     }
   },
   "events": [
