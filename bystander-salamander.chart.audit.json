@@ -3,7 +3,7 @@
   "version": 1,
   "title": "バイスタンダーサラマンダー",
   "chartPath": "bystander-salamander.chart.json",
-  "createdAt": "2026-12-11",
+  "createdAt": "2026-12-12",
   "sourceAudio": {
     "vocalDurationSec": 231.340408,
     "instrumentalDurationSec": 232,
@@ -33,6 +33,17 @@
       "alignedFullOverlapCorrelation": 0.986,
       "residualRmsAsFractionOfChorusRms": 0.167,
       "residualInterpretation": "After gain-matched subtraction of the previous instrumental shifted by 2.000s, the residual contains additional melodic content. It is not a clean isolated vocal stem; accompaniment differences and harmonic tracking remain possible."
+    },
+    "leadPitchDiagnostic": {
+      "method": "Praat autocorrelation F0 on the supplied vocal MP3; inspect 95ms after each of the 66 flagged transition onsets",
+      "pitchFloorHz": 65,
+      "pitchCeilingHz": 1100,
+      "timeStepMs": 5,
+      "voicedFramesAtLeast5": 25,
+      "unvoicedWindows": 37,
+      "windowsWith1To4VoicedFrames": 4,
+      "interpretation": "A single-F0 tracker does not provide sufficient evidence to correct all flagged notes: 37 of 66 windows have no voiced estimate and several voiced estimates are low or inconsistent. Do not apply automatic octave correction from this diagnostic alone; use multi-pitch/harmonic evidence and source listening.",
+      "verifiedLeadMelody": false
     }
   },
   "summary": {
