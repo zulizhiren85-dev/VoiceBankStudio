@@ -15,7 +15,13 @@
       "measuredPeakSec": 0.624,
       "peakCorrelation": 0.93,
       "interpretation": "The chorus instrumental is 2.000s earlier than the previous instrumental. Direct waveform correlation is 0.930 over a 5s sample and 0.986 across the aligned full overlap. Applying the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s delay for the chorus instrumental. Chart events were shifted 2.000s earlier.",
-      "verifiedByRenderedOutput": false
+      "verifiedByRenderedOutput": false,
+      "independentEnvelopeCheck": {
+        "method": "10ms RMS-envelope derivative cross-correlation, vocal MP3 vs chorus instrumental WAV",
+        "peakSec": 0.63,
+        "peakCorrelation": 0.3345,
+        "interpretation": "Independent envelope check supports the provisional +0.624s instrumental delay; not a substitute for rendered-output verification."
+      }
     },
     "instrumentalComparison": {
       "previousInstrumentalFile": "バイスタンダーサラマンダーinst.wav",
@@ -44,15 +50,23 @@
       "windowsWith1To4VoicedFrames": 4,
       "interpretation": "A single-F0 tracker does not provide sufficient evidence to correct all flagged notes: 37 of 66 windows have no voiced estimate and several voiced estimates are low or inconsistent. Do not apply automatic octave correction from this diagnostic alone; use multi-pitch/harmonic evidence and source listening.",
       "verifiedLeadMelody": false
-    }
+    },
+    "timeReference": "chorus-instrumental",
+    "timeOriginSec": 0
   },
   "summary": {
-    "eventCount": 672,
+    "eventCount": 674,
     "noteCount": 667,
-    "restCount": 5,
+    "restCount": 7,
     "adjacentPitchJumpsAtLeast12Semitones": 66,
     "missingArticulationBoundaryEvents": 0,
-    "otoIniDrivenArticulationEvents": 667
+    "otoIniDrivenArticulationEvents": 667,
+    "timelineCoverage": {
+      "startSec": 0,
+      "endSec": 232,
+      "explicitIntroRestSec": 28.528545,
+      "explicitOutroRestSec": 12.852137
+    }
   },
   "pitchJumpReview": [
     {
@@ -607,5 +621,6 @@
       "Pitch tracking of the difference signal is polyphonic and frequently locks to octave or harmonic intervals; it cannot yet be treated as a reliable sub-vocal melody transcription."
     ],
     "verifiedSubVocalNotes": false
-  }
+  },
+  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review."
 }
