@@ -1,0 +1,5385 @@
+{
+  "app": "VoiceBankStudio",
+  "version": 2,
+  "bpm": 110,
+  "meter": "4/4",
+  "keyShift": -5,
+  "notes": [
+    {
+      "id": 1,
+      "pitch": "A3",
+      "lyric": "ア",
+      "beats": 0.108333,
+      "start": 51.158333,
+      "cutBefore": false
+    },
+    {
+      "id": 2,
+      "pitch": "A#3",
+      "lyric": "ー",
+      "beats": 0.091667,
+      "start": 51.266667,
+      "cutBefore": false
+    },
+    {
+      "id": 3,
+      "pitch": "F4",
+      "lyric": "イ",
+      "beats": 0.145833,
+      "start": 51.560417,
+      "cutBefore": false
+    },
+    {
+      "id": 4,
+      "pitch": "F4",
+      "lyric": "ワ",
+      "beats": 1.08124,
+      "start": 51.78125,
+      "cutBefore": false
+    },
+    {
+      "id": 5,
+      "pitch": "E4",
+      "lyric": "ナ",
+      "beats": 0.145833,
+      "start": 52.8625,
+      "cutBefore": false
+    },
+    {
+      "id": 6,
+      "pitch": "D#4",
+      "lyric": "ビ",
+      "beats": 0.25625,
+      "start": 53.247917,
+      "cutBefore": false
+    },
+    {
+      "id": 7,
+      "pitch": "D4",
+      "lyric": "ア",
+      "beats": 0.164583,
+      "start": 53.614583,
+      "cutBefore": false
+    },
+    {
+      "id": 8,
+      "pitch": "C#4",
+      "lyric": "ス",
+      "beats": 0.110406,
+      "start": 53.779167,
+      "cutBefore": false
+    },
+    {
+      "id": 9,
+      "pitch": "C4",
+      "lyric": "ト",
+      "beats": 0.25625,
+      "start": 53.889583,
+      "cutBefore": false
+    },
+    {
+      "id": 10,
+      "pitch": "D4",
+      "lyric": "ロ",
+      "beats": 0.21875,
+      "start": 54.183333,
+      "cutBefore": false
+    },
+    {
+      "id": 11,
+      "pitch": "C#4",
+      "lyric": "ン",
+      "beats": 0.091667,
+      "start": 54.402083,
+      "cutBefore": false
+    },
+    {
+      "id": 12,
+      "pitch": "C4",
+      "lyric": "ガ",
+      "beats": 0.164583,
+      "start": 54.49375,
+      "cutBefore": false
+    },
+    {
+      "id": 13,
+      "pitch": "B3",
+      "lyric": "ー",
+      "beats": 0.129167,
+      "start": 54.658333,
+      "cutBefore": false
+    },
+    {
+      "id": 14,
+      "pitch": "A#3",
+      "lyric": "サ",
+      "beats": 0.8625,
+      "start": 54.7875,
+      "cutBefore": false
+    },
+    {
+      "id": 15,
+      "pitch": "A3",
+      "lyric": "ラ",
+      "beats": 0.164583,
+      "start": 55.90625,
+      "cutBefore": false
+    },
+    {
+      "id": 16,
+      "pitch": "A#3",
+      "lyric": "マ",
+      "beats": 0.091667,
+      "start": 56.2,
+      "cutBefore": false
+    },
+    {
+      "id": 17,
+      "pitch": "C4",
+      "lyric": "ン",
+      "beats": 0.183333,
+      "start": 56.364583,
+      "cutBefore": false
+    },
+    {
+      "id": 18,
+      "pitch": "B3",
+      "lyric": "ダ",
+      "beats": 0.091656,
+      "start": 56.547917,
+      "cutBefore": false
+    },
+    {
+      "id": 19,
+      "pitch": "A#3",
+      "lyric": "ー",
+      "beats": 0.21875,
+      "start": 56.639583,
+      "cutBefore": false
+    },
+    {
+      "id": 20,
+      "pitch": "B3",
+      "lyric": "あ",
+      "beats": 0.110407,
+      "start": 56.858333,
+      "cutBefore": true
+    },
+    {
+      "id": 21,
+      "pitch": "C4",
+      "lyric": "い",
+      "beats": 0.220833,
+      "start": 56.96875,
+      "cutBefore": false
+    },
+    {
+      "id": 22,
+      "pitch": "A#3",
+      "lyric": "つ",
+      "beats": 0.145833,
+      "start": 57.335417,
+      "cutBefore": false
+    },
+    {
+      "id": 23,
+      "pitch": "C4",
+      "lyric": "ら",
+      "beats": 0.275,
+      "start": 57.55625,
+      "cutBefore": false
+    },
+    {
+      "id": 24,
+      "pitch": "D4",
+      "lyric": "は",
+      "beats": 0.183333,
+      "start": 57.885417,
+      "cutBefore": false
+    },
+    {
+      "id": 25,
+      "pitch": "D#4",
+      "lyric": "い",
+      "beats": 0.145833,
+      "start": 58.197917,
+      "cutBefore": false
+    },
+    {
+      "id": 26,
+      "pitch": "D4",
+      "lyric": "ー",
+      "beats": 0.164583,
+      "start": 58.34375,
+      "cutBefore": false
+    },
+    {
+      "id": 27,
+      "pitch": "C#4",
+      "lyric": "わ",
+      "beats": 0.110417,
+      "start": 58.508333,
+      "cutBefore": false
+    },
+    {
+      "id": 28,
+      "pitch": "D#4",
+      "lyric": "ば",
+      "beats": 0.329167,
+      "start": 58.675,
+      "cutBefore": false
+    },
+    {
+      "id": 29,
+      "pitch": "D4",
+      "lyric": "しゅ",
+      "beats": 0.25625,
+      "start": 59.004167,
+      "cutBefore": false
+    },
+    {
+      "id": 30,
+      "pitch": "C4",
+      "lyric": "う",
+      "beats": 0.275,
+      "start": 59.5,
+      "cutBefore": false
+    },
+    {
+      "id": 31,
+      "pitch": "D4",
+      "lyric": "ご",
+      "beats": 0.347917,
+      "start": 60.03125,
+      "cutBefore": false
+    },
+    {
+      "id": 32,
+      "pitch": "A#3",
+      "lyric": "う",
+      "beats": 0.145833,
+      "start": 60.947917,
+      "cutBefore": true
+    },
+    {
+      "id": 33,
+      "pitch": "F4",
+      "lyric": "た",
+      "beats": 0.091667,
+      "start": 61.35,
+      "cutBefore": false
+    },
+    {
+      "id": 34,
+      "pitch": "F4",
+      "lyric": "い",
+      "beats": 0.183333,
+      "start": 61.552083,
+      "cutBefore": false
+    },
+    {
+      "id": 35,
+      "pitch": "F4",
+      "lyric": "み",
+      "beats": 0.183333,
+      "start": 61.845833,
+      "cutBefore": true
+    },
+    {
+      "id": 36,
+      "pitch": "D#4",
+      "lyric": "ん",
+      "beats": 0.129167,
+      "start": 62.083333,
+      "cutBefore": false
+    },
+    {
+      "id": 37,
+      "pitch": "F4",
+      "lyric": "な",
+      "beats": 0.458333,
+      "start": 62.23125,
+      "cutBefore": false
+    },
+    {
+      "id": 38,
+      "pitch": "D4",
+      "lyric": "で",
+      "beats": 0.091667,
+      "start": 62.78125,
+      "cutBefore": false
+    },
+    {
+      "id": 39,
+      "pitch": "E4",
+      "lyric": "ひ",
+      "beats": 0.091667,
+      "start": 62.983333,
+      "cutBefore": false
+    },
+    {
+      "id": 40,
+      "pitch": "D#4",
+      "lyric": "と",
+      "beats": 0.183333,
+      "start": 63.075,
+      "cutBefore": false
+    },
+    {
+      "id": 41,
+      "pitch": "D4",
+      "lyric": "つ",
+      "beats": 0.220833,
+      "start": 63.366667,
+      "cutBefore": false
+    },
+    {
+      "id": 42,
+      "pitch": "C4",
+      "lyric": "さ",
+      "beats": 0.183333,
+      "start": 63.697917,
+      "cutBefore": false
+    },
+    {
+      "id": 43,
+      "pitch": "D4",
+      "lyric": "な",
+      "beats": 0.25624,
+      "start": 63.935417,
+      "cutBefore": false
+    },
+    {
+      "id": 44,
+      "pitch": "C#4",
+      "lyric": "ん",
+      "beats": 0.091656,
+      "start": 64.191667,
+      "cutBefore": false
+    },
+    {
+      "id": 45,
+      "pitch": "C4",
+      "lyric": "て",
+      "beats": 0.25625,
+      "start": 64.283333,
+      "cutBefore": false
+    },
+    {
+      "id": 46,
+      "pitch": "A#3",
+      "lyric": "こ",
+      "beats": 0.733333,
+      "start": 64.614583,
+      "cutBefore": false
+    },
+    {
+      "id": 47,
+      "pitch": "A3",
+      "lyric": "っ",
+      "beats": 0.164583,
+      "start": 65.695833,
+      "cutBefore": false
+    },
+    {
+      "id": 48,
+      "pitch": "A#3",
+      "lyric": "た",
+      "beats": 0.091667,
+      "start": 65.970833,
+      "cutBefore": false
+    },
+    {
+      "id": 49,
+      "pitch": "C4",
+      "lyric": "い",
+      "beats": 0.202083,
+      "start": 66.135417,
+      "cutBefore": false
+    },
+    {
+      "id": 50,
+      "pitch": "A#3",
+      "lyric": "ー",
+      "beats": 0.275,
+      "start": 66.410417,
+      "cutBefore": false
+    },
+    {
+      "id": 51,
+      "pitch": "C4",
+      "lyric": "じゃ",
+      "beats": 0.2375,
+      "start": 66.722917,
+      "cutBefore": true
+    },
+    {
+      "id": 52,
+      "pitch": "B3",
+      "lyric": "く",
+      "beats": 0.091656,
+      "start": 66.960417,
+      "cutBefore": false
+    },
+    {
+      "id": 53,
+      "pitch": "A#3",
+      "lyric": "しゃ",
+      "beats": 0.183333,
+      "start": 67.052083,
+      "cutBefore": false
+    },
+    {
+      "id": 54,
+      "pitch": "B3",
+      "lyric": "と",
+      "beats": 0.129156,
+      "start": 67.235417,
+      "cutBefore": false
+    },
+    {
+      "id": 55,
+      "pitch": "C4",
+      "lyric": "み",
+      "beats": 0.202083,
+      "start": 67.364583,
+      "cutBefore": false
+    },
+    {
+      "id": 56,
+      "pitch": "C#4",
+      "lyric": "な",
+      "beats": 0.091656,
+      "start": 67.566667,
+      "cutBefore": false
+    },
+    {
+      "id": 57,
+      "pitch": "D4",
+      "lyric": "さ",
+      "beats": 0.275,
+      "start": 67.658333,
+      "cutBefore": false
+    },
+    {
+      "id": 58,
+      "pitch": "D#4",
+      "lyric": "れ",
+      "beats": 0.27499,
+      "start": 67.933333,
+      "cutBefore": false
+    },
+    {
+      "id": 59,
+      "pitch": "D4",
+      "lyric": "て",
+      "beats": 0.385417,
+      "start": 68.208333,
+      "cutBefore": false
+    },
+    {
+      "id": 60,
+      "pitch": "F3",
+      "lyric": "し",
+      "beats": 0.145833,
+      "start": 68.702083,
+      "cutBefore": false
+    },
+    {
+      "id": 61,
+      "pitch": "C4",
+      "lyric": "ま",
+      "beats": 0.385406,
+      "start": 68.885417,
+      "cutBefore": false
+    },
+    {
+      "id": 62,
+      "pitch": "B3",
+      "lyric": "え",
+      "beats": 0.091667,
+      "start": 69.270833,
+      "cutBefore": false
+    },
+    {
+      "id": 63,
+      "pitch": "A#3",
+      "lyric": "ば",
+      "beats": 0.53125,
+      "start": 69.491667,
+      "cutBefore": false
+    },
+    {
+      "id": 64,
+      "pitch": "A3",
+      "lyric": "ま",
+      "beats": 0.366656,
+      "start": 70.022917,
+      "cutBefore": true
+    },
+    {
+      "id": 65,
+      "pitch": "A#3",
+      "lyric": "な",
+      "beats": 0.495833,
+      "start": 70.389583,
+      "cutBefore": false
+    },
+    {
+      "id": 66,
+      "pitch": "F4",
+      "lyric": "い",
+      "beats": 0.970833,
+      "start": 71.122917,
+      "cutBefore": false
+    },
+    {
+      "id": 67,
+      "pitch": "F4",
+      "lyric": "た",
+      "beats": 0.291667,
+      "start": 72.425,
+      "cutBefore": false
+    },
+    {
+      "id": 68,
+      "pitch": "E4",
+      "lyric": "の",
+      "beats": 0.091656,
+      "start": 72.716667,
+      "cutBefore": false
+    },
+    {
+      "id": 69,
+      "pitch": "D#4",
+      "lyric": "う",
+      "beats": 0.202083,
+      "start": 72.808333,
+      "cutBefore": false
+    },
+    {
+      "id": 70,
+      "pitch": "D4",
+      "lyric": "え",
+      "beats": 0.091656,
+      "start": 73.010417,
+      "cutBefore": false
+    },
+    {
+      "id": 71,
+      "pitch": "C#4",
+      "lyric": "で",
+      "beats": 0.145833,
+      "start": 73.102083,
+      "cutBefore": false
+    },
+    {
+      "id": 72,
+      "pitch": "D4",
+      "lyric": "だ",
+      "beats": 0.129167,
+      "start": 73.25,
+      "cutBefore": false
+    },
+    {
+      "id": 73,
+      "pitch": "C4",
+      "lyric": "ん",
+      "beats": 0.220833,
+      "start": 73.46875,
+      "cutBefore": false
+    },
+    {
+      "id": 74,
+      "pitch": "C#4",
+      "lyric": "ー",
+      "beats": 0.091667,
+      "start": 73.78125,
+      "cutBefore": false
+    },
+    {
+      "id": 75,
+      "pitch": "D4",
+      "lyric": "し",
+      "beats": 0.091667,
+      "start": 73.872917,
+      "cutBefore": false
+    },
+    {
+      "id": 76,
+      "pitch": "C4",
+      "lyric": "ん",
+      "beats": 0.145833,
+      "start": 74.075,
+      "cutBefore": false
+    },
+    {
+      "id": 77,
+      "pitch": "A#3",
+      "lyric": "ぐ",
+      "beats": 0.80625,
+      "start": 74.385417,
+      "cutBefore": false
+    },
+    {
+      "id": 78,
+      "pitch": "A#3",
+      "lyric": "ふぉ",
+      "beats": 0.091667,
+      "start": 75.779167,
+      "cutBefore": true
+    },
+    {
+      "id": 79,
+      "pitch": "C4",
+      "lyric": "ー",
+      "beats": 0.2,
+      "start": 75.908333,
+      "cutBefore": false
+    },
+    {
+      "id": 80,
+      "pitch": "B3",
+      "lyric": "え",
+      "beats": 0.110407,
+      "start": 76.108333,
+      "cutBefore": false
+    },
+    {
+      "id": 81,
+      "pitch": "A#3",
+      "lyric": "ば",
+      "beats": 0.220823,
+      "start": 76.21875,
+      "cutBefore": false
+    },
+    {
+      "id": 82,
+      "pitch": "B3",
+      "lyric": "ー",
+      "beats": 0.091667,
+      "start": 76.439583,
+      "cutBefore": false
+    },
+    {
+      "id": 83,
+      "pitch": "C4",
+      "lyric": "だ",
+      "beats": 0.220833,
+      "start": 76.53125,
+      "cutBefore": true
+    },
+    {
+      "id": 84,
+      "pitch": "A#3",
+      "lyric": "れ",
+      "beats": 0.183323,
+      "start": 76.80625,
+      "cutBefore": false
+    },
+    {
+      "id": 85,
+      "pitch": "B3",
+      "lyric": "よ",
+      "beats": 0.110407,
+      "start": 76.989583,
+      "cutBefore": false
+    },
+    {
+      "id": 86,
+      "pitch": "C4",
+      "lyric": "り",
+      "beats": 0.164583,
+      "start": 77.1,
+      "cutBefore": false
+    },
+    {
+      "id": 87,
+      "pitch": "C#4",
+      "lyric": "も",
+      "beats": 0.127083,
+      "start": 77.264583,
+      "cutBefore": false
+    },
+    {
+      "id": 88,
+      "pitch": "D4",
+      "lyric": "き",
+      "beats": 0.25625,
+      "start": 77.391667,
+      "cutBefore": false
+    },
+    {
+      "id": 89,
+      "pitch": "D#4",
+      "lyric": "み",
+      "beats": 0.952073,
+      "start": 77.65,
+      "cutBefore": false
+    },
+    {
+      "id": 90,
+      "pitch": "D4",
+      "lyric": "は",
+      "beats": 0.25625,
+      "start": 78.602083,
+      "cutBefore": false
+    },
+    {
+      "id": 91,
+      "pitch": "C4",
+      "lyric": "や",
+      "beats": 0.220833,
+      "start": 78.96875,
+      "cutBefore": false
+    },
+    {
+      "id": 92,
+      "pitch": "D4",
+      "lyric": "さ",
+      "beats": 0.5125,
+      "start": 79.575,
+      "cutBefore": false
+    },
+    {
+      "id": 93,
+      "pitch": "A3",
+      "lyric": "し",
+      "beats": 0.164583,
+      "start": 80.4,
+      "cutBefore": false
+    },
+    {
+      "id": 94,
+      "pitch": "F4",
+      "lyric": "く",
+      "beats": 0.2375,
+      "start": 81.114583,
+      "cutBefore": true
+    },
+    {
+      "id": 95,
+      "pitch": "F4",
+      "lyric": "て",
+      "beats": 0.660417,
+      "start": 81.425,
+      "cutBefore": false
+    },
+    {
+      "id": 96,
+      "pitch": "F4",
+      "lyric": "そ",
+      "beats": 0.110417,
+      "start": 82.158333,
+      "cutBefore": true
+    },
+    {
+      "id": 97,
+      "pitch": "F4",
+      "lyric": "れ",
+      "beats": 0.183333,
+      "start": 82.325,
+      "cutBefore": false
+    },
+    {
+      "id": 98,
+      "pitch": "D#3",
+      "lyric": "ー",
+      "beats": 0.220833,
+      "start": 82.635417,
+      "cutBefore": false
+    },
+    {
+      "id": 99,
+      "pitch": "D4",
+      "lyric": "ゆ",
+      "beats": 0.202083,
+      "start": 82.947917,
+      "cutBefore": false
+    },
+    {
+      "id": 100,
+      "pitch": "C#4",
+      "lyric": "え",
+      "beats": 0.091667,
+      "start": 83.15,
+      "cutBefore": false
+    },
+    {
+      "id": 101,
+      "pitch": "C4",
+      "lyric": "に",
+      "beats": 0.164573,
+      "start": 83.241667,
+      "cutBefore": false
+    },
+    {
+      "id": 102,
+      "pitch": "C#4",
+      "lyric": "い",
+      "beats": 0.110407,
+      "start": 83.40625,
+      "cutBefore": false
+    },
+    {
+      "id": 103,
+      "pitch": "D4",
+      "lyric": "や",
+      "beats": 0.29375,
+      "start": 83.516667,
+      "cutBefore": false
+    },
+    {
+      "id": 104,
+      "pitch": "C4",
+      "lyric": "を",
+      "beats": 0.220833,
+      "start": 83.845833,
+      "cutBefore": false
+    },
+    {
+      "id": 105,
+      "pitch": "B3",
+      "lyric": "い",
+      "beats": 0.091656,
+      "start": 84.066667,
+      "cutBefore": false
+    },
+    {
+      "id": 106,
+      "pitch": "A#3",
+      "lyric": "え",
+      "beats": 0.714583,
+      "start": 84.158333,
+      "cutBefore": false
+    },
+    {
+      "id": 107,
+      "pitch": "A#3",
+      "lyric": "な",
+      "beats": 0.091667,
+      "start": 85.56875,
+      "cutBefore": true
+    },
+    {
+      "id": 108,
+      "pitch": "C4",
+      "lyric": "く",
+      "beats": 0.202073,
+      "start": 85.679167,
+      "cutBefore": false
+    },
+    {
+      "id": 109,
+      "pitch": "B3",
+      "lyric": "て",
+      "beats": 0.110417,
+      "start": 85.88125,
+      "cutBefore": false
+    },
+    {
+      "id": 110,
+      "pitch": "A#3",
+      "lyric": "な",
+      "beats": 0.19999,
+      "start": 85.991667,
+      "cutBefore": true
+    },
+    {
+      "id": 111,
+      "pitch": "B3",
+      "lyric": "げ",
+      "beats": 0.183333,
+      "start": 86.191667,
+      "cutBefore": false
+    },
+    {
+      "id": 112,
+      "pitch": "D4",
+      "lyric": "か",
+      "beats": 0.23749,
+      "start": 86.595833,
+      "cutBefore": false
+    },
+    {
+      "id": 113,
+      "pitch": "D#4",
+      "lyric": "け",
+      "beats": 0.3125,
+      "start": 86.833333,
+      "cutBefore": false
+    },
+    {
+      "id": 114,
+      "pitch": "D4",
+      "lyric": "ら",
+      "beats": 0.220823,
+      "start": 87.21875,
+      "cutBefore": false
+    },
+    {
+      "id": 115,
+      "pitch": "C#4",
+      "lyric": "れ",
+      "beats": 0.110407,
+      "start": 87.439583,
+      "cutBefore": false
+    },
+    {
+      "id": 116,
+      "pitch": "C4",
+      "lyric": "て",
+      "beats": 0.202083,
+      "start": 87.55,
+      "cutBefore": false
+    },
+    {
+      "id": 117,
+      "pitch": "A#3",
+      "lyric": "く",
+      "beats": 0.970833,
+      "start": 87.825,
+      "cutBefore": false
+    },
+    {
+      "id": 118,
+      "pitch": "G3",
+      "lyric": "こ",
+      "beats": 0.091656,
+      "start": 89.272917,
+      "cutBefore": false
+    },
+    {
+      "id": 119,
+      "pitch": "G#3",
+      "lyric": "と",
+      "beats": 0.110417,
+      "start": 89.364583,
+      "cutBefore": false
+    },
+    {
+      "id": 120,
+      "pitch": "A#3",
+      "lyric": "の",
+      "beats": 0.183333,
+      "start": 89.510417,
+      "cutBefore": false
+    },
+    {
+      "id": 121,
+      "pitch": "C4",
+      "lyric": "は",
+      "beats": 0.110417,
+      "start": 89.73125,
+      "cutBefore": false
+    },
+    {
+      "id": 122,
+      "pitch": "D4",
+      "lyric": "ー",
+      "beats": 0.183333,
+      "start": 90.041667,
+      "cutBefore": false
+    },
+    {
+      "id": 123,
+      "pitch": "F4",
+      "lyric": "は",
+      "beats": 0.825,
+      "start": 90.372917,
+      "cutBefore": true
+    },
+    {
+      "id": 124,
+      "pitch": "A#3",
+      "lyric": "と",
+      "beats": 0.183333,
+      "start": 91.89375,
+      "cutBefore": true
+    },
+    {
+      "id": 125,
+      "pitch": "B3",
+      "lyric": "げ",
+      "beats": 0.091667,
+      "start": 92.077083,
+      "cutBefore": false
+    },
+    {
+      "id": 126,
+      "pitch": "C4",
+      "lyric": "を",
+      "beats": 0.220823,
+      "start": 92.16875,
+      "cutBefore": false
+    },
+    {
+      "id": 127,
+      "pitch": "C#4",
+      "lyric": "お",
+      "beats": 0.110407,
+      "start": 92.389583,
+      "cutBefore": false
+    },
+    {
+      "id": 128,
+      "pitch": "D4",
+      "lyric": "び",
+      "beats": 0.164583,
+      "start": 92.5,
+      "cutBefore": false
+    },
+    {
+      "id": 129,
+      "pitch": "E4",
+      "lyric": "は",
+      "beats": 0.091667,
+      "start": 92.7375,
+      "cutBefore": false
+    },
+    {
+      "id": 130,
+      "pitch": "F4",
+      "lyric": "じ",
+      "beats": 0.420833,
+      "start": 92.829167,
+      "cutBefore": false
+    },
+    {
+      "id": 131,
+      "pitch": "D4",
+      "lyric": "め",
+      "beats": 0.53125,
+      "start": 93.379167,
+      "cutBefore": false
+    },
+    {
+      "id": 132,
+      "pitch": "C4",
+      "lyric": "た",
+      "beats": 0.110417,
+      "start": 93.983333,
+      "cutBefore": false
+    },
+    {
+      "id": 133,
+      "pitch": "A#3",
+      "lyric": "ゆ",
+      "beats": 0.091667,
+      "start": 94.13125,
+      "cutBefore": true
+    },
+    {
+      "id": 134,
+      "pitch": "C4",
+      "lyric": "る",
+      "beats": 0.183333,
+      "start": 94.258333,
+      "cutBefore": false
+    },
+    {
+      "id": 135,
+      "pitch": "B3",
+      "lyric": "せ",
+      "beats": 0.129156,
+      "start": 94.441667,
+      "cutBefore": false
+    },
+    {
+      "id": 136,
+      "pitch": "A#3",
+      "lyric": "な",
+      "beats": 0.385417,
+      "start": 94.570833,
+      "cutBefore": false
+    },
+    {
+      "id": 137,
+      "pitch": "A#3",
+      "lyric": "い",
+      "beats": 0.3125,
+      "start": 95.175,
+      "cutBefore": false
+    },
+    {
+      "id": 138,
+      "pitch": "C4",
+      "lyric": "し",
+      "beats": 0.25625,
+      "start": 95.560417,
+      "cutBefore": false
+    },
+    {
+      "id": 139,
+      "pitch": "A3",
+      "lyric": "い",
+      "beats": 0.091667,
+      "start": 95.835417,
+      "cutBefore": false
+    },
+    {
+      "id": 140,
+      "pitch": "A#3",
+      "lyric": "に",
+      "beats": 0.21875,
+      "start": 96.147917,
+      "cutBefore": false
+    },
+    {
+      "id": 141,
+      "pitch": "A3",
+      "lyric": "ま",
+      "beats": 0.5875,
+      "start": 96.366667,
+      "cutBefore": false
+    },
+    {
+      "id": 142,
+      "pitch": "A#3",
+      "lyric": "み",
+      "beats": 1.375,
+      "start": 97.027083,
+      "cutBefore": false
+    },
+    {
+      "id": 143,
+      "pitch": "A3",
+      "lyric": "れ",
+      "beats": 0.145833,
+      "start": 98.402083,
+      "cutBefore": false
+    },
+    {
+      "id": 144,
+      "pitch": "A#3",
+      "lyric": "た",
+      "beats": 0.145833,
+      "start": 98.825,
+      "cutBefore": false
+    },
+    {
+      "id": 145,
+      "pitch": "F4",
+      "lyric": "そ",
+      "beats": 0.164583,
+      "start": 99.191667,
+      "cutBefore": false
+    },
+    {
+      "id": 146,
+      "pitch": "D#4",
+      "lyric": "ー",
+      "beats": 0.2375,
+      "start": 99.429167,
+      "cutBefore": false
+    },
+    {
+      "id": 147,
+      "pitch": "D4",
+      "lyric": "の",
+      "beats": 0.183333,
+      "start": 99.795833,
+      "cutBefore": false
+    },
+    {
+      "id": 148,
+      "pitch": "C#4",
+      "lyric": "か",
+      "beats": 0.091656,
+      "start": 99.979167,
+      "cutBefore": false
+    },
+    {
+      "id": 149,
+      "pitch": "C4",
+      "lyric": "ん",
+      "beats": 0.145833,
+      "start": 100.070833,
+      "cutBefore": false
+    },
+    {
+      "id": 150,
+      "pitch": "B3",
+      "lyric": "じょ",
+      "beats": 0.091656,
+      "start": 100.216667,
+      "cutBefore": false
+    },
+    {
+      "id": 151,
+      "pitch": "A#3",
+      "lyric": "う",
+      "beats": 0.733333,
+      "start": 100.308333,
+      "cutBefore": false
+    },
+    {
+      "id": 152,
+      "pitch": "A#3",
+      "lyric": "も",
+      "beats": 0.202083,
+      "start": 101.2625,
+      "cutBefore": false
+    },
+    {
+      "id": 153,
+      "pitch": "D#4",
+      "lyric": "ひ",
+      "beats": 0.164583,
+      "start": 101.575,
+      "cutBefore": true
+    },
+    {
+      "id": 154,
+      "pitch": "D#4",
+      "lyric": "と",
+      "beats": 0.25624,
+      "start": 101.885417,
+      "cutBefore": false
+    },
+    {
+      "id": 155,
+      "pitch": "D4",
+      "lyric": "ひ",
+      "beats": 0.25625,
+      "start": 102.141667,
+      "cutBefore": false
+    },
+    {
+      "id": 156,
+      "pitch": "C#4",
+      "lyric": "と",
+      "beats": 0.091667,
+      "start": 102.4,
+      "cutBefore": false
+    },
+    {
+      "id": 157,
+      "pitch": "C4",
+      "lyric": "り",
+      "beats": 0.220833,
+      "start": 102.491667,
+      "cutBefore": false
+    },
+    {
+      "id": 158,
+      "pitch": "A#3",
+      "lyric": "の",
+      "beats": 0.202083,
+      "start": 102.802083,
+      "cutBefore": false
+    },
+    {
+      "id": 159,
+      "pitch": "C4",
+      "lyric": "こ",
+      "beats": 0.2375,
+      "start": 103.095833,
+      "cutBefore": false
+    },
+    {
+      "id": 160,
+      "pitch": "C#4",
+      "lyric": "ど",
+      "beats": 0.291667,
+      "start": 103.408333,
+      "cutBefore": false
+    },
+    {
+      "id": 161,
+      "pitch": "D4",
+      "lyric": "く",
+      "beats": 0.679167,
+      "start": 103.7,
+      "cutBefore": false
+    },
+    {
+      "id": 162,
+      "pitch": "D#4",
+      "lyric": "に",
+      "beats": 0.110417,
+      "start": 104.616667,
+      "cutBefore": false
+    },
+    {
+      "id": 163,
+      "pitch": "F4",
+      "lyric": "い",
+      "beats": 0.275,
+      "start": 104.764583,
+      "cutBefore": false
+    },
+    {
+      "id": 164,
+      "pitch": "G4",
+      "lyric": "ち",
+      "beats": 0.366667,
+      "start": 105.460417,
+      "cutBefore": false
+    },
+    {
+      "id": 165,
+      "pitch": "D4",
+      "lyric": "た",
+      "beats": 0.458323,
+      "start": 105.91875,
+      "cutBefore": false
+    },
+    {
+      "id": 166,
+      "pitch": "C#4",
+      "lyric": "せ",
+      "beats": 0.110407,
+      "start": 106.377083,
+      "cutBefore": false
+    },
+    {
+      "id": 167,
+      "pitch": "C4",
+      "lyric": "りゃ",
+      "beats": 0.202083,
+      "start": 106.4875,
+      "cutBefore": false
+    },
+    {
+      "id": 168,
+      "pitch": "C#4",
+      "lyric": "きゅ",
+      "beats": 0.091667,
+      "start": 106.689583,
+      "cutBefore": false
+    },
+    {
+      "id": 169,
+      "pitch": "D4",
+      "lyric": "う",
+      "beats": 0.220833,
+      "start": 106.78125,
+      "cutBefore": false
+    },
+    {
+      "id": 170,
+      "pitch": "C4",
+      "lyric": "ー",
+      "beats": 0.183323,
+      "start": 107.05625,
+      "cutBefore": false
+    },
+    {
+      "id": 171,
+      "pitch": "B3",
+      "lyric": "さ",
+      "beats": 0.110407,
+      "start": 107.239583,
+      "cutBefore": false
+    },
+    {
+      "id": 172,
+      "pitch": "A#3",
+      "lyric": "い",
+      "beats": 0.641667,
+      "start": 107.35,
+      "cutBefore": false
+    },
+    {
+      "id": 173,
+      "pitch": "G3",
+      "lyric": "に",
+      "beats": 0.202083,
+      "start": 110.758333,
+      "cutBefore": true
+    },
+    {
+      "id": 174,
+      "pitch": "D#3",
+      "lyric": "な",
+      "beats": 0.091667,
+      "start": 111.108333,
+      "cutBefore": false
+    },
+    {
+      "id": 175,
+      "pitch": "A3",
+      "lyric": "り",
+      "beats": 0.091667,
+      "start": 111.345833,
+      "cutBefore": false
+    },
+    {
+      "id": 176,
+      "pitch": "A#3",
+      "lyric": "え",
+      "beats": 0.29375,
+      "start": 111.529167,
+      "cutBefore": false
+    },
+    {
+      "id": 177,
+      "pitch": "C4",
+      "lyric": "る",
+      "beats": 0.164583,
+      "start": 111.9875,
+      "cutBefore": false
+    },
+    {
+      "id": 178,
+      "pitch": "C#4",
+      "lyric": "の",
+      "beats": 0.404167,
+      "start": 112.2625,
+      "cutBefore": false
+    },
+    {
+      "id": 179,
+      "pitch": "D4",
+      "lyric": "お",
+      "beats": 0.110417,
+      "start": 112.758333,
+      "cutBefore": true
+    },
+    {
+      "id": 180,
+      "pitch": "C4",
+      "lyric": "い",
+      "beats": 0.164583,
+      "start": 112.922917,
+      "cutBefore": false
+    },
+    {
+      "id": 181,
+      "pitch": "A#3",
+      "lyric": "ど",
+      "beats": 0.145833,
+      "start": 113.216667,
+      "cutBefore": false
+    },
+    {
+      "id": 182,
+      "pitch": "C4",
+      "lyric": "う",
+      "beats": 0.275,
+      "start": 113.491667,
+      "cutBefore": false
+    },
+    {
+      "id": 183,
+      "pitch": "D4",
+      "lyric": "し",
+      "beats": 0.29375,
+      "start": 113.839583,
+      "cutBefore": false
+    },
+    {
+      "id": 184,
+      "pitch": "D4",
+      "lyric": "た",
+      "beats": 0.29375,
+      "start": 114.71875,
+      "cutBefore": true
+    },
+    {
+      "id": 185,
+      "pitch": "D#4",
+      "lyric": "ふ",
+      "beats": 0.27499,
+      "start": 115.0125,
+      "cutBefore": false
+    },
+    {
+      "id": 186,
+      "pitch": "D4",
+      "lyric": "み",
+      "beats": 0.5875,
+      "start": 115.2875,
+      "cutBefore": false
+    },
+    {
+      "id": 187,
+      "pitch": "C#4",
+      "lyric": "だ",
+      "beats": 0.108333,
+      "start": 115.875,
+      "cutBefore": false
+    },
+    {
+      "id": 188,
+      "pitch": "C4",
+      "lyric": "せ",
+      "beats": 0.164583,
+      "start": 115.983333,
+      "cutBefore": false
+    },
+    {
+      "id": 189,
+      "pitch": "A#3",
+      "lyric": "よ",
+      "beats": 0.56875,
+      "start": 116.204167,
+      "cutBefore": false
+    },
+    {
+      "id": 190,
+      "pitch": "C4",
+      "lyric": "と",
+      "beats": 0.202083,
+      "start": 117.047917,
+      "cutBefore": true
+    },
+    {
+      "id": 191,
+      "pitch": "D4",
+      "lyric": "め",
+      "beats": 0.091656,
+      "start": 117.285417,
+      "cutBefore": false
+    },
+    {
+      "id": 192,
+      "pitch": "D#4",
+      "lyric": "る",
+      "beats": 0.091667,
+      "start": 117.377083,
+      "cutBefore": false
+    },
+    {
+      "id": 193,
+      "pitch": "F4",
+      "lyric": "ん",
+      "beats": 0.129167,
+      "start": 117.50625,
+      "cutBefore": false
+    },
+    {
+      "id": 194,
+      "pitch": "D4",
+      "lyric": "ー",
+      "beats": 0.53125,
+      "start": 117.7625,
+      "cutBefore": false
+    },
+    {
+      "id": 195,
+      "pitch": "C4",
+      "lyric": "だ",
+      "beats": 0.145833,
+      "start": 118.366667,
+      "cutBefore": false
+    },
+    {
+      "id": 196,
+      "pitch": "A#3",
+      "lyric": "ろ",
+      "beats": 0.202083,
+      "start": 119.614583,
+      "cutBefore": true
+    },
+    {
+      "id": 197,
+      "pitch": "B3",
+      "lyric": "ま",
+      "beats": 0.110407,
+      "start": 119.925,
+      "cutBefore": true
+    },
+    {
+      "id": 198,
+      "pitch": "C4",
+      "lyric": "も",
+      "beats": 0.3125,
+      "start": 120.035417,
+      "cutBefore": false
+    },
+    {
+      "id": 199,
+      "pitch": "B3",
+      "lyric": "る",
+      "beats": 0.091667,
+      "start": 120.347917,
+      "cutBefore": false
+    },
+    {
+      "id": 200,
+      "pitch": "A#3",
+      "lyric": "ん",
+      "beats": 0.220833,
+      "start": 120.825,
+      "cutBefore": false
+    },
+    {
+      "id": 201,
+      "pitch": "B3",
+      "lyric": "だ",
+      "beats": 0.110406,
+      "start": 121.135417,
+      "cutBefore": false
+    },
+    {
+      "id": 202,
+      "pitch": "C4",
+      "lyric": "ろ",
+      "beats": 0.27499,
+      "start": 121.245833,
+      "cutBefore": false
+    },
+    {
+      "id": 203,
+      "pitch": "B3",
+      "lyric": "く",
+      "beats": 0.164583,
+      "start": 121.520833,
+      "cutBefore": true
+    },
+    {
+      "id": 204,
+      "pitch": "A#3",
+      "lyric": "ち",
+      "beats": 0.164583,
+      "start": 122.070833,
+      "cutBefore": false
+    },
+    {
+      "id": 205,
+      "pitch": "C4",
+      "lyric": "さ",
+      "beats": 0.202083,
+      "start": 122.383333,
+      "cutBefore": false
+    },
+    {
+      "id": 206,
+      "pitch": "D4",
+      "lyric": "き",
+      "beats": 0.202083,
+      "start": 122.639583,
+      "cutBefore": false
+    },
+    {
+      "id": 207,
+      "pitch": "D#4",
+      "lyric": "だ",
+      "beats": 0.202083,
+      "start": 122.9875,
+      "cutBefore": false
+    },
+    {
+      "id": 208,
+      "pitch": "F4",
+      "lyric": "け",
+      "beats": 0.202083,
+      "start": 123.2625,
+      "cutBefore": false
+    },
+    {
+      "id": 209,
+      "pitch": "F#4",
+      "lyric": "の",
+      "beats": 0.385417,
+      "start": 123.83125,
+      "cutBefore": false
+    },
+    {
+      "id": 210,
+      "pitch": "G4",
+      "lyric": "せ",
+      "beats": 0.145833,
+      "start": 124.216667,
+      "cutBefore": false
+    },
+    {
+      "id": 211,
+      "pitch": "F4",
+      "lyric": "い",
+      "beats": 0.091667,
+      "start": 124.38125,
+      "cutBefore": false
+    },
+    {
+      "id": 212,
+      "pitch": "D3",
+      "lyric": "ぎ",
+      "beats": 0.604167,
+      "start": 124.508333,
+      "cutBefore": false
+    },
+    {
+      "id": 213,
+      "pitch": "B2",
+      "lyric": "は",
+      "beats": 0.329157,
+      "start": 125.114583,
+      "cutBefore": false
+    },
+    {
+      "id": 214,
+      "pitch": "D3",
+      "lyric": "ど",
+      "beats": 0.145833,
+      "start": 125.44375,
+      "cutBefore": false
+    },
+    {
+      "id": 215,
+      "pitch": "F#3",
+      "lyric": "こ",
+      "beats": 0.110417,
+      "start": 125.939583,
+      "cutBefore": false
+    },
+    {
+      "id": 216,
+      "pitch": "B3",
+      "lyric": "へ",
+      "beats": 0.091667,
+      "start": 127.314583,
+      "cutBefore": true
+    },
+    {
+      "id": 217,
+      "pitch": "D4",
+      "lyric": "う",
+      "beats": 0.29375,
+      "start": 127.460417,
+      "cutBefore": false
+    },
+    {
+      "id": 218,
+      "pitch": "G4",
+      "lyric": "ー",
+      "beats": 0.420833,
+      "start": 127.91875,
+      "cutBefore": false
+    },
+    {
+      "id": 219,
+      "pitch": "D3",
+      "lyric": "わ",
+      "beats": 0.2375,
+      "start": 128.689583,
+      "cutBefore": true
+    },
+    {
+      "id": 220,
+      "pitch": "D3",
+      "lyric": "べ",
+      "beats": 0.385417,
+      "start": 129.110417,
+      "cutBefore": false
+    },
+    {
+      "id": 221,
+      "pitch": "G3",
+      "lyric": "の",
+      "beats": 0.202083,
+      "start": 131.53125,
+      "cutBefore": true
+    },
+    {
+      "id": 222,
+      "pitch": "G4",
+      "lyric": "きょ",
+      "beats": 0.145833,
+      "start": 131.80625,
+      "cutBefore": false
+    },
+    {
+      "id": 223,
+      "pitch": "C3",
+      "lyric": "う",
+      "beats": 0.110417,
+      "start": 132.35625,
+      "cutBefore": false
+    },
+    {
+      "id": 224,
+      "pitch": "C3",
+      "lyric": "じ",
+      "beats": 0.183333,
+      "start": 132.758333,
+      "cutBefore": false
+    },
+    {
+      "id": 225,
+      "pitch": "B2",
+      "lyric": "ば",
+      "beats": 0.110417,
+      "start": 132.941667,
+      "cutBefore": false
+    },
+    {
+      "id": 226,
+      "pitch": "G3",
+      "lyric": "い",
+      "beats": 0.385417,
+      "start": 133.75,
+      "cutBefore": true
+    },
+    {
+      "id": 227,
+      "pitch": "G4",
+      "lyric": "す",
+      "beats": 0.164583,
+      "start": 134.3,
+      "cutBefore": false
+    },
+    {
+      "id": 228,
+      "pitch": "A4",
+      "lyric": "た",
+      "beats": 0.477083,
+      "start": 134.610417,
+      "cutBefore": false
+    },
+    {
+      "id": 229,
+      "pitch": "G4",
+      "lyric": "ん",
+      "beats": 0.164583,
+      "start": 135.233333,
+      "cutBefore": false
+    },
+    {
+      "id": 230,
+      "pitch": "G4",
+      "lyric": "だ",
+      "beats": 0.825,
+      "start": 136.114583,
+      "cutBefore": true
+    },
+    {
+      "id": 231,
+      "pitch": "F#4",
+      "lyric": "ー",
+      "beats": 0.091667,
+      "start": 137.03125,
+      "cutBefore": false
+    },
+    {
+      "id": 232,
+      "pitch": "G4",
+      "lyric": "み",
+      "beats": 0.145833,
+      "start": 137.122917,
+      "cutBefore": false
+    },
+    {
+      "id": 233,
+      "pitch": "E4",
+      "lyric": "て",
+      "beats": 0.220833,
+      "start": 139.4875,
+      "cutBefore": true
+    },
+    {
+      "id": 234,
+      "pitch": "G4",
+      "lyric": "み",
+      "beats": 0.385406,
+      "start": 139.816667,
+      "cutBefore": false
+    },
+    {
+      "id": 235,
+      "pitch": "G#4",
+      "lyric": "ぬ",
+      "beats": 0.164583,
+      "start": 140.202083,
+      "cutBefore": false
+    },
+    {
+      "id": 236,
+      "pitch": "A4",
+      "lyric": "ふ",
+      "beats": 0.420833,
+      "start": 140.366667,
+      "cutBefore": false
+    },
+    {
+      "id": 237,
+      "pitch": "G4",
+      "lyric": "り",
+      "beats": 0.129157,
+      "start": 140.84375,
+      "cutBefore": false
+    },
+    {
+      "id": 238,
+      "pitch": "F#4",
+      "lyric": "き",
+      "beats": 0.091656,
+      "start": 140.972917,
+      "cutBefore": true
+    },
+    {
+      "id": 239,
+      "pitch": "F4",
+      "lyric": "み",
+      "beats": 0.110417,
+      "start": 141.064583,
+      "cutBefore": false
+    },
+    {
+      "id": 240,
+      "pitch": "A2",
+      "lyric": "を",
+      "beats": 0.47499,
+      "start": 141.633333,
+      "cutBefore": false
+    },
+    {
+      "id": 241,
+      "pitch": "A#2",
+      "lyric": "な",
+      "beats": 0.091667,
+      "start": 142.108333,
+      "cutBefore": false
+    },
+    {
+      "id": 242,
+      "pitch": "E4",
+      "lyric": "ー",
+      "beats": 0.129167,
+      "start": 143.502083,
+      "cutBefore": true
+    },
+    {
+      "id": 243,
+      "pitch": "A3",
+      "lyric": "ぶ",
+      "beats": 0.420833,
+      "start": 143.814583,
+      "cutBefore": false
+    },
+    {
+      "id": 244,
+      "pitch": "E4",
+      "lyric": "る",
+      "beats": 0.110417,
+      "start": 144.41875,
+      "cutBefore": false
+    },
+    {
+      "id": 245,
+      "pitch": "G4",
+      "lyric": "ほ",
+      "beats": 0.145833,
+      "start": 144.69375,
+      "cutBefore": false
+    },
+    {
+      "id": 246,
+      "pitch": "G4",
+      "lyric": "の",
+      "beats": 0.091667,
+      "start": 145.354167,
+      "cutBefore": true
+    },
+    {
+      "id": 247,
+      "pitch": "A4",
+      "lyric": "お",
+      "beats": 0.25625,
+      "start": 145.483333,
+      "cutBefore": false
+    },
+    {
+      "id": 248,
+      "pitch": "G4",
+      "lyric": "を",
+      "beats": 0.404167,
+      "start": 145.79375,
+      "cutBefore": false
+    },
+    {
+      "id": 249,
+      "pitch": "C#3",
+      "lyric": "も",
+      "beats": 0.091656,
+      "start": 146.472917,
+      "cutBefore": false
+    },
+    {
+      "id": 250,
+      "pitch": "C3",
+      "lyric": "け",
+      "beats": 0.091667,
+      "start": 146.564583,
+      "cutBefore": false
+    },
+    {
+      "id": 251,
+      "pitch": "D3",
+      "lyric": "し",
+      "beats": 0.329167,
+      "start": 146.691667,
+      "cutBefore": false
+    },
+    {
+      "id": 252,
+      "pitch": "C#3",
+      "lyric": "さ",
+      "beats": 0.091656,
+      "start": 147.022917,
+      "cutBefore": false
+    },
+    {
+      "id": 253,
+      "pitch": "C3",
+      "lyric": "る",
+      "beats": 0.202083,
+      "start": 147.114583,
+      "cutBefore": false
+    },
+    {
+      "id": 254,
+      "pitch": "B2",
+      "lyric": "ゆ",
+      "beats": 0.27499,
+      "start": 147.425,
+      "cutBefore": false
+    },
+    {
+      "id": 255,
+      "pitch": "C3",
+      "lyric": "う",
+      "beats": 0.2375,
+      "start": 147.7,
+      "cutBefore": false
+    },
+    {
+      "id": 256,
+      "pitch": "A4",
+      "lyric": "き",
+      "beats": 0.145833,
+      "start": 148.325,
+      "cutBefore": false
+    },
+    {
+      "id": 257,
+      "pitch": "G4",
+      "lyric": "を",
+      "beats": 0.202073,
+      "start": 148.654167,
+      "cutBefore": false
+    },
+    {
+      "id": 258,
+      "pitch": "G#4",
+      "lyric": "ひ",
+      "beats": 0.110417,
+      "start": 148.85625,
+      "cutBefore": false
+    },
+    {
+      "id": 259,
+      "pitch": "A4",
+      "lyric": "りょ",
+      "beats": 0.164583,
+      "start": 148.966667,
+      "cutBefore": false
+    },
+    {
+      "id": 260,
+      "pitch": "B2",
+      "lyric": "く",
+      "beats": 0.110417,
+      "start": 150.19375,
+      "cutBefore": true
+    },
+    {
+      "id": 261,
+      "pitch": "B2",
+      "lyric": "の",
+      "beats": 0.164583,
+      "start": 150.525,
+      "cutBefore": true
+    },
+    {
+      "id": 262,
+      "pitch": "G3",
+      "lyric": "きょ",
+      "beats": 0.202073,
+      "start": 151.091667,
+      "cutBefore": false
+    },
+    {
+      "id": 263,
+      "pitch": "G#3",
+      "lyric": "う",
+      "beats": 0.145833,
+      "start": 151.29375,
+      "cutBefore": false
+    },
+    {
+      "id": 264,
+      "pitch": "A4",
+      "lyric": "ち",
+      "beats": 0.129167,
+      "start": 151.477083,
+      "cutBefore": false
+    },
+    {
+      "id": 265,
+      "pitch": "B4",
+      "lyric": "ば",
+      "beats": 0.2375,
+      "start": 151.716667,
+      "cutBefore": false
+    },
+    {
+      "id": 266,
+      "pitch": "C#5",
+      "lyric": "ー",
+      "beats": 0.164583,
+      "start": 152.008333,
+      "cutBefore": false
+    },
+    {
+      "id": 267,
+      "pitch": "C#4",
+      "lyric": "い",
+      "beats": 0.110417,
+      "start": 152.175,
+      "cutBefore": false
+    },
+    {
+      "id": 268,
+      "pitch": "D3",
+      "lyric": "す",
+      "beats": 0.2375,
+      "start": 152.302083,
+      "cutBefore": false
+    },
+    {
+      "id": 269,
+      "pitch": "B2",
+      "lyric": "た",
+      "beats": 0.51249,
+      "start": 152.614583,
+      "cutBefore": false
+    },
+    {
+      "id": 270,
+      "pitch": "D4",
+      "lyric": "ん",
+      "beats": 0.164583,
+      "start": 153.127083,
+      "cutBefore": false
+    },
+    {
+      "id": 271,
+      "pitch": "B3",
+      "lyric": "だ",
+      "beats": 0.091667,
+      "start": 153.695833,
+      "cutBefore": false
+    },
+    {
+      "id": 272,
+      "pitch": "G3",
+      "lyric": "ー",
+      "beats": 0.220823,
+      "start": 153.841667,
+      "cutBefore": false
+    },
+    {
+      "id": 273,
+      "pitch": "G#3",
+      "lyric": "え",
+      "beats": 0.145833,
+      "start": 154.0625,
+      "cutBefore": true
+    },
+    {
+      "id": 274,
+      "pitch": "G3",
+      "lyric": "が",
+      "beats": 0.091667,
+      "start": 154.208333,
+      "cutBefore": false
+    },
+    {
+      "id": 275,
+      "pitch": "A2",
+      "lyric": "お",
+      "beats": 0.29375,
+      "start": 154.35625,
+      "cutBefore": false
+    },
+    {
+      "id": 276,
+      "pitch": "A2",
+      "lyric": "の",
+      "beats": 0.420833,
+      "start": 155.1625,
+      "cutBefore": true
+    },
+    {
+      "id": 277,
+      "pitch": "C3",
+      "lyric": "う",
+      "beats": 0.439583,
+      "start": 155.69375,
+      "cutBefore": false
+    },
+    {
+      "id": 278,
+      "pitch": "C4",
+      "lyric": "ら",
+      "beats": 0.202083,
+      "start": 156.28125,
+      "cutBefore": false
+    },
+    {
+      "id": 279,
+      "pitch": "B2",
+      "lyric": "に",
+      "beats": 0.25625,
+      "start": 156.591667,
+      "cutBefore": false
+    },
+    {
+      "id": 280,
+      "pitch": "A3",
+      "lyric": "か",
+      "beats": 0.2375,
+      "start": 157.197917,
+      "cutBefore": false
+    },
+    {
+      "id": 281,
+      "pitch": "A3",
+      "lyric": "く",
+      "beats": 0.5125,
+      "start": 158.425,
+      "cutBefore": true
+    },
+    {
+      "id": 282,
+      "pitch": "A#4",
+      "lyric": "さ",
+      "beats": 0.145833,
+      "start": 158.958333,
+      "cutBefore": false
+    },
+    {
+      "id": 283,
+      "pitch": "G3",
+      "lyric": "れ",
+      "beats": 0.935417,
+      "start": 159.947917,
+      "cutBefore": true
+    },
+    {
+      "id": 284,
+      "pitch": "D4",
+      "lyric": "た",
+      "beats": 0.129167,
+      "start": 163.797917,
+      "cutBefore": true
+    },
+    {
+      "id": 285,
+      "pitch": "E4",
+      "lyric": "や",
+      "beats": 0.129167,
+      "start": 164.091667,
+      "cutBefore": false
+    },
+    {
+      "id": 286,
+      "pitch": "G4",
+      "lyric": "み",
+      "beats": 0.347917,
+      "start": 164.2375,
+      "cutBefore": false
+    },
+    {
+      "id": 287,
+      "pitch": "G4",
+      "lyric": "と",
+      "beats": 0.091667,
+      "start": 164.897917,
+      "cutBefore": false
+    },
+    {
+      "id": 288,
+      "pitch": "A4",
+      "lyric": "よ",
+      "beats": 0.25625,
+      "start": 165.04375,
+      "cutBefore": false
+    },
+    {
+      "id": 289,
+      "pitch": "G#4",
+      "lyric": "り",
+      "beats": 0.129157,
+      "start": 165.3,
+      "cutBefore": false
+    },
+    {
+      "id": 290,
+      "pitch": "G4",
+      "lyric": "ー",
+      "beats": 0.5125,
+      "start": 165.429167,
+      "cutBefore": false
+    },
+    {
+      "id": 291,
+      "pitch": "A3",
+      "lyric": "そ",
+      "beats": 0.55,
+      "start": 166.125,
+      "cutBefore": false
+    },
+    {
+      "id": 292,
+      "pitch": "B2",
+      "lyric": "い",
+      "beats": 0.164583,
+      "start": 167.720833,
+      "cutBefore": true
+    },
+    {
+      "id": 293,
+      "pitch": "G4",
+      "lyric": "た",
+      "beats": 0.091667,
+      "start": 168.05,
+      "cutBefore": false
+    },
+    {
+      "id": 294,
+      "pitch": "F#4",
+      "lyric": "い",
+      "beats": 0.183333,
+      "start": 168.216667,
+      "cutBefore": false
+    },
+    {
+      "id": 295,
+      "pitch": "F4",
+      "lyric": "ん",
+      "beats": 0.183333,
+      "start": 168.491667,
+      "cutBefore": false
+    },
+    {
+      "id": 296,
+      "pitch": "E4",
+      "lyric": "だ",
+      "beats": 0.145833,
+      "start": 168.820833,
+      "cutBefore": false
+    },
+    {
+      "id": 297,
+      "pitch": "G3",
+      "lyric": "だ",
+      "beats": 0.385417,
+      "start": 169.15,
+      "cutBefore": true
+    },
+    {
+      "id": 298,
+      "pitch": "G#4",
+      "lyric": "け",
+      "beats": 0.202083,
+      "start": 169.572917,
+      "cutBefore": false
+    },
+    {
+      "id": 299,
+      "pitch": "G4",
+      "lyric": "ど",
+      "beats": 0.127073,
+      "start": 169.775,
+      "cutBefore": false
+    },
+    {
+      "id": 300,
+      "pitch": "A3",
+      "lyric": "こ",
+      "beats": 0.275,
+      "start": 169.902083,
+      "cutBefore": false
+    },
+    {
+      "id": 301,
+      "pitch": "G4",
+      "lyric": "こ",
+      "beats": 0.2375,
+      "start": 170.325,
+      "cutBefore": false
+    },
+    {
+      "id": 302,
+      "pitch": "C#3",
+      "lyric": "ろ",
+      "beats": 0.091656,
+      "start": 170.910417,
+      "cutBefore": false
+    },
+    {
+      "id": 303,
+      "pitch": "C3",
+      "lyric": "の",
+      "beats": 0.091667,
+      "start": 171.002083,
+      "cutBefore": false
+    },
+    {
+      "id": 304,
+      "pitch": "D3",
+      "lyric": "ど",
+      "beats": 0.275,
+      "start": 171.13125,
+      "cutBefore": false
+    },
+    {
+      "id": 305,
+      "pitch": "C3",
+      "lyric": "こ",
+      "beats": 0.25625,
+      "start": 171.552083,
+      "cutBefore": false
+    },
+    {
+      "id": 306,
+      "pitch": "B2",
+      "lyric": "か",
+      "beats": 0.220833,
+      "start": 171.883333,
+      "cutBefore": false
+    },
+    {
+      "id": 307,
+      "pitch": "C3",
+      "lyric": "で",
+      "beats": 0.2375,
+      "start": 172.175,
+      "cutBefore": false
+    },
+    {
+      "id": 308,
+      "pitch": "B2",
+      "lyric": "お",
+      "beats": 0.25625,
+      "start": 172.414583,
+      "cutBefore": false
+    },
+    {
+      "id": 309,
+      "pitch": "A2",
+      "lyric": "そ",
+      "beats": 0.202073,
+      "start": 172.78125,
+      "cutBefore": false
+    },
+    {
+      "id": 310,
+      "pitch": "G#3",
+      "lyric": "ら",
+      "beats": 0.091667,
+      "start": 172.983333,
+      "cutBefore": false
+    },
+    {
+      "id": 311,
+      "pitch": "G3",
+      "lyric": "く",
+      "beats": 0.202083,
+      "start": 173.075,
+      "cutBefore": false
+    },
+    {
+      "id": 312,
+      "pitch": "D3",
+      "lyric": "あ",
+      "beats": 0.129167,
+      "start": 173.404167,
+      "cutBefore": false
+    },
+    {
+      "id": 313,
+      "pitch": "E4",
+      "lyric": "き",
+      "beats": 0.145833,
+      "start": 173.716667,
+      "cutBefore": false
+    },
+    {
+      "id": 314,
+      "pitch": "G4",
+      "lyric": "ー",
+      "beats": 0.439583,
+      "start": 174.008333,
+      "cutBefore": false
+    },
+    {
+      "id": 315,
+      "pitch": "G#4",
+      "lyric": "ら",
+      "beats": 0.2375,
+      "start": 174.45,
+      "cutBefore": false
+    },
+    {
+      "id": 316,
+      "pitch": "A3",
+      "lyric": "め",
+      "beats": 0.25625,
+      "start": 174.797917,
+      "cutBefore": false
+    },
+    {
+      "id": 317,
+      "pitch": "G4",
+      "lyric": "ちゃ",
+      "beats": 0.347917,
+      "start": 175.127083,
+      "cutBefore": false
+    },
+    {
+      "id": 318,
+      "pitch": "A3",
+      "lyric": "っ",
+      "beats": 0.145833,
+      "start": 176.008333,
+      "cutBefore": true
+    },
+    {
+      "id": 319,
+      "pitch": "F#4",
+      "lyric": "た",
+      "beats": 0.347907,
+      "start": 176.520833,
+      "cutBefore": false
+    },
+    {
+      "id": 320,
+      "pitch": "G4",
+      "lyric": "ん",
+      "beats": 0.129167,
+      "start": 176.86875,
+      "cutBefore": false
+    },
+    {
+      "id": 321,
+      "pitch": "A4",
+      "lyric": "だ",
+      "beats": 0.202083,
+      "start": 177.016667,
+      "cutBefore": false
+    },
+    {
+      "id": 322,
+      "pitch": "B2",
+      "lyric": "す",
+      "beats": 0.091667,
+      "start": 177.877083,
+      "cutBefore": true
+    },
+    {
+      "id": 323,
+      "pitch": "D4",
+      "lyric": "で",
+      "beats": 0.091667,
+      "start": 178.629167,
+      "cutBefore": true
+    },
+    {
+      "id": 324,
+      "pitch": "E4",
+      "lyric": "に",
+      "beats": 0.420833,
+      "start": 178.758333,
+      "cutBefore": false
+    },
+    {
+      "id": 325,
+      "pitch": "G4",
+      "lyric": "あ",
+      "beats": 0.110417,
+      "start": 179.289583,
+      "cutBefore": true
+    },
+    {
+      "id": 326,
+      "pitch": "G4",
+      "lyric": "い",
+      "beats": 0.275,
+      "start": 179.491667,
+      "cutBefore": false
+    },
+    {
+      "id": 327,
+      "pitch": "G#4",
+      "lyric": "も",
+      "beats": 0.091667,
+      "start": 179.766667,
+      "cutBefore": false
+    },
+    {
+      "id": 328,
+      "pitch": "A4",
+      "lyric": "か",
+      "beats": 0.091656,
+      "start": 179.985417,
+      "cutBefore": false
+    },
+    {
+      "id": 329,
+      "pitch": "G#4",
+      "lyric": "わ",
+      "beats": 0.091667,
+      "start": 180.077083,
+      "cutBefore": false
+    },
+    {
+      "id": 330,
+      "pitch": "G4",
+      "lyric": "ら",
+      "beats": 0.183333,
+      "start": 180.16875,
+      "cutBefore": false
+    },
+    {
+      "id": 331,
+      "pitch": "G4",
+      "lyric": "ず",
+      "beats": 0.127073,
+      "start": 180.775,
+      "cutBefore": false
+    },
+    {
+      "id": 332,
+      "pitch": "A3",
+      "lyric": "きょ",
+      "beats": 0.29375,
+      "start": 180.902083,
+      "cutBefore": false
+    },
+    {
+      "id": 333,
+      "pitch": "F#3",
+      "lyric": "う",
+      "beats": 0.202083,
+      "start": 181.341667,
+      "cutBefore": false
+    },
+    {
+      "id": 334,
+      "pitch": "G3",
+      "lyric": "を",
+      "beats": 0.183333,
+      "start": 181.654167,
+      "cutBefore": false
+    },
+    {
+      "id": 335,
+      "pitch": "G#3",
+      "lyric": "ば",
+      "beats": 0.091667,
+      "start": 181.8375,
+      "cutBefore": false
+    },
+    {
+      "id": 336,
+      "pitch": "G4",
+      "lyric": "い",
+      "beats": 0.164583,
+      "start": 181.966667,
+      "cutBefore": false
+    },
+    {
+      "id": 337,
+      "pitch": "B2",
+      "lyric": "す",
+      "beats": 0.129157,
+      "start": 182.570833,
+      "cutBefore": false
+    },
+    {
+      "id": 338,
+      "pitch": "A#2",
+      "lyric": "ー",
+      "beats": 0.108333,
+      "start": 182.7,
+      "cutBefore": false
+    },
+    {
+      "id": 339,
+      "pitch": "A2",
+      "lyric": "た",
+      "beats": 0.220833,
+      "start": 182.808333,
+      "cutBefore": false
+    },
+    {
+      "id": 340,
+      "pitch": "D3",
+      "lyric": "ん",
+      "beats": 0.145833,
+      "start": 189.133333,
+      "cutBefore": true
+    },
+    {
+      "id": 341,
+      "pitch": "F3",
+      "lyric": "ど",
+      "beats": 0.145833,
+      "start": 208.072917,
+      "cutBefore": true
+    },
+    {
+      "id": 342,
+      "pitch": "F3",
+      "lyric": "ど",
+      "beats": 0.110417,
+      "start": 208.714583,
+      "cutBefore": true
+    },
+    {
+      "id": 343,
+      "pitch": "A3",
+      "lyric": "う",
+      "beats": 0.110417,
+      "start": 221.620833,
+      "cutBefore": true
+    },
+    {
+      "id": 344,
+      "pitch": "D#4",
+      "lyric": "ざ",
+      "beats": 0.2375,
+      "start": 222.28125,
+      "cutBefore": true
+    },
+    {
+      "id": 345,
+      "pitch": "E4",
+      "lyric": "い",
+      "beats": 0.183323,
+      "start": 222.51875,
+      "cutBefore": false
+    },
+    {
+      "id": 346,
+      "pitch": "F4",
+      "lyric": "そ",
+      "beats": 0.420833,
+      "start": 222.702083,
+      "cutBefore": true
+    },
+    {
+      "id": 347,
+      "pitch": "G4",
+      "lyric": "の",
+      "beats": 0.091667,
+      "start": 226.36875,
+      "cutBefore": true
+    },
+    {
+      "id": 348,
+      "pitch": "F4",
+      "lyric": "こ",
+      "beats": 0.164583,
+      "start": 226.552083,
+      "cutBefore": false
+    },
+    {
+      "id": 349,
+      "pitch": "D#4",
+      "lyric": "と",
+      "beats": 0.2375,
+      "start": 226.864583,
+      "cutBefore": false
+    },
+    {
+      "id": 350,
+      "pitch": "F#4",
+      "lyric": "ば",
+      "beats": 0.110417,
+      "start": 227.175,
+      "cutBefore": false
+    },
+    {
+      "id": 351,
+      "pitch": "A#2",
+      "lyric": "で",
+      "beats": 0.29375,
+      "start": 227.50625,
+      "cutBefore": false
+    },
+    {
+      "id": 352,
+      "pitch": "G#3",
+      "lyric": "い",
+      "beats": 0.091667,
+      "start": 230.879167,
+      "cutBefore": true
+    },
+    {
+      "id": 353,
+      "pitch": "F3",
+      "lyric": "ち",
+      "beats": 0.29375,
+      "start": 231.447917,
+      "cutBefore": false
+    },
+    {
+      "id": 354,
+      "pitch": "D4",
+      "lyric": "ど",
+      "beats": 0.183333,
+      "start": 231.814583,
+      "cutBefore": false
+    },
+    {
+      "id": 355,
+      "pitch": "C4",
+      "lyric": "き",
+      "beats": 0.110417,
+      "start": 232.41875,
+      "cutBefore": false
+    },
+    {
+      "id": 356,
+      "pitch": "D4",
+      "lyric": "り",
+      "beats": 0.385417,
+      "start": 232.566667,
+      "cutBefore": false
+    },
+    {
+      "id": 357,
+      "pitch": "D4",
+      "lyric": "す",
+      "beats": 0.29375,
+      "start": 233.28125,
+      "cutBefore": false
+    },
+    {
+      "id": 358,
+      "pitch": "D#4",
+      "lyric": "て",
+      "beats": 0.091656,
+      "start": 234.416667,
+      "cutBefore": true
+    },
+    {
+      "id": 359,
+      "pitch": "D4",
+      "lyric": "ら",
+      "beats": 0.604167,
+      "start": 234.508333,
+      "cutBefore": false
+    },
+    {
+      "id": 360,
+      "pitch": "D#3",
+      "lyric": "れ",
+      "beats": 0.329167,
+      "start": 235.1875,
+      "cutBefore": false
+    },
+    {
+      "id": 361,
+      "pitch": "D4",
+      "lyric": "て",
+      "beats": 0.183333,
+      "start": 235.71875,
+      "cutBefore": false
+    },
+    {
+      "id": 362,
+      "pitch": "C4",
+      "lyric": "ー",
+      "beats": 0.164573,
+      "start": 236.05,
+      "cutBefore": false
+    },
+    {
+      "id": 363,
+      "pitch": "B3",
+      "lyric": "し",
+      "beats": 0.164583,
+      "start": 236.214583,
+      "cutBefore": false
+    },
+    {
+      "id": 364,
+      "pitch": "A#3",
+      "lyric": "ま",
+      "beats": 0.183333,
+      "start": 236.379167,
+      "cutBefore": false
+    },
+    {
+      "id": 365,
+      "pitch": "A3",
+      "lyric": "え",
+      "beats": 0.366667,
+      "start": 236.5625,
+      "cutBefore": false
+    },
+    {
+      "id": 366,
+      "pitch": "A#3",
+      "lyric": "ば",
+      "beats": 0.5125,
+      "start": 236.929167,
+      "cutBefore": false
+    },
+    {
+      "id": 367,
+      "pitch": "A#2",
+      "lyric": "ど",
+      "beats": 0.477083,
+      "start": 239.825,
+      "cutBefore": true
+    },
+    {
+      "id": 368,
+      "pitch": "A#2",
+      "lyric": "う",
+      "beats": 0.164583,
+      "start": 240.725,
+      "cutBefore": false
+    },
+    {
+      "id": 369,
+      "pitch": "B3",
+      "lyric": "だ",
+      "beats": 0.164573,
+      "start": 241.53125,
+      "cutBefore": true
+    },
+    {
+      "id": 370,
+      "pitch": "C4",
+      "lyric": "い",
+      "beats": 0.091667,
+      "start": 241.695833,
+      "cutBefore": false
+    },
+    {
+      "id": 371,
+      "pitch": "A#3",
+      "lyric": "せ",
+      "beats": 0.220823,
+      "start": 241.860417,
+      "cutBefore": false
+    },
+    {
+      "id": 372,
+      "pitch": "B3",
+      "lyric": "き",
+      "beats": 0.145823,
+      "start": 242.08125,
+      "cutBefore": false
+    },
+    {
+      "id": 373,
+      "pitch": "A#3",
+      "lyric": "ね",
+      "beats": 0.3125,
+      "start": 242.227083,
+      "cutBefore": false
+    },
+    {
+      "id": 374,
+      "pitch": "C#4",
+      "lyric": "ん",
+      "beats": 0.091667,
+      "start": 245.802083,
+      "cutBefore": true
+    },
+    {
+      "id": 375,
+      "pitch": "D4",
+      "lyric": "の",
+      "beats": 0.110417,
+      "start": 245.89375,
+      "cutBefore": false
+    },
+    {
+      "id": 376,
+      "pitch": "D#4",
+      "lyric": "へ",
+      "beats": 0.477083,
+      "start": 246.16875,
+      "cutBefore": false
+    },
+    {
+      "id": 377,
+      "pitch": "E4",
+      "lyric": "り",
+      "beats": 0.091667,
+      "start": 246.645833,
+      "cutBefore": false
+    },
+    {
+      "id": 378,
+      "pitch": "F4",
+      "lyric": "く",
+      "beats": 0.145833,
+      "start": 246.7375,
+      "cutBefore": false
+    },
+    {
+      "id": 379,
+      "pitch": "A#2",
+      "lyric": "つ",
+      "beats": 0.329167,
+      "start": 247.141667,
+      "cutBefore": false
+    },
+    {
+      "id": 380,
+      "pitch": "F4",
+      "lyric": "も",
+      "beats": 0.091667,
+      "start": 247.708333,
+      "cutBefore": false
+    },
+    {
+      "id": 381,
+      "pitch": "D4",
+      "lyric": "は",
+      "beats": 0.25624,
+      "start": 250.05625,
+      "cutBefore": true
+    },
+    {
+      "id": 382,
+      "pitch": "D#4",
+      "lyric": "り",
+      "beats": 0.3125,
+      "start": 250.3125,
+      "cutBefore": false
+    },
+    {
+      "id": 383,
+      "pitch": "D4",
+      "lyric": "ぼ",
+      "beats": 0.220833,
+      "start": 250.625,
+      "cutBefore": false
+    },
+    {
+      "id": 384,
+      "pitch": "C4",
+      "lyric": "て",
+      "beats": 0.145833,
+      "start": 251.027083,
+      "cutBefore": false
+    },
+    {
+      "id": 385,
+      "pitch": "F#3",
+      "lyric": "く",
+      "beats": 0.091667,
+      "start": 251.175,
+      "cutBefore": true
+    },
+    {
+      "id": 386,
+      "pitch": "A#3",
+      "lyric": "ー",
+      "beats": 0.404167,
+      "start": 251.320833,
+      "cutBefore": false
+    },
+    {
+      "id": 387,
+      "pitch": "C#4",
+      "lyric": "ず",
+      "beats": 0.110406,
+      "start": 253.135417,
+      "cutBefore": true
+    },
+    {
+      "id": 388,
+      "pitch": "D4",
+      "lyric": "れ",
+      "beats": 0.129167,
+      "start": 253.245833,
+      "cutBefore": false
+    },
+    {
+      "id": 389,
+      "pitch": "D#4",
+      "lyric": "て",
+      "beats": 0.19999,
+      "start": 253.466667,
+      "cutBefore": false
+    },
+    {
+      "id": 390,
+      "pitch": "E4",
+      "lyric": "じゅ",
+      "beats": 0.091656,
+      "start": 253.666667,
+      "cutBefore": false
+    },
+    {
+      "id": 391,
+      "pitch": "F4",
+      "lyric": "は",
+      "beats": 0.164583,
+      "start": 253.758333,
+      "cutBefore": false
+    },
+    {
+      "id": 392,
+      "pitch": "D4",
+      "lyric": "ん",
+      "beats": 0.275,
+      "start": 254.052083,
+      "cutBefore": false
+    },
+    {
+      "id": 393,
+      "pitch": "G#3",
+      "lyric": "へ",
+      "beats": 0.129167,
+      "start": 256.508333,
+      "cutBefore": true
+    },
+    {
+      "id": 394,
+      "pitch": "C4",
+      "lyric": "ふぉ",
+      "beats": 0.55,
+      "start": 256.839583,
+      "cutBefore": false
+    },
+    {
+      "id": 395,
+      "pitch": "A#3",
+      "lyric": "ー",
+      "beats": 0.183333,
+      "start": 257.4625,
+      "cutBefore": false
+    },
+    {
+      "id": 396,
+      "pitch": "G3",
+      "lyric": "り",
+      "beats": 0.091667,
+      "start": 257.791667,
+      "cutBefore": false
+    },
+    {
+      "id": 397,
+      "pitch": "A3",
+      "lyric": "ん",
+      "beats": 0.3125,
+      "start": 257.920833,
+      "cutBefore": false
+    },
+    {
+      "id": 398,
+      "pitch": "A#3",
+      "lyric": "ぐ",
+      "beats": 0.954167,
+      "start": 258.233333,
+      "cutBefore": false
+    },
+    {
+      "id": 399,
+      "pitch": "B3",
+      "lyric": "お",
+      "beats": 0.091657,
+      "start": 260.689583,
+      "cutBefore": true
+    },
+    {
+      "id": 400,
+      "pitch": "C4",
+      "lyric": "ふ",
+      "beats": 0.164583,
+      "start": 260.78125,
+      "cutBefore": false
+    },
+    {
+      "id": 401,
+      "pitch": "D4",
+      "lyric": "そ",
+      "beats": 0.2375,
+      "start": 261.075,
+      "cutBefore": true
+    },
+    {
+      "id": 402,
+      "pitch": "F4",
+      "lyric": "れ",
+      "beats": 0.752083,
+      "start": 261.404167,
+      "cutBefore": false
+    },
+    {
+      "id": 403,
+      "pitch": "G#3",
+      "lyric": "く",
+      "beats": 0.110417,
+      "start": 262.94375,
+      "cutBefore": true
+    },
+    {
+      "id": 404,
+      "pitch": "C4",
+      "lyric": "ら",
+      "beats": 0.220833,
+      "start": 263.2,
+      "cutBefore": false
+    },
+    {
+      "id": 405,
+      "pitch": "C#4",
+      "lyric": "い",
+      "beats": 0.110407,
+      "start": 263.420833,
+      "cutBefore": false
+    },
+    {
+      "id": 406,
+      "pitch": "D4",
+      "lyric": "じ",
+      "beats": 0.21875,
+      "start": 263.53125,
+      "cutBefore": false
+    },
+    {
+      "id": 407,
+      "pitch": "D#4",
+      "lyric": "ぶ",
+      "beats": 0.145833,
+      "start": 263.75,
+      "cutBefore": false
+    },
+    {
+      "id": 408,
+      "pitch": "F4",
+      "lyric": "ん",
+      "beats": 0.329167,
+      "start": 263.933333,
+      "cutBefore": false
+    },
+    {
+      "id": 409,
+      "pitch": "D#4",
+      "lyric": "が",
+      "beats": 0.110407,
+      "start": 264.31875,
+      "cutBefore": false
+    },
+    {
+      "id": 410,
+      "pitch": "D4",
+      "lyric": "ー",
+      "beats": 0.366667,
+      "start": 264.429167,
+      "cutBefore": false
+    },
+    {
+      "id": 411,
+      "pitch": "C4",
+      "lyric": "い",
+      "beats": 0.404167,
+      "start": 265.070833,
+      "cutBefore": false
+    },
+    {
+      "id": 412,
+      "pitch": "B3",
+      "lyric": "ち",
+      "beats": 0.19999,
+      "start": 265.475,
+      "cutBefore": false
+    },
+    {
+      "id": 413,
+      "pitch": "A#3",
+      "lyric": "ば",
+      "beats": 0.458333,
+      "start": 265.675,
+      "cutBefore": false
+    },
+    {
+      "id": 414,
+      "pitch": "A#3",
+      "lyric": "ん",
+      "beats": 0.202083,
+      "start": 266.2625,
+      "cutBefore": false
+    },
+    {
+      "id": 415,
+      "pitch": "C4",
+      "lyric": "わ",
+      "beats": 0.25625,
+      "start": 266.575,
+      "cutBefore": false
+    },
+    {
+      "id": 416,
+      "pitch": "A#3",
+      "lyric": "か",
+      "beats": 0.183333,
+      "start": 267.197917,
+      "cutBefore": false
+    },
+    {
+      "id": 417,
+      "pitch": "A3",
+      "lyric": "っ",
+      "beats": 0.770833,
+      "start": 267.38125,
+      "cutBefore": false
+    },
+    {
+      "id": 418,
+      "pitch": "A#3",
+      "lyric": "て",
+      "beats": 0.733333,
+      "start": 268.260417,
+      "cutBefore": false
+    },
+    {
+      "id": 419,
+      "pitch": "A#3",
+      "lyric": "る",
+      "beats": 0.110417,
+      "start": 269.891667,
+      "cutBefore": true
+    },
+    {
+      "id": 420,
+      "pitch": "F4",
+      "lyric": "ん",
+      "beats": 0.091657,
+      "start": 270.35,
+      "cutBefore": false
+    },
+    {
+      "id": 421,
+      "pitch": "E4",
+      "lyric": "だ",
+      "beats": 0.091656,
+      "start": 270.441667,
+      "cutBefore": false
+    },
+    {
+      "id": 422,
+      "pitch": "D#4",
+      "lyric": "ろ",
+      "beats": 0.27499,
+      "start": 270.533333,
+      "cutBefore": false
+    },
+    {
+      "id": 423,
+      "pitch": "D4",
+      "lyric": "む",
+      "beats": 0.2375,
+      "start": 270.808333,
+      "cutBefore": true
+    },
+    {
+      "id": 424,
+      "pitch": "C4",
+      "lyric": "ね",
+      "beats": 0.145833,
+      "start": 271.158333,
+      "cutBefore": false
+    },
+    {
+      "id": 425,
+      "pitch": "B3",
+      "lyric": "の",
+      "beats": 0.129156,
+      "start": 271.304167,
+      "cutBefore": false
+    },
+    {
+      "id": 426,
+      "pitch": "A#3",
+      "lyric": "な",
+      "beats": 0.420833,
+      "start": 271.433333,
+      "cutBefore": false
+    },
+    {
+      "id": 427,
+      "pitch": "F4",
+      "lyric": "か",
+      "beats": 0.129167,
+      "start": 272.789583,
+      "cutBefore": true
+    },
+    {
+      "id": 428,
+      "pitch": "D4",
+      "lyric": "で",
+      "beats": 0.164583,
+      "start": 273.302083,
+      "cutBefore": false
+    },
+    {
+      "id": 429,
+      "pitch": "C#4",
+      "lyric": "お",
+      "beats": 0.129156,
+      "start": 273.466667,
+      "cutBefore": false
+    },
+    {
+      "id": 430,
+      "pitch": "C4",
+      "lyric": "り",
+      "beats": 0.220833,
+      "start": 273.595833,
+      "cutBefore": false
+    },
+    {
+      "id": 431,
+      "pitch": "A#3",
+      "lyric": "く",
+      "beats": 0.220833,
+      "start": 273.889583,
+      "cutBefore": false
+    },
+    {
+      "id": 432,
+      "pitch": "C4",
+      "lyric": "す",
+      "beats": 0.220833,
+      "start": 274.21875,
+      "cutBefore": false
+    },
+    {
+      "id": 433,
+      "pitch": "C#4",
+      "lyric": "ぶ",
+      "beats": 0.27499,
+      "start": 274.53125,
+      "cutBefore": false
+    },
+    {
+      "id": 434,
+      "pitch": "D4",
+      "lyric": "ー",
+      "beats": 0.420833,
+      "start": 274.80625,
+      "cutBefore": false
+    },
+    {
+      "id": 435,
+      "pitch": "A#3",
+      "lyric": "ら",
+      "beats": 0.145833,
+      "start": 275.227083,
+      "cutBefore": false
+    },
+    {
+      "id": 436,
+      "pitch": "D#4",
+      "lyric": "せ",
+      "beats": 0.129167,
+      "start": 275.741667,
+      "cutBefore": false
+    },
+    {
+      "id": 437,
+      "pitch": "F4",
+      "lyric": "て",
+      "beats": 0.110417,
+      "start": 275.90625,
+      "cutBefore": false
+    },
+    {
+      "id": 438,
+      "pitch": "F4",
+      "lyric": "も",
+      "beats": 0.164583,
+      "start": 276.089583,
+      "cutBefore": false
+    },
+    {
+      "id": 439,
+      "pitch": "G4",
+      "lyric": "う",
+      "beats": 0.458333,
+      "start": 276.383333,
+      "cutBefore": false
+    },
+    {
+      "id": 440,
+      "pitch": "D4",
+      "lyric": "ご",
+      "beats": 0.347917,
+      "start": 277.133333,
+      "cutBefore": false
+    },
+    {
+      "id": 441,
+      "pitch": "C4",
+      "lyric": "か",
+      "beats": 0.275,
+      "start": 277.55625,
+      "cutBefore": false
+    },
+    {
+      "id": 442,
+      "pitch": "C#4",
+      "lyric": "な",
+      "beats": 0.127073,
+      "start": 277.83125,
+      "cutBefore": false
+    },
+    {
+      "id": 443,
+      "pitch": "D4",
+      "lyric": "きゃ",
+      "beats": 0.129157,
+      "start": 277.958333,
+      "cutBefore": false
+    },
+    {
+      "id": 444,
+      "pitch": "C#4",
+      "lyric": "い",
+      "beats": 0.091667,
+      "start": 278.0875,
+      "cutBefore": false
+    },
+    {
+      "id": 445,
+      "pitch": "C4",
+      "lyric": "み",
+      "beats": 0.2375,
+      "start": 278.179167,
+      "cutBefore": false
+    },
+    {
+      "id": 446,
+      "pitch": "B3",
+      "lyric": "な",
+      "beats": 0.145833,
+      "start": 278.416667,
+      "cutBefore": false
+    },
+    {
+      "id": 447,
+      "pitch": "A#3",
+      "lyric": "い",
+      "beats": 0.385417,
+      "start": 278.564583,
+      "cutBefore": false
+    },
+    {
+      "id": 448,
+      "pitch": "D#4",
+      "lyric": "の",
+      "beats": 0.145833,
+      "start": 280.654167,
+      "cutBefore": true
+    },
+    {
+      "id": 449,
+      "pitch": "E4",
+      "lyric": "う",
+      "beats": 0.202083,
+      "start": 280.8,
+      "cutBefore": true
+    },
+    {
+      "id": 450,
+      "pitch": "F4",
+      "lyric": "ご",
+      "beats": 0.145833,
+      "start": 281.002083,
+      "cutBefore": false
+    },
+    {
+      "id": 451,
+      "pitch": "C#4",
+      "lyric": "け",
+      "beats": 0.183333,
+      "start": 281.845833,
+      "cutBefore": true
+    },
+    {
+      "id": 452,
+      "pitch": "D4",
+      "lyric": "な",
+      "beats": 0.183333,
+      "start": 282.029167,
+      "cutBefore": false
+    },
+    {
+      "id": 453,
+      "pitch": "D4",
+      "lyric": "きゃ",
+      "beats": 0.091657,
+      "start": 282.25,
+      "cutBefore": false
+    },
+    {
+      "id": 454,
+      "pitch": "C#4",
+      "lyric": "い",
+      "beats": 0.108333,
+      "start": 282.341667,
+      "cutBefore": false
+    },
+    {
+      "id": 455,
+      "pitch": "C4",
+      "lyric": "み",
+      "beats": 0.275,
+      "start": 282.45,
+      "cutBefore": false
+    },
+    {
+      "id": 456,
+      "pitch": "C#4",
+      "lyric": "な",
+      "beats": 0.129157,
+      "start": 282.725,
+      "cutBefore": false
+    },
+    {
+      "id": 457,
+      "pitch": "D4",
+      "lyric": "い",
+      "beats": 0.129156,
+      "start": 282.854167,
+      "cutBefore": false
+    },
+    {
+      "id": 458,
+      "pitch": "C#4",
+      "lyric": "ー",
+      "beats": 0.091657,
+      "start": 282.983333,
+      "cutBefore": false
+    },
+    {
+      "id": 459,
+      "pitch": "C4",
+      "lyric": "の",
+      "beats": 0.145833,
+      "start": 283.075,
+      "cutBefore": false
+    },
+    {
+      "id": 460,
+      "pitch": "B3",
+      "lyric": "ひ",
+      "beats": 0.220833,
+      "start": 283.220833,
+      "cutBefore": true
+    },
+    {
+      "id": 461,
+      "pitch": "A#3",
+      "lyric": "と",
+      "beats": 0.3125,
+      "start": 283.441667,
+      "cutBefore": false
+    },
+    {
+      "id": 462,
+      "pitch": "G3",
+      "lyric": "り",
+      "beats": 0.145833,
+      "start": 297.8875,
+      "cutBefore": true
+    },
+    {
+      "id": 463,
+      "pitch": "C4",
+      "lyric": "ひ",
+      "beats": 0.110417,
+      "start": 302.983333,
+      "cutBefore": true
+    },
+    {
+      "id": 464,
+      "pitch": "D4",
+      "lyric": "の",
+      "beats": 0.275,
+      "start": 303.1125,
+      "cutBefore": false
+    },
+    {
+      "id": 465,
+      "pitch": "C4",
+      "lyric": "な",
+      "beats": 0.220833,
+      "start": 303.533333,
+      "cutBefore": false
+    },
+    {
+      "id": 466,
+      "pitch": "B3",
+      "lyric": "か",
+      "beats": 0.110406,
+      "start": 303.754167,
+      "cutBefore": false
+    },
+    {
+      "id": 467,
+      "pitch": "A#3",
+      "lyric": "つ",
+      "beats": 0.202083,
+      "start": 303.864583,
+      "cutBefore": false
+    },
+    {
+      "id": 468,
+      "pitch": "A3",
+      "lyric": "つ",
+      "beats": 0.2375,
+      "start": 304.175,
+      "cutBefore": false
+    },
+    {
+      "id": 469,
+      "pitch": "A#3",
+      "lyric": "ま",
+      "beats": 0.25625,
+      "start": 304.414583,
+      "cutBefore": false
+    },
+    {
+      "id": 470,
+      "pitch": "C4",
+      "lyric": "れ",
+      "beats": 0.29375,
+      "start": 304.708333,
+      "cutBefore": false
+    },
+    {
+      "id": 471,
+      "pitch": "D4",
+      "lyric": "て",
+      "beats": 0.145833,
+      "start": 305.075,
+      "cutBefore": false
+    },
+    {
+      "id": 472,
+      "pitch": "G3",
+      "lyric": "ほ",
+      "beats": 0.129167,
+      "start": 305.404167,
+      "cutBefore": true
+    },
+    {
+      "id": 473,
+      "pitch": "D#4",
+      "lyric": "ね",
+      "beats": 0.2375,
+      "start": 305.733333,
+      "cutBefore": false
+    },
+    {
+      "id": 474,
+      "pitch": "D4",
+      "lyric": "も",
+      "beats": 0.220833,
+      "start": 305.972917,
+      "cutBefore": false
+    },
+    {
+      "id": 475,
+      "pitch": "C4",
+      "lyric": "の",
+      "beats": 0.220833,
+      "start": 306.266667,
+      "cutBefore": false
+    },
+    {
+      "id": 476,
+      "pitch": "D4",
+      "lyric": "こ",
+      "beats": 0.329157,
+      "start": 306.595833,
+      "cutBefore": false
+    },
+    {
+      "id": 477,
+      "pitch": "C#4",
+      "lyric": "ら",
+      "beats": 0.091667,
+      "start": 306.925,
+      "cutBefore": false
+    },
+    {
+      "id": 478,
+      "pitch": "A#3",
+      "lyric": "ず",
+      "beats": 0.29374,
+      "start": 307.383333,
+      "cutBefore": false
+    },
+    {
+      "id": 479,
+      "pitch": "B3",
+      "lyric": "に",
+      "beats": 0.202083,
+      "start": 307.677083,
+      "cutBefore": false
+    },
+    {
+      "id": 480,
+      "pitch": "A#3",
+      "lyric": "も",
+      "beats": 0.091667,
+      "start": 307.879167,
+      "cutBefore": false
+    },
+    {
+      "id": 481,
+      "pitch": "C4",
+      "lyric": "え",
+      "beats": 0.29375,
+      "start": 308.025,
+      "cutBefore": false
+    },
+    {
+      "id": 482,
+      "pitch": "A3",
+      "lyric": "ー",
+      "beats": 0.25624,
+      "start": 308.447917,
+      "cutBefore": false
+    },
+    {
+      "id": 483,
+      "pitch": "A#3",
+      "lyric": "つ",
+      "beats": 0.220833,
+      "start": 308.704167,
+      "cutBefore": false
+    },
+    {
+      "id": 484,
+      "pitch": "C4",
+      "lyric": "き",
+      "beats": 0.202083,
+      "start": 309.033333,
+      "cutBefore": false
+    },
+    {
+      "id": 485,
+      "pitch": "A3",
+      "lyric": "て",
+      "beats": 0.2375,
+      "start": 309.364583,
+      "cutBefore": false
+    },
+    {
+      "id": 486,
+      "pitch": "A#3",
+      "lyric": "ぼ",
+      "beats": 0.183333,
+      "start": 309.675,
+      "cutBefore": true
+    },
+    {
+      "id": 487,
+      "pitch": "B3",
+      "lyric": "く",
+      "beats": 0.091657,
+      "start": 309.858333,
+      "cutBefore": false
+    },
+    {
+      "id": 488,
+      "pitch": "C4",
+      "lyric": "が",
+      "beats": 0.164583,
+      "start": 309.95,
+      "cutBefore": false
+    },
+    {
+      "id": 489,
+      "pitch": "F3",
+      "lyric": "ぼ",
+      "beats": 0.091667,
+      "start": 310.316667,
+      "cutBefore": false
+    },
+    {
+      "id": 490,
+      "pitch": "D#4",
+      "lyric": "く",
+      "beats": 0.129167,
+      "start": 310.629167,
+      "cutBefore": false
+    },
+    {
+      "id": 491,
+      "pitch": "D4",
+      "lyric": "で",
+      "beats": 0.145833,
+      "start": 310.885417,
+      "cutBefore": false
+    },
+    {
+      "id": 492,
+      "pitch": "C4",
+      "lyric": "い",
+      "beats": 0.2375,
+      "start": 311.197917,
+      "cutBefore": false
+    },
+    {
+      "id": 493,
+      "pitch": "D4",
+      "lyric": "な",
+      "beats": 0.622917,
+      "start": 311.491667,
+      "cutBefore": false
+    },
+    {
+      "id": 494,
+      "pitch": "A3",
+      "lyric": "く",
+      "beats": 0.129167,
+      "start": 313.26875,
+      "cutBefore": true
+    },
+    {
+      "id": 495,
+      "pitch": "A#3",
+      "lyric": "な",
+      "beats": 0.091667,
+      "start": 313.470833,
+      "cutBefore": false
+    },
+    {
+      "id": 496,
+      "pitch": "C4",
+      "lyric": "る",
+      "beats": 0.275,
+      "start": 313.635417,
+      "cutBefore": false
+    },
+    {
+      "id": 497,
+      "pitch": "D4",
+      "lyric": "の",
+      "beats": 0.25624,
+      "start": 313.929167,
+      "cutBefore": false
+    },
+    {
+      "id": 498,
+      "pitch": "C#4",
+      "lyric": "が",
+      "beats": 0.091667,
+      "start": 314.185417,
+      "cutBefore": false
+    },
+    {
+      "id": 499,
+      "pitch": "A3",
+      "lyric": "こ",
+      "beats": 0.129167,
+      "start": 314.479167,
+      "cutBefore": false
+    },
+    {
+      "id": 500,
+      "pitch": "A#3",
+      "lyric": "わ",
+      "beats": 0.091667,
+      "start": 314.7,
+      "cutBefore": false
+    },
+    {
+      "id": 501,
+      "pitch": "C4",
+      "lyric": "い",
+      "beats": 0.202083,
+      "start": 314.864583,
+      "cutBefore": false
+    },
+    {
+      "id": 502,
+      "pitch": "C#4",
+      "lyric": "の",
+      "beats": 0.091656,
+      "start": 315.066667,
+      "cutBefore": false
+    },
+    {
+      "id": 503,
+      "pitch": "D4",
+      "lyric": "か",
+      "beats": 0.164583,
+      "start": 315.158333,
+      "cutBefore": true
+    },
+    {
+      "id": 504,
+      "pitch": "A#3",
+      "lyric": "く",
+      "beats": 0.164583,
+      "start": 315.652083,
+      "cutBefore": false
+    },
+    {
+      "id": 505,
+      "pitch": "B3",
+      "lyric": "れ",
+      "beats": 0.183333,
+      "start": 315.816667,
+      "cutBefore": false
+    },
+    {
+      "id": 506,
+      "pitch": "C4",
+      "lyric": "ー",
+      "beats": 0.2375,
+      "start": 316,
+      "cutBefore": false
+    },
+    {
+      "id": 507,
+      "pitch": "D4",
+      "lyric": "た",
+      "beats": 0.183333,
+      "start": 316.404167,
+      "cutBefore": false
+    },
+    {
+      "id": 508,
+      "pitch": "D#4",
+      "lyric": "きょ",
+      "beats": 0.091667,
+      "start": 316.716667,
+      "cutBefore": false
+    },
+    {
+      "id": 509,
+      "pitch": "F4",
+      "lyric": "う",
+      "beats": 0.129157,
+      "start": 316.8625,
+      "cutBefore": false
+    },
+    {
+      "id": 510,
+      "pitch": "E4",
+      "lyric": "き",
+      "beats": 0.110417,
+      "start": 316.991667,
+      "cutBefore": false
+    },
+    {
+      "id": 511,
+      "pitch": "G4",
+      "lyric": "ば",
+      "beats": 0.25625,
+      "start": 318.091667,
+      "cutBefore": true
+    },
+    {
+      "id": 512,
+      "pitch": "C#3",
+      "lyric": "い",
+      "beats": 0.164583,
+      "start": 319.666667,
+      "cutBefore": true
+    },
+    {
+      "id": 513,
+      "pitch": "A2",
+      "lyric": "す",
+      "beats": 0.329157,
+      "start": 319.90625,
+      "cutBefore": false
+    },
+    {
+      "id": 514,
+      "pitch": "D3",
+      "lyric": "た",
+      "beats": 1.722917,
+      "start": 320.235417,
+      "cutBefore": false
+    },
+    {
+      "id": 515,
+      "pitch": "A2",
+      "lyric": "ん",
+      "beats": 0.091667,
+      "start": 322.125,
+      "cutBefore": false
+    },
+    {
+      "id": 516,
+      "pitch": "C4",
+      "lyric": "だ",
+      "beats": 0.091667,
+      "start": 325.241667,
+      "cutBefore": true
+    },
+    {
+      "id": 517,
+      "pitch": "D4",
+      "lyric": "ー",
+      "beats": 0.3125,
+      "start": 325.441667,
+      "cutBefore": false
+    },
+    {
+      "id": 518,
+      "pitch": "D3",
+      "lyric": "み",
+      "beats": 0.2375,
+      "start": 326.689583,
+      "cutBefore": true
+    },
+    {
+      "id": 519,
+      "pitch": "A3",
+      "lyric": "て",
+      "beats": 0.477083,
+      "start": 327.075,
+      "cutBefore": false
+    },
+    {
+      "id": 520,
+      "pitch": "C3",
+      "lyric": "み",
+      "beats": 0.110417,
+      "start": 328.741667,
+      "cutBefore": true
+    },
+    {
+      "id": 521,
+      "pitch": "G4",
+      "lyric": "ぬ",
+      "beats": 0.183333,
+      "start": 329.55,
+      "cutBefore": true
+    },
+    {
+      "id": 522,
+      "pitch": "G#4",
+      "lyric": "ふ",
+      "beats": 0.127083,
+      "start": 329.733333,
+      "cutBefore": true
+    },
+    {
+      "id": 523,
+      "pitch": "G4",
+      "lyric": "り",
+      "beats": 0.110417,
+      "start": 329.860417,
+      "cutBefore": false
+    },
+    {
+      "id": 524,
+      "pitch": "C3",
+      "lyric": "な",
+      "beats": 0.110417,
+      "start": 330.375,
+      "cutBefore": false
+    },
+    {
+      "id": 525,
+      "pitch": "C3",
+      "lyric": "く",
+      "beats": 0.183333,
+      "start": 330.758333,
+      "cutBefore": false
+    },
+    {
+      "id": 526,
+      "pitch": "C#3",
+      "lyric": "こ",
+      "beats": 0.220833,
+      "start": 331.804167,
+      "cutBefore": true
+    },
+    {
+      "id": 527,
+      "pitch": "G#4",
+      "lyric": "も",
+      "beats": 0.404167,
+      "start": 332.060417,
+      "cutBefore": false
+    },
+    {
+      "id": 528,
+      "pitch": "G#4",
+      "lyric": "だ",
+      "beats": 0.202083,
+      "start": 333.197917,
+      "cutBefore": true
+    },
+    {
+      "id": 529,
+      "pitch": "G#4",
+      "lyric": "ま",
+      "beats": 0.770833,
+      "start": 334.114583,
+      "cutBefore": true
+    },
+    {
+      "id": 530,
+      "pitch": "F#4",
+      "lyric": "ー",
+      "beats": 0.091657,
+      "start": 334.920833,
+      "cutBefore": false
+    },
+    {
+      "id": 531,
+      "pitch": "G4",
+      "lyric": "る",
+      "beats": 0.164583,
+      "start": 335.0125,
+      "cutBefore": false
+    },
+    {
+      "id": 532,
+      "pitch": "F4",
+      "lyric": "ど",
+      "beats": 0.220833,
+      "start": 337.45,
+      "cutBefore": true
+    },
+    {
+      "id": 533,
+      "pitch": "G4",
+      "lyric": "く",
+      "beats": 0.091657,
+      "start": 337.8,
+      "cutBefore": false
+    },
+    {
+      "id": 534,
+      "pitch": "G#4",
+      "lyric": "を",
+      "beats": 0.329167,
+      "start": 337.891667,
+      "cutBefore": false
+    },
+    {
+      "id": 535,
+      "pitch": "F#4",
+      "lyric": "は",
+      "beats": 0.091667,
+      "start": 339.064583,
+      "cutBefore": true
+    },
+    {
+      "id": 536,
+      "pitch": "G#4",
+      "lyric": "き",
+      "beats": 0.145833,
+      "start": 339.191667,
+      "cutBefore": false
+    },
+    {
+      "id": 537,
+      "pitch": "G#3",
+      "lyric": "だ",
+      "beats": 0.129167,
+      "start": 339.339583,
+      "cutBefore": false
+    },
+    {
+      "id": 538,
+      "pitch": "A3",
+      "lyric": "す",
+      "beats": 0.110407,
+      "start": 339.558333,
+      "cutBefore": false
+    },
+    {
+      "id": 539,
+      "pitch": "A#2",
+      "lyric": "も",
+      "beats": 0.458333,
+      "start": 339.66875,
+      "cutBefore": false
+    },
+    {
+      "id": 540,
+      "pitch": "B2",
+      "lyric": "う",
+      "beats": 0.091667,
+      "start": 340.127083,
+      "cutBefore": false
+    },
+    {
+      "id": 541,
+      "pitch": "C4",
+      "lyric": "い",
+      "beats": 0.275,
+      "start": 340.2375,
+      "cutBefore": true
+    },
+    {
+      "id": 542,
+      "pitch": "B3",
+      "lyric": "を",
+      "beats": 0.183333,
+      "start": 341.208333,
+      "cutBefore": true
+    },
+    {
+      "id": 543,
+      "pitch": "F#4",
+      "lyric": "か",
+      "beats": 0.110417,
+      "start": 341.466667,
+      "cutBefore": false
+    },
+    {
+      "id": 544,
+      "pitch": "A#3",
+      "lyric": "わ",
+      "beats": 0.129167,
+      "start": 342.108333,
+      "cutBefore": true
+    },
+    {
+      "id": 545,
+      "pitch": "F4",
+      "lyric": "ら",
+      "beats": 0.129167,
+      "start": 342.41875,
+      "cutBefore": false
+    },
+    {
+      "id": 546,
+      "pitch": "G#4",
+      "lyric": "ぬ",
+      "beats": 0.25625,
+      "start": 342.69375,
+      "cutBefore": false
+    },
+    {
+      "id": 547,
+      "pitch": "G#3",
+      "lyric": "きょ",
+      "beats": 0.129167,
+      "start": 343.316667,
+      "cutBefore": false
+    },
+    {
+      "id": 548,
+      "pitch": "A#3",
+      "lyric": "う",
+      "beats": 0.164583,
+      "start": 343.483333,
+      "cutBefore": false
+    },
+    {
+      "id": 549,
+      "pitch": "G#4",
+      "lyric": "に",
+      "beats": 0.329167,
+      "start": 343.866667,
+      "cutBefore": false
+    },
+    {
+      "id": 550,
+      "pitch": "D3",
+      "lyric": "ば",
+      "beats": 0.110417,
+      "start": 344.472917,
+      "cutBefore": false
+    },
+    {
+      "id": 551,
+      "pitch": "D#3",
+      "lyric": "い",
+      "beats": 0.3125,
+      "start": 344.691667,
+      "cutBefore": false
+    },
+    {
+      "id": 552,
+      "pitch": "D3",
+      "lyric": "す",
+      "beats": 0.110406,
+      "start": 345.004167,
+      "cutBefore": false
+    },
+    {
+      "id": 553,
+      "pitch": "C#3",
+      "lyric": "た",
+      "beats": 0.25625,
+      "start": 345.114583,
+      "cutBefore": false
+    },
+    {
+      "id": 554,
+      "pitch": "C3",
+      "lyric": "ー",
+      "beats": 0.3125,
+      "start": 345.370833,
+      "cutBefore": false
+    },
+    {
+      "id": 555,
+      "pitch": "C#3",
+      "lyric": "ん",
+      "beats": 0.25625,
+      "start": 345.683333,
+      "cutBefore": false
+    },
+    {
+      "id": 556,
+      "pitch": "C4",
+      "lyric": "だ",
+      "beats": 0.202083,
+      "start": 346.03125,
+      "cutBefore": false
+    },
+    {
+      "id": 557,
+      "pitch": "B3",
+      "lyric": "ー",
+      "beats": 0.108333,
+      "start": 346.233333,
+      "cutBefore": false
+    },
+    {
+      "id": 558,
+      "pitch": "A#3",
+      "lyric": "な",
+      "beats": 0.183333,
+      "start": 346.341667,
+      "cutBefore": false
+    },
+    {
+      "id": 559,
+      "pitch": "G#3",
+      "lyric": "に",
+      "beats": 0.183333,
+      "start": 346.654167,
+      "cutBefore": true
+    },
+    {
+      "id": 560,
+      "pitch": "G#3",
+      "lyric": "が",
+      "beats": 0.21875,
+      "start": 349.075,
+      "cutBefore": true
+    },
+    {
+      "id": 561,
+      "pitch": "A3",
+      "lyric": "こ",
+      "beats": 0.145833,
+      "start": 349.29375,
+      "cutBefore": false
+    },
+    {
+      "id": 562,
+      "pitch": "A#4",
+      "lyric": "の",
+      "beats": 0.164583,
+      "start": 349.458333,
+      "cutBefore": false
+    },
+    {
+      "id": 563,
+      "pitch": "C5",
+      "lyric": "み",
+      "beats": 0.27499,
+      "start": 349.697917,
+      "cutBefore": false
+    },
+    {
+      "id": 564,
+      "pitch": "C#5",
+      "lyric": "に",
+      "beats": 0.091667,
+      "start": 349.972917,
+      "cutBefore": false
+    },
+    {
+      "id": 565,
+      "pitch": "D#3",
+      "lyric": "ふ",
+      "beats": 0.2375,
+      "start": 350.283333,
+      "cutBefore": false
+    },
+    {
+      "id": 566,
+      "pitch": "C3",
+      "lyric": "り",
+      "beats": 0.5875,
+      "start": 350.614583,
+      "cutBefore": false
+    },
+    {
+      "id": 567,
+      "pitch": "C5",
+      "lyric": "か",
+      "beats": 0.129167,
+      "start": 351.604167,
+      "cutBefore": false
+    },
+    {
+      "id": 568,
+      "pitch": "A2",
+      "lyric": "か",
+      "beats": 0.091667,
+      "start": 352.04375,
+      "cutBefore": false
+    },
+    {
+      "id": 569,
+      "pitch": "G#3",
+      "lyric": "ろ",
+      "beats": 0.091667,
+      "start": 352.208333,
+      "cutBefore": false
+    },
+    {
+      "id": 570,
+      "pitch": "A#2",
+      "lyric": "う",
+      "beats": 0.183333,
+      "start": 352.410417,
+      "cutBefore": false
+    },
+    {
+      "id": 571,
+      "pitch": "G#3",
+      "lyric": "と",
+      "beats": 0.275,
+      "start": 352.758333,
+      "cutBefore": false
+    },
+    {
+      "id": 572,
+      "pitch": "A3",
+      "lyric": "み",
+      "beats": 0.129167,
+      "start": 353.033333,
+      "cutBefore": false
+    },
+    {
+      "id": 573,
+      "pitch": "A#2",
+      "lyric": "か",
+      "beats": 0.366667,
+      "start": 353.235417,
+      "cutBefore": false
+    },
+    {
+      "id": 574,
+      "pitch": "C#3",
+      "lyric": "た",
+      "beats": 0.7875,
+      "start": 353.69375,
+      "cutBefore": false
+    },
+    {
+      "id": 575,
+      "pitch": "C3",
+      "lyric": "で",
+      "beats": 0.25625,
+      "start": 354.591667,
+      "cutBefore": false
+    },
+    {
+      "id": 576,
+      "pitch": "A#2",
+      "lyric": "い",
+      "beats": 0.275,
+      "start": 355.197917,
+      "cutBefore": false
+    },
+    {
+      "id": 577,
+      "pitch": "G#3",
+      "lyric": "た",
+      "beats": 0.2375,
+      "start": 355.802083,
+      "cutBefore": false
+    },
+    {
+      "id": 578,
+      "pitch": "A#3",
+      "lyric": "ー",
+      "beats": 0.477073,
+      "start": 356.44375,
+      "cutBefore": false
+    },
+    {
+      "id": 579,
+      "pitch": "B3",
+      "lyric": "い",
+      "beats": 0.164583,
+      "start": 356.920833,
+      "cutBefore": false
+    },
+    {
+      "id": 580,
+      "pitch": "A#3",
+      "lyric": "ん",
+      "beats": 0.129167,
+      "start": 357.085417,
+      "cutBefore": false
+    },
+    {
+      "id": 581,
+      "pitch": "G#3",
+      "lyric": "だ",
+      "beats": 0.935417,
+      "start": 357.947917,
+      "cutBefore": true
+    },
+    {
+      "id": 582,
+      "pitch": "G3",
+      "lyric": "だ",
+      "beats": 0.164583,
+      "start": 359.029167,
+      "cutBefore": false
+    },
+    {
+      "id": 583,
+      "pitch": "G#3",
+      "lyric": "け",
+      "beats": 0.404167,
+      "start": 362.25625,
+      "cutBefore": true
+    },
+    {
+      "id": 584,
+      "pitch": "G#4",
+      "lyric": "ど",
+      "beats": 0.110417,
+      "start": 362.897917,
+      "cutBefore": false
+    },
+    {
+      "id": 585,
+      "pitch": "A#4",
+      "lyric": "こ",
+      "beats": 0.145833,
+      "start": 363.04375,
+      "cutBefore": false
+    },
+    {
+      "id": 586,
+      "pitch": "A#3",
+      "lyric": "こ",
+      "beats": 0.110417,
+      "start": 363.191667,
+      "cutBefore": false
+    },
+    {
+      "id": 587,
+      "pitch": "G#4",
+      "lyric": "ろ",
+      "beats": 0.477083,
+      "start": 363.447917,
+      "cutBefore": false
+    },
+    {
+      "id": 588,
+      "pitch": "A#3",
+      "lyric": "の",
+      "beats": 0.55,
+      "start": 364.052083,
+      "cutBefore": false
+    },
+    {
+      "id": 589,
+      "pitch": "C#3",
+      "lyric": "ど",
+      "beats": 0.183333,
+      "start": 364.766667,
+      "cutBefore": false
+    },
+    {
+      "id": 590,
+      "pitch": "C3",
+      "lyric": "こ",
+      "beats": 0.110417,
+      "start": 365.354167,
+      "cutBefore": false
+    },
+    {
+      "id": 591,
+      "pitch": "G4",
+      "lyric": "か",
+      "beats": 0.091667,
+      "start": 365.85,
+      "cutBefore": false
+    },
+    {
+      "id": 592,
+      "pitch": "G#4",
+      "lyric": "で",
+      "beats": 0.091667,
+      "start": 366.05,
+      "cutBefore": false
+    },
+    {
+      "id": 593,
+      "pitch": "G4",
+      "lyric": "お",
+      "beats": 0.202083,
+      "start": 366.197917,
+      "cutBefore": false
+    },
+    {
+      "id": 594,
+      "pitch": "F#4",
+      "lyric": "そ",
+      "beats": 0.183333,
+      "start": 366.491667,
+      "cutBefore": false
+    },
+    {
+      "id": 595,
+      "pitch": "F4",
+      "lyric": "ら",
+      "beats": 0.183333,
+      "start": 366.802083,
+      "cutBefore": false
+    },
+    {
+      "id": 596,
+      "pitch": "C#3",
+      "lyric": "く",
+      "beats": 0.275,
+      "start": 367.15,
+      "cutBefore": false
+    },
+    {
+      "id": 597,
+      "pitch": "G#3",
+      "lyric": "あ",
+      "beats": 0.129167,
+      "start": 367.425,
+      "cutBefore": false
+    },
+    {
+      "id": 598,
+      "pitch": "A4",
+      "lyric": "き",
+      "beats": 0.164583,
+      "start": 367.608333,
+      "cutBefore": false
+    },
+    {
+      "id": 599,
+      "pitch": "G#4",
+      "lyric": "ら",
+      "beats": 0.110417,
+      "start": 367.775,
+      "cutBefore": false
+    },
+    {
+      "id": 600,
+      "pitch": "G#3",
+      "lyric": "め",
+      "beats": 0.29375,
+      "start": 368.2875,
+      "cutBefore": false
+    },
+    {
+      "id": 601,
+      "pitch": "D3",
+      "lyric": "ちゃ",
+      "beats": 0.091656,
+      "start": 368.910417,
+      "cutBefore": false
+    },
+    {
+      "id": 602,
+      "pitch": "C#3",
+      "lyric": "ー",
+      "beats": 0.091667,
+      "start": 369.002083,
+      "cutBefore": false
+    },
+    {
+      "id": 603,
+      "pitch": "D#3",
+      "lyric": "っ",
+      "beats": 0.347917,
+      "start": 369.13125,
+      "cutBefore": false
+    },
+    {
+      "id": 604,
+      "pitch": "C#3",
+      "lyric": "た",
+      "beats": 0.3125,
+      "start": 369.552083,
+      "cutBefore": false
+    },
+    {
+      "id": 605,
+      "pitch": "C3",
+      "lyric": "ん",
+      "beats": 0.310417,
+      "start": 369.864583,
+      "cutBefore": false
+    },
+    {
+      "id": 606,
+      "pitch": "C#3",
+      "lyric": "だ",
+      "beats": 0.2375,
+      "start": 370.175,
+      "cutBefore": false
+    },
+    {
+      "id": 607,
+      "pitch": "C3",
+      "lyric": "す",
+      "beats": 0.25625,
+      "start": 370.414583,
+      "cutBefore": true
+    },
+    {
+      "id": 608,
+      "pitch": "A#2",
+      "lyric": "で",
+      "beats": 0.202083,
+      "start": 370.78125,
+      "cutBefore": false
+    },
+    {
+      "id": 609,
+      "pitch": "A3",
+      "lyric": "に",
+      "beats": 0.091657,
+      "start": 370.983333,
+      "cutBefore": false
+    },
+    {
+      "id": 610,
+      "pitch": "G#3",
+      "lyric": "あ",
+      "beats": 0.202083,
+      "start": 371.075,
+      "cutBefore": false
+    },
+    {
+      "id": 611,
+      "pitch": "D#3",
+      "lyric": "い",
+      "beats": 0.145833,
+      "start": 371.385417,
+      "cutBefore": false
+    },
+    {
+      "id": 612,
+      "pitch": "F#4",
+      "lyric": "も",
+      "beats": 0.091657,
+      "start": 371.625,
+      "cutBefore": false
+    },
+    {
+      "id": 613,
+      "pitch": "F4",
+      "lyric": "か",
+      "beats": 0.145833,
+      "start": 371.716667,
+      "cutBefore": false
+    },
+    {
+      "id": 614,
+      "pitch": "G#4",
+      "lyric": "わ",
+      "beats": 0.366667,
+      "start": 372.008333,
+      "cutBefore": false
+    },
+    {
+      "id": 615,
+      "pitch": "A4",
+      "lyric": "ら",
+      "beats": 0.164583,
+      "start": 372.504167,
+      "cutBefore": false
+    },
+    {
+      "id": 616,
+      "pitch": "A#3",
+      "lyric": "ず",
+      "beats": 0.275,
+      "start": 372.816667,
+      "cutBefore": false
+    },
+    {
+      "id": 617,
+      "pitch": "G#4",
+      "lyric": "きょ",
+      "beats": 0.3125,
+      "start": 373.164583,
+      "cutBefore": false
+    },
+    {
+      "id": 618,
+      "pitch": "G#3",
+      "lyric": "う",
+      "beats": 0.091656,
+      "start": 373.841667,
+      "cutBefore": false
+    },
+    {
+      "id": 619,
+      "pitch": "D3",
+      "lyric": "を",
+      "beats": 0.091667,
+      "start": 373.933333,
+      "cutBefore": false
+    },
+    {
+      "id": 620,
+      "pitch": "G#4",
+      "lyric": "ば",
+      "beats": 0.091656,
+      "start": 374.429167,
+      "cutBefore": false
+    },
+    {
+      "id": 621,
+      "pitch": "G4",
+      "lyric": "い",
+      "beats": 0.366667,
+      "start": 374.520833,
+      "cutBefore": false
+    },
+    {
+      "id": 622,
+      "pitch": "G#4",
+      "lyric": "す",
+      "beats": 0.091667,
+      "start": 374.8875,
+      "cutBefore": false
+    },
+    {
+      "id": 623,
+      "pitch": "A#3",
+      "lyric": "た",
+      "beats": 0.202083,
+      "start": 375.016667,
+      "cutBefore": false
+    },
+    {
+      "id": 624,
+      "pitch": "D#4",
+      "lyric": "ん",
+      "beats": 0.091667,
+      "start": 376.629167,
+      "cutBefore": true
+    },
+    {
+      "id": 625,
+      "pitch": "F4",
+      "lyric": "ど",
+      "beats": 0.385417,
+      "start": 376.758333,
+      "cutBefore": false
+    },
+    {
+      "id": 626,
+      "pitch": "G#4",
+      "lyric": "ー",
+      "beats": 0.183333,
+      "start": 377.216667,
+      "cutBefore": false
+    },
+    {
+      "id": 627,
+      "pitch": "G#4",
+      "lyric": "そ",
+      "beats": 0.25624,
+      "start": 377.491667,
+      "cutBefore": true
+    },
+    {
+      "id": 628,
+      "pitch": "A4",
+      "lyric": "れ",
+      "beats": 0.110417,
+      "start": 377.747917,
+      "cutBefore": false
+    },
+    {
+      "id": 629,
+      "pitch": "A#4",
+      "lyric": "で",
+      "beats": 0.110417,
+      "start": 377.985417,
+      "cutBefore": false
+    },
+    {
+      "id": 630,
+      "pitch": "G#4",
+      "lyric": "も",
+      "beats": 0.164583,
+      "start": 378.16875,
+      "cutBefore": false
+    },
+    {
+      "id": 631,
+      "pitch": "G#4",
+      "lyric": "こ",
+      "beats": 0.183333,
+      "start": 378.71875,
+      "cutBefore": true
+    },
+    {
+      "id": 632,
+      "pitch": "G3",
+      "lyric": "こ",
+      "beats": 0.202083,
+      "start": 379.341667,
+      "cutBefore": false
+    },
+    {
+      "id": 633,
+      "pitch": "G#3",
+      "lyric": "ろ",
+      "beats": 0.202083,
+      "start": 379.635417,
+      "cutBefore": false
+    },
+    {
+      "id": 634,
+      "pitch": "C5",
+      "lyric": "の",
+      "beats": 0.145833,
+      "start": 380.552083,
+      "cutBefore": true
+    },
+    {
+      "id": 635,
+      "pitch": "B4",
+      "lyric": "ど",
+      "beats": 0.091667,
+      "start": 380.7,
+      "cutBefore": false
+    },
+    {
+      "id": 636,
+      "pitch": "A#2",
+      "lyric": "こ",
+      "beats": 0.183333,
+      "start": 380.864583,
+      "cutBefore": false
+    },
+    {
+      "id": 637,
+      "pitch": "G3",
+      "lyric": "か",
+      "beats": 0.091667,
+      "start": 384.054167,
+      "cutBefore": true
+    },
+    {
+      "id": 638,
+      "pitch": "F4",
+      "lyric": "で",
+      "beats": 0.183333,
+      "start": 386.364583,
+      "cutBefore": true
+    },
+    {
+      "id": 639,
+      "pitch": "G#3",
+      "lyric": "か",
+      "beats": 0.404167,
+      "start": 386.7125,
+      "cutBefore": false
+    },
+    {
+      "id": 640,
+      "pitch": "A4",
+      "lyric": "な",
+      "beats": 0.183333,
+      "start": 387.133333,
+      "cutBefore": false
+    },
+    {
+      "id": 641,
+      "pitch": "G#4",
+      "lyric": "ら",
+      "beats": 0.110417,
+      "start": 387.316667,
+      "cutBefore": false
+    },
+    {
+      "id": 642,
+      "pitch": "G#3",
+      "lyric": "ず",
+      "beats": 0.25625,
+      "start": 387.885417,
+      "cutBefore": false
+    },
+    {
+      "id": 643,
+      "pitch": "A#3",
+      "lyric": "い",
+      "beats": 0.164573,
+      "start": 390.360417,
+      "cutBefore": true
+    },
+    {
+      "id": 644,
+      "pitch": "A3",
+      "lyric": "つ",
+      "beats": 0.110417,
+      "start": 390.525,
+      "cutBefore": false
+    },
+    {
+      "id": 645,
+      "pitch": "G#3",
+      "lyric": "で",
+      "beats": 0.220833,
+      "start": 390.635417,
+      "cutBefore": false
+    },
+    {
+      "id": 646,
+      "pitch": "F4",
+      "lyric": "も",
+      "beats": 0.145833,
+      "start": 391.277083,
+      "cutBefore": false
+    },
+    {
+      "id": 647,
+      "pitch": "G#4",
+      "lyric": "よ",
+      "beats": 0.329157,
+      "start": 391.570833,
+      "cutBefore": false
+    },
+    {
+      "id": 648,
+      "pitch": "G4",
+      "lyric": "り",
+      "beats": 0.091667,
+      "start": 391.9,
+      "cutBefore": false
+    },
+    {
+      "id": 649,
+      "pitch": "C#3",
+      "lyric": "そ",
+      "beats": 0.110417,
+      "start": 392.2125,
+      "cutBefore": false
+    },
+    {
+      "id": 650,
+      "pitch": "G#4",
+      "lyric": "ー",
+      "beats": 0.129167,
+      "start": 392.652083,
+      "cutBefore": false
+    },
+    {
+      "id": 651,
+      "pitch": "G#3",
+      "lyric": "っ",
+      "beats": 0.183333,
+      "start": 392.8,
+      "cutBefore": false
+    },
+    {
+      "id": 652,
+      "pitch": "F3",
+      "lyric": "て",
+      "beats": 0.091667,
+      "start": 392.983333,
+      "cutBefore": false
+    },
+    {
+      "id": 653,
+      "pitch": "A4",
+      "lyric": "る",
+      "beats": 0.129167,
+      "start": 393.275,
+      "cutBefore": false
+    },
+    {
+      "id": 654,
+      "pitch": "C#3",
+      "lyric": "か",
+      "beats": 0.091667,
+      "start": 393.441667,
+      "cutBefore": false
+    },
+    {
+      "id": 655,
+      "pitch": "G#4",
+      "lyric": "ら",
+      "beats": 0.091667,
+      "start": 394.614583,
+      "cutBefore": true
+    },
+    {
+      "id": 656,
+      "pitch": "A#3",
+      "lyric": "い",
+      "beats": 0.183333,
+      "start": 395.2375,
+      "cutBefore": true
+    },
+    {
+      "id": 657,
+      "pitch": "G#3",
+      "lyric": "ま",
+      "beats": 0.202083,
+      "start": 395.49375,
+      "cutBefore": false
+    },
+    {
+      "id": 658,
+      "pitch": "F4",
+      "lyric": "は",
+      "beats": 0.366667,
+      "start": 396.3,
+      "cutBefore": true
+    },
+    {
+      "id": 659,
+      "pitch": "F#4",
+      "lyric": "ゆ",
+      "beats": 0.129167,
+      "start": 396.666667,
+      "cutBefore": false
+    },
+    {
+      "id": 660,
+      "pitch": "G#4",
+      "lyric": "る",
+      "beats": 0.458333,
+      "start": 396.833333,
+      "cutBefore": false
+    },
+    {
+      "id": 661,
+      "pitch": "A#4",
+      "lyric": "し",
+      "beats": 0.129167,
+      "start": 397.308333,
+      "cutBefore": false
+    },
+    {
+      "id": 662,
+      "pitch": "G#4",
+      "lyric": "て",
+      "beats": 0.091667,
+      "start": 397.510417,
+      "cutBefore": false
+    },
+    {
+      "id": 663,
+      "pitch": "G#4",
+      "lyric": "き",
+      "beats": 0.129167,
+      "start": 397.658333,
+      "cutBefore": false
+    },
+    {
+      "id": 664,
+      "pitch": "G#4",
+      "lyric": "み",
+      "beats": 0.110417,
+      "start": 398.28125,
+      "cutBefore": false
+    },
+    {
+      "id": 665,
+      "pitch": "G4",
+      "lyric": "の",
+      "beats": 0.25625,
+      "start": 398.866667,
+      "cutBefore": false
+    },
+    {
+      "id": 666,
+      "pitch": "G#4",
+      "lyric": "ば",
+      "beats": 0.183333,
+      "start": 399.216667,
+      "cutBefore": false
+    },
+    {
+      "id": 667,
+      "pitch": "A4",
+      "lyric": "い",
+      "beats": 0.091667,
+      "start": 399.4,
+      "cutBefore": false
+    },
+    {
+      "id": 668,
+      "pitch": "A#4",
+      "lyric": "す",
+      "beats": 0.202083,
+      "start": 399.491667,
+      "cutBefore": false
+    },
+    {
+      "id": 669,
+      "pitch": "C#3",
+      "lyric": "た",
+      "beats": 0.164583,
+      "start": 399.858333,
+      "cutBefore": false
+    },
+    {
+      "id": 670,
+      "pitch": "C5",
+      "lyric": "ん",
+      "beats": 0.145833,
+      "start": 400.114583,
+      "cutBefore": false
+    },
+    {
+      "id": 671,
+      "pitch": "B4",
+      "lyric": "だ",
+      "beats": 0.091667,
+      "start": 400.260417,
+      "cutBefore": false
+    },
+    {
+      "id": 672,
+      "pitch": "A#2",
+      "lyric": "ー",
+      "beats": 0.202083,
+      "start": 400.425,
+      "cutBefore": false
+    }
+  ]
+}
