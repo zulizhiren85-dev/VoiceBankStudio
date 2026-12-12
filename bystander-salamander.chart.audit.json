@@ -51,7 +51,8 @@
     "noteCount": 667,
     "restCount": 5,
     "adjacentPitchJumpsAtLeast12Semitones": 66,
-    "missingArticulationBoundaryEvents": 667
+    "missingArticulationBoundaryEvents": 0,
+    "otoIniDrivenArticulationEvents": 667
   },
   "pitchJumpReview": [
     {
@@ -588,8 +589,8 @@
     "The added melodic layer has not yet been isolated as a clean sub-vocal stem; pitch tracking of the difference signal is affected by accompaniment and harmonics.",
     "The current draft pitch contour has not been verified for all events against the vocal stem.",
     "66 octave-or-greater pitch transitions still require source-audio review.",
-    "Consonant/vowel/release boundaries are missing for all 667 note events.",
-    "The WAV filename references inside the nested ZIP banks have not yet been fully validated against ZIP filename encoding."
+    "The WAV filename references inside the nested ZIP banks have not yet been fully validated against ZIP filename encoding.",
+    "Per-phoneme timing is supplied by oto.ini preutterance/overlap and consonant/cutoff values in the current renderer; custom chart boundary overrides are not populated, and the source oto.ini timing still needs audio verification."
   ],
   "nextPass": [
     "Use the chorus instrumental and its added melodic layer to identify sub-vocal passages without mistaking harmonics for independent notes.",
