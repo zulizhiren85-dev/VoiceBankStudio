@@ -10,17 +10,17 @@
     "durationDifferenceSec": 0.659592,
     "alignmentVerified": false,
     "alignmentEstimate": {
-      "method": "Direct source-to-source waveform comparison plus prior vocal-to-instrumental RMS-envelope alignment",
-      "instrumentalDelayRelativeToVocalSec": 0.624,
-      "measuredPeakSec": 0.624,
-      "peakCorrelation": 0.93,
-      "interpretation": "The chorus instrumental is 2.000s earlier than the previous instrumental. Direct waveform correlation is 0.930 over a 5s sample and 0.986 across the aligned full overlap. Applying the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s delay for the chorus instrumental. Chart events were shifted 2.000s earlier.",
+      "method": "Full-track 10ms log-RMS envelope derivative cross-correlation between vocal MP3 and chorus instrumental WAV",
+      "instrumentalDelayRelativeToVocalSec": 0.619,
+      "measuredPeakSec": 0.619,
+      "peakCorrelation": 0.692,
+      "interpretation": "Peak lag +0.619s; instrumental features occur later than vocal features. Existing event timestamps are already on chorus-instrumental timeline; do not apply offset a second time. Correlation is an envelope-level alignment metric, not proof of phoneme-level alignment.",
       "verifiedByRenderedOutput": false,
       "independentEnvelopeCheck": {
-        "method": "10ms RMS-envelope derivative cross-correlation, vocal MP3 vs chorus instrumental WAV",
-        "peakSec": 0.63,
-        "peakCorrelation": 0.3345,
-        "interpretation": "Independent envelope check supports the provisional +0.624s instrumental delay; not a substitute for rendered-output verification."
+        "method": "Full-track 10ms log-RMS derivative cross-correlation",
+        "peakSec": 0.619,
+        "peakCorrelation": 0.692,
+        "interpretation": "Supports +0.619s vocal-to-instrumental delay; does not verify individual note timing."
       }
     },
     "instrumentalComparison": {
@@ -66,7 +66,8 @@
       "endSec": 232,
       "explicitIntroRestSec": 28.528545,
       "explicitOutroRestSec": 12.852137
-    }
+    },
+    "pitchAndTimingStatus": "not_verified_against_rendered_output"
   },
   "pitchJumpReview": [
     {
@@ -622,5 +623,5 @@
     ],
     "verifiedSubVocalNotes": false
   },
-  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review."
+  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison."
 }
