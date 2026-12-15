@@ -503,30 +503,6 @@
       "atSec": 208.323431
     },
     {
-      "fromEventId": 639,
-      "toEventId": 640,
-      "fromPitch": "G#3",
-      "toPitch": "A4",
-      "semitoneDelta": 13,
-      "atSec": 211.672864
-    },
-    {
-      "fromEventId": 648,
-      "toEventId": 649,
-      "fromPitch": "G4",
-      "toPitch": "C#3",
-      "semitoneDelta": -18,
-      "atSec": 214.472863
-    },
-    {
-      "fromEventId": 649,
-      "toEventId": 650,
-      "fromPitch": "C#3",
-      "toPitch": "G#4",
-      "semitoneDelta": 19,
-      "atSec": 214.677977
-    },
-    {
       "fromEventId": 650,
       "toEventId": 652,
       "fromPitch": "G#4",
@@ -538,25 +514,9 @@
       "fromEventId": 652,
       "toEventId": 653,
       "fromPitch": "F3",
-      "toPitch": "A4",
-      "semitoneDelta": 16,
+      "toPitch": "F4",
+      "semitoneDelta": 12,
       "atSec": 215.05809
-    },
-    {
-      "fromEventId": 653,
-      "toEventId": 654,
-      "fromPitch": "A4",
-      "toPitch": "C#3",
-      "semitoneDelta": -20,
-      "atSec": 215.183091
-    },
-    {
-      "fromEventId": 654,
-      "toEventId": 655,
-      "fromPitch": "C#3",
-      "toPitch": "G#4",
-      "semitoneDelta": 19,
-      "atSec": 215.548432
     },
     {
       "fromEventId": 668,
@@ -693,13 +653,58 @@
       "method": "Vocal MP3 FFT harmonic-series verification",
       "details": "Vocal MP3 FFT: harmonic series near 415/831/1243Hz; chart's G#3 is an octave low. Vocal window 211.579–211.699s after +0.619s offset.",
       "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 640,
+      "correctedPitch": "F#4",
+      "measuredHz": 370,
+      "confidence": "medium",
+      "method": "Vocal MP3 FFT peak/harmonic review",
+      "details": "Vocal MP3 FFT has a dominant peak at 370Hz (F#4); no comparable 440Hz A4 fundamental is present in this window. Vocal window 211.189–211.269s after offset correction.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 649,
+      "correctedPitch": "F4",
+      "measuredHz": 348,
+      "confidence": "medium",
+      "method": "Vocal MP3 FFT peak/harmonic review",
+      "details": "Vocal MP3 FFT has a dominant peak at 348Hz (F4), inconsistent with C#3. Other peaks indicate overlapping content, so this is medium confidence. Vocal window 213.951–213.999s.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 653,
+      "correctedPitch": "F4",
+      "measuredHz": 346,
+      "confidence": "medium",
+      "method": "Vocal MP3 FFT peak/harmonic review",
+      "details": "Vocal MP3 FFT has a strong 346Hz component (F4); a separate 466Hz component suggests overlap. F4 is selected as the dominant component. Vocal window 214.532–214.589s.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 654,
+      "correctedPitch": "F#4",
+      "measuredHz": 369,
+      "confidence": "medium",
+      "method": "Vocal MP3 FFT peak/harmonic review",
+      "details": "Vocal MP3 FFT has a dominant 369Hz component (F#4), inconsistent with C#3. Vocal window 214.619–214.659s.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 655,
+      "correctedPitch": "A4",
+      "measuredHz": 450,
+      "confidence": "high",
+      "method": "Vocal MP3 FFT peak/harmonic review",
+      "details": "Vocal MP3 FFT shows a harmonic pair near 450/909Hz, supporting A4 rather than G#4. Vocal window 215.249–215.289s.",
+      "verifiedAt": "2026-12-15"
     }
   ],
   "qualityAudit": {
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 64,
+    "adjacentPitchJumpsAtLeast12Semitones": 59,
     "missingArticulationBoundaryEvents": 0,
     "releaseReady": false,
     "otoIniDrivenArticulationEvents": 667
