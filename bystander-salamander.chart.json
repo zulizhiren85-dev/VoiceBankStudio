@@ -29,7 +29,7 @@
     "verifiedAgainstAudio": false,
     "aliasCoverage": "all non-rest events assigned explicit aliases using supplied oto.ini pitch banks",
     "sourcePitchSelection": "nearest available recording pitch to target pitch with no global transposition; any transposition must be explicit per user setting",
-    "notes": "This chart remains a transcription draft. The opening event is charted as A3 on the chorus-instrumental timeline (instrumental time zero); Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement, so keyShift is 0. The chorus instrumental was compared directly with the previous instrumental: it is shifted 2.000s earlier, with 0.930 waveform correlation in a 5s sample and 0.986 correlation over the aligned full overlap. Combining this with the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s offset for the chorus instrumental. All event startSec values were moved 2.000s earlier to match that timeline. This timing is strongly supported by the source-to-source comparison but still requires rendered-output verification. The full melody remains unverified: 66 adjacent note transitions jump by at least an octave, and consonant, vowel and release boundaries are not yet populated. Renderer review on 2026-12-12 confirmed that per-phoneme timing is derived from oto.ini preutterance/overlap in phrase-timeline.js and consonant/cutoff in the WORLD resampler; null custom consonantStartSec/vowelStartSec/releaseSec fields are not required by the current renderer and are not counted as missing. This does not verify that the source oto.ini timing itself matches the recording. The chart time axis is explicitly referenced to the chorus instrumental at 0.000s. Added explicit silent coverage from 0.000s to the first vocal event and from the final vocal event to the 232.000s instrumental end; these preserve the instrumental intro/outro without generating voice. A separate 10ms RMS-envelope derivative cross-correlation peaks at +0.63s (correlation 0.335), independently supporting the provisional +0.624s vocal-to-instrumental offset. The chart remains a draft because lead melody verification and the 66 octave-scale transitions are unresolved. Independent full-track 10ms log-RMS derivative cross-correlation gives +0.619s (normalized correlation 0.692), confirming the sign and magnitude of the vocal-to-instrumental delay. Existing event timestamps remain on the chorus-instrumental timeline; the offset must not be applied a second time. This does not validate note-level timing or pitch. Targeted opening audit: event 2 (long vowel) changed from A#3 to A3; local pYIN median 217.5Hz (MIDI 56.8) after subtracting +0.619s instrumental delay, consistent with event 1 A3. Other nearby notes remain unmodified where the window had insufficient voiced frames or polyphonic ambiguity. Targeted opening pitch correction on 2026-12-15: events 3, 4, and 5 were corrected to C4, A#3, and C4 respectively. Independent short-window FFT peaks and local pYIN agreed (approximately 263–266Hz, 238–241Hz, and 263–266Hz). This establishes pitch for these three windows only; it does not validate their boundaries or the remaining melody. The chart remains a draft and must not be marked release-ready. Additional full-track targeted correction pass on 2026-12-15: eight octave/large-jump events were corrected only where the supplied vocal MP3 showed a clear harmonic series supporting the new fundamental (events 249, 283, 323, 567, 568, 586, 600, 642). Remaining flagged transitions are not auto-corrected where simultaneous voices, accompaniment leakage, or weak fundamentals make the lead pitch ambiguous; chart is not release-ready pending rendered A/B verification. Audit consistency pass: octave-scale transitions were recomputed from all consecutive note events after the eight corrections; 64 remain and are listed in the companion audit. A second targeted FFT pass corrected five additional events (640, 649, 653, 654, 655); the four medium-confidence changes are explicitly marked as such because the vocal stem contains overlapping components. Full-track residual pitch pass on 2026-12-15: aligned the full-mix vocal MP3 with the chorus instrumental at +0.6237s using sample-waveform correlation, then formed a gain-matched residual. Corrected 24 events using Praat autocorrelation on that residual; 20 high-confidence and 4 medium-confidence estimates. Existing event timestamps remain unchanged on the chorus-instrumental timeline. Re-selected oto.ini pitch-bank aliases nearest to each corrected target pitch. Residual extraction is not perfect source separation, so this does not replace full rendered A/B verification; releaseReady remains false.",
+    "notes": "This chart remains a transcription draft. The opening event is charted as A3 on the chorus-instrumental timeline (instrumental time zero); Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement, so keyShift is 0. The chorus instrumental was compared directly with the previous instrumental: it is shifted 2.000s earlier, with 0.930 waveform correlation in a 5s sample and 0.986 correlation over the aligned full overlap. Combining this with the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s offset for the chorus instrumental. All event startSec values were moved 2.000s earlier to match that timeline. This timing is strongly supported by the source-to-source comparison but still requires rendered-output verification. The full melody remains unverified: 66 adjacent note transitions jump by at least an octave, and consonant, vowel and release boundaries are not yet populated. Renderer review on 2026-12-12 confirmed that per-phoneme timing is derived from oto.ini preutterance/overlap in phrase-timeline.js and consonant/cutoff in the WORLD resampler; null custom consonantStartSec/vowelStartSec/releaseSec fields are not required by the current renderer and are not counted as missing. This does not verify that the source oto.ini timing itself matches the recording. The chart time axis is explicitly referenced to the chorus instrumental at 0.000s. Added explicit silent coverage from 0.000s to the first vocal event and from the final vocal event to the 232.000s instrumental end; these preserve the instrumental intro/outro without generating voice. A separate 10ms RMS-envelope derivative cross-correlation peaks at +0.63s (correlation 0.335), independently supporting the provisional +0.624s vocal-to-instrumental offset. The chart remains a draft because lead melody verification and the 66 octave-scale transitions are unresolved. Independent full-track 10ms log-RMS derivative cross-correlation gives +0.619s (normalized correlation 0.692), confirming the sign and magnitude of the vocal-to-instrumental delay. Existing event timestamps remain on the chorus-instrumental timeline; the offset must not be applied a second time. This does not validate note-level timing or pitch. Targeted opening audit: event 2 (long vowel) changed from A#3 to A3; local pYIN median 217.5Hz (MIDI 56.8) after subtracting +0.619s instrumental delay, consistent with event 1 A3. Other nearby notes remain unmodified where the window had insufficient voiced frames or polyphonic ambiguity. Targeted opening pitch correction on 2026-12-15: events 3, 4, and 5 were corrected to C4, A#3, and C4 respectively. Independent short-window FFT peaks and local pYIN agreed (approximately 263–266Hz, 238–241Hz, and 263–266Hz). This establishes pitch for these three windows only; it does not validate their boundaries or the remaining melody. The chart remains a draft and must not be marked release-ready. Additional full-track targeted correction pass on 2026-12-15: eight octave/large-jump events were corrected only where the supplied vocal MP3 showed a clear harmonic series supporting the new fundamental (events 249, 283, 323, 567, 568, 586, 600, 642). Remaining flagged transitions are not auto-corrected where simultaneous voices, accompaniment leakage, or weak fundamentals make the lead pitch ambiguous; chart is not release-ready pending rendered A/B verification. Audit consistency pass: octave-scale transitions were recomputed from all consecutive note events after the eight corrections; 64 remain and are listed in the companion audit. A second targeted FFT pass corrected five additional events (640, 649, 653, 654, 655); the four medium-confidence changes are explicitly marked as such because the vocal stem contains overlapping components. Full-track residual pitch pass on 2026-12-15: aligned the full-mix vocal MP3 with the chorus instrumental at +0.6237s using sample-waveform correlation, then formed a gain-matched residual. Corrected 24 events using Praat autocorrelation on that residual; 20 high-confidence and 4 medium-confidence estimates. Existing event timestamps remain unchanged on the chorus-instrumental timeline. Re-selected oto.ini pitch-bank aliases nearest to each corrected target pitch. Residual extraction is not perfect source separation, so this does not replace full rendered A/B verification; releaseReady remains false. Second residual-review pass on 2026-12-15: 15 further events were corrected from the same aligned instrumental-reference residual, including neighboring notes whose measured contours formed coherent melodic runs. Confidence is recorded per event; rendered-output verification is still required.",
     "auditUpdated": "2026-12-11",
     "audioFacts": {
       "vocalDurationSec": 231.340408,
@@ -41,7 +41,7 @@
       "eventCount": 674,
       "noteCount": 667,
       "restCount": 7,
-      "adjacentPitchJumpsAtLeast12Semitones": 51,
+      "adjacentPitchJumpsAtLeast12Semitones": 40,
       "missingArticulationBoundaryEvents": 0,
       "releaseReady": false,
       "otoIniDrivenArticulationEvents": 667
@@ -5619,8 +5619,8 @@
       "startSec": 80.518318,
       "durationSec": 0.049994,
       "phoneme": "も",
-      "pitch": "G#4",
-      "alias": "o もA2",
+      "pitch": "G#3",
+      "alias": "o もD#4",
       "cutBefore": false,
       "velocity": 100,
       "articulation": {
@@ -5629,18 +5629,25 @@
         "vowelStartSec": null,
         "releaseSec": null,
         "transition": "vcv",
-        "sourceSamplePitch": "A2",
+        "sourceSamplePitch": "D#4",
         "verifiedAlias": true
       },
       "pronunciation": "も",
-      "sourceSamplePitch": "A2",
+      "sourceSamplePitch": "D#4",
       "pitchEvidence": {
-        "method": "source-vocal FFT harmonic-series verification",
-        "medianOrPeakHz": 411,
-        "confidence": "high; harmonic series supports corrected fundamental",
-        "details": "Vocal MP3 FFT: harmonic series near 411/821/1236Hz (fundamental + 2nd + 3rd harmonic); chart's C#3 is inconsistent. Vocal window 79.899–79.937s after +0.619s offset.",
-        "previousPitch": "C#3",
-        "verifiedAt": "2026-12-15"
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 205.6,
+        "measuredPitch": "G#3",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.87,
+        "pitchStdHz": 1.5,
+        "confidence": "high",
+        "vocalWindowSec": [
+          79.8746,
+          79.9646
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
       }
     },
     {
@@ -6318,7 +6325,7 @@
       "startSec": 85.547864,
       "durationSec": 0.239773,
       "phoneme": "う",
-      "pitch": "C3",
+      "pitch": "G3",
       "alias": "o うA2",
       "cutBefore": false,
       "velocity": 100,
@@ -6332,7 +6339,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "う",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 194.7,
+        "measuredPitch": "G3",
+        "voicedFrames": 33,
+        "medianVoicingStrength": 0.82,
+        "pitchStdHz": 2.8,
+        "confidence": "high",
+        "vocalWindowSec": [
+          84.9441,
+          85.1441
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 278,
@@ -6671,7 +6693,7 @@
       "startSec": 92.108091,
       "durationSec": 0.089773,
       "phoneme": "い",
-      "pitch": "B2",
+      "pitch": "B3",
       "alias": "- いA2",
       "cutBefore": true,
       "velocity": 100,
@@ -6685,7 +6707,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "い",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 246.4,
+        "measuredPitch": "B3",
+        "voicedFrames": 8,
+        "medianVoicingStrength": 0.78,
+        "pitchStdHz": 2.3,
+        "confidence": "medium",
+        "vocalWindowSec": [
+          91.4843,
+          91.5743
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 293,
@@ -6693,7 +6730,7 @@
       "startSec": 92.287636,
       "durationSec": 0.05,
       "phoneme": "た",
-      "pitch": "G4",
+      "pitch": "A3",
       "alias": "i たD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -6707,7 +6744,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "た",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 219.5,
+        "measuredPitch": "A3",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.64,
+        "pitchStdHz": 2.2,
+        "confidence": "medium",
+        "vocalWindowSec": [
+          91.6439,
+          91.7339
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 294,
@@ -6781,8 +6833,8 @@
       "startSec": 92.887636,
       "durationSec": 0.210227,
       "phoneme": "だ",
-      "pitch": "G3",
-      "alias": "- だD#3",
+      "pitch": "G4",
+      "alias": "- だD#4",
       "cutBefore": true,
       "velocity": 100,
       "articulation": {
@@ -6791,11 +6843,26 @@
         "vowelStartSec": null,
         "releaseSec": null,
         "transition": "phrase-initial",
-        "sourceSamplePitch": "D#3",
+        "sourceSamplePitch": "D#4",
         "verifiedAlias": true
       },
       "pronunciation": "だ",
-      "sourceSamplePitch": "D#3"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 391,
+        "measuredPitch": "G4",
+        "voicedFrames": 28,
+        "medianVoicingStrength": 0.84,
+        "pitchStdHz": 2.1,
+        "confidence": "high",
+        "vocalWindowSec": [
+          92.2797,
+          92.4584
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 298,
@@ -11753,8 +11820,8 @@
       "startSec": 179.937637,
       "durationSec": 0.060227,
       "phoneme": "み",
-      "pitch": "C3",
-      "alias": "- みA2",
+      "pitch": "G4",
+      "alias": "- みD#4",
       "cutBefore": true,
       "velocity": 100,
       "articulation": {
@@ -11763,11 +11830,26 @@
         "vowelStartSec": null,
         "releaseSec": null,
         "transition": "phrase-initial",
-        "sourceSamplePitch": "A2",
+        "sourceSamplePitch": "D#4",
         "verifiedAlias": true
       },
       "pronunciation": "み",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 386.9,
+        "measuredPitch": "G4",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.72,
+        "pitchStdHz": 2.2,
+        "confidence": "high",
+        "vocalWindowSec": [
+          179.2991,
+          179.3891
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 521,
@@ -11834,7 +11916,7 @@
       "startSec": 180.547864,
       "durationSec": 0.060227,
       "phoneme": "り",
-      "pitch": "G4",
+      "pitch": "G#4",
       "alias": "u りD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -11848,7 +11930,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "り",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 415,
+        "measuredPitch": "G#4",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.76,
+        "pitchStdHz": 0.5,
+        "confidence": "high",
+        "vocalWindowSec": [
+          179.9093,
+          179.9993
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 524,
@@ -12208,7 +12305,7 @@
       "startSec": 186.147863,
       "durationSec": 0.05,
       "phoneme": "う",
-      "pitch": "B2",
+      "pitch": "D#3",
       "alias": "o うA2",
       "cutBefore": false,
       "velocity": 100,
@@ -12222,7 +12319,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "う",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 152.7,
+        "measuredPitch": "D#3",
+        "voicedFrames": 11,
+        "medianVoicingStrength": 0.95,
+        "pitchStdHz": 1.6,
+        "confidence": "high",
+        "vocalWindowSec": [
+          185.5042,
+          185.5942
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 541,
@@ -12958,8 +13070,8 @@
       "startSec": 192.847864,
       "durationSec": 0.1,
       "phoneme": "う",
-      "pitch": "A#2",
-      "alias": "o うA2",
+      "pitch": "G#3",
+      "alias": "o うD#4",
       "cutBefore": false,
       "velocity": 100,
       "articulation": {
@@ -12968,11 +13080,26 @@
         "vowelStartSec": null,
         "releaseSec": null,
         "transition": "vcv",
-        "sourceSamplePitch": "A2",
+        "sourceSamplePitch": "D#4",
         "verifiedAlias": true
       },
       "pronunciation": "う",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 209,
+        "measuredPitch": "G#3",
+        "voicedFrames": 11,
+        "medianVoicingStrength": 0.81,
+        "pitchStdHz": 0.5,
+        "confidence": "high",
+        "vocalWindowSec": [
+          192.2292,
+          192.3192
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 571,
@@ -13406,7 +13533,7 @@
       "startSec": 199.908091,
       "durationSec": 0.060227,
       "phoneme": "こ",
-      "pitch": "C3",
+      "pitch": "C#4",
       "alias": "- こA2",
       "cutBefore": false,
       "velocity": 100,
@@ -13420,7 +13547,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "こ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 276.7,
+        "measuredPitch": "C#4",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.83,
+        "pitchStdHz": 1.6,
+        "confidence": "high",
+        "vocalWindowSec": [
+          199.2695,
+          199.3595
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 591,
@@ -13575,8 +13717,8 @@
       "startSec": 201.037636,
       "durationSec": 0.070455,
       "phoneme": "あ",
-      "pitch": "G#3",
-      "alias": "u あD#3",
+      "pitch": "G#4",
+      "alias": "u あD#4",
       "cutBefore": false,
       "velocity": 100,
       "articulation": {
@@ -13585,11 +13727,26 @@
         "vowelStartSec": null,
         "releaseSec": null,
         "transition": "vcv",
-        "sourceSamplePitch": "D#3",
+        "sourceSamplePitch": "D#4",
         "verifiedAlias": true
       },
       "pronunciation": "あ",
-      "sourceSamplePitch": "D#3"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 409.7,
+        "measuredPitch": "G#4",
+        "voicedFrames": 11,
+        "medianVoicingStrength": 0.71,
+        "pitchStdHz": 0.8,
+        "confidence": "high",
+        "vocalWindowSec": [
+          200.4042,
+          200.4942
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 598,
@@ -13597,7 +13754,7 @@
       "startSec": 201.137636,
       "durationSec": 0.089773,
       "phoneme": "き",
-      "pitch": "A4",
+      "pitch": "G#4",
       "alias": "a きD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -13611,7 +13768,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "き",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 427.3,
+        "measuredPitch": "G#4",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.77,
+        "pitchStdHz": 22,
+        "confidence": "medium",
+        "vocalWindowSec": [
+          200.5138,
+          200.6038
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 599,
@@ -14066,8 +14238,8 @@
       "startSec": 204.587636,
       "durationSec": 0.05,
       "phoneme": "お",
-      "pitch": "D3",
-      "alias": "u おA2",
+      "pitch": "G#4",
+      "alias": "u おD#4",
       "cutBefore": false,
       "velocity": 100,
       "articulation": {
@@ -14076,11 +14248,26 @@
         "vowelStartSec": null,
         "releaseSec": null,
         "transition": "vcv",
-        "sourceSamplePitch": "A2",
+        "sourceSamplePitch": "D#4",
         "verifiedAlias": true
       },
       "pronunciation": "お",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 415.8,
+        "measuredPitch": "G#4",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.73,
+        "pitchStdHz": 3.9,
+        "confidence": "medium",
+        "vocalWindowSec": [
+          203.9439,
+          204.0339
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 620,
@@ -14448,7 +14635,7 @@
       "startSec": 208.278545,
       "durationSec": 0.05,
       "phoneme": "ど",
-      "pitch": "B4",
+      "pitch": "G#3",
       "alias": "o どD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -14462,7 +14649,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "ど",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 205.4,
+        "measuredPitch": "G#3",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.74,
+        "pitchStdHz": 1.7,
+        "confidence": "high",
+        "vocalWindowSec": [
+          207.6348,
+          207.7248
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 636,
@@ -14470,7 +14672,7 @@
       "startSec": 208.368318,
       "durationSec": 0.1,
       "phoneme": "こ",
-      "pitch": "A#2",
+      "pitch": "D#3",
       "alias": "o こA2",
       "cutBefore": false,
       "velocity": 100,
@@ -14484,7 +14686,22 @@
         "verifiedAlias": true
       },
       "pronunciation": "こ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "pitchEvidence": {
+        "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+        "medianHz": 155.5,
+        "measuredPitch": "D#3",
+        "voicedFrames": 10,
+        "medianVoicingStrength": 0.56,
+        "pitchStdHz": 1.6,
+        "confidence": "medium",
+        "vocalWindowSec": [
+          207.7496,
+          207.8396
+        ],
+        "offsetSec": 0.6237,
+        "note": "Residual formed by smoothed per-second least-squares gain matching against the aligned chorus instrumental; not a clean source-separated stem."
+      }
     },
     {
       "id": 637,
