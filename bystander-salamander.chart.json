@@ -29,7 +29,7 @@
     "verifiedAgainstAudio": false,
     "aliasCoverage": "all non-rest events assigned explicit aliases using supplied oto.ini pitch banks",
     "sourcePitchSelection": "nearest available recording pitch to target pitch with no global transposition; any transposition must be explicit per user setting",
-    "notes": "This chart remains a transcription draft. The opening event is charted as A3 on the chorus-instrumental timeline (instrumental time zero); Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement, so keyShift is 0. The chorus instrumental was compared directly with the previous instrumental: it is shifted 2.000s earlier, with 0.930 waveform correlation in a 5s sample and 0.986 correlation over the aligned full overlap. Combining this with the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s offset for the chorus instrumental. All event startSec values were moved 2.000s earlier to match that timeline. This timing is strongly supported by the source-to-source comparison but still requires rendered-output verification. The full melody remains unverified: 66 adjacent note transitions jump by at least an octave, and consonant, vowel and release boundaries are not yet populated. Renderer review on 2026-12-12 confirmed that per-phoneme timing is derived from oto.ini preutterance/overlap in phrase-timeline.js and consonant/cutoff in the WORLD resampler; null custom consonantStartSec/vowelStartSec/releaseSec fields are not required by the current renderer and are not counted as missing. This does not verify that the source oto.ini timing itself matches the recording. The chart time axis is explicitly referenced to the chorus instrumental at 0.000s. Added explicit silent coverage from 0.000s to the first vocal event and from the final vocal event to the 232.000s instrumental end; these preserve the instrumental intro/outro without generating voice. A separate 10ms RMS-envelope derivative cross-correlation peaks at +0.63s (correlation 0.335), independently supporting the provisional +0.624s vocal-to-instrumental offset. The chart remains a draft because lead melody verification and the 66 octave-scale transitions are unresolved. Independent full-track 10ms log-RMS derivative cross-correlation gives +0.619s (normalized correlation 0.692), confirming the sign and magnitude of the vocal-to-instrumental delay. Existing event timestamps remain on the chorus-instrumental timeline; the offset must not be applied a second time. This does not validate note-level timing or pitch. Targeted opening audit: event 2 (long vowel) changed from A#3 to A3; local pYIN median 217.5Hz (MIDI 56.8) after subtracting +0.619s instrumental delay, consistent with event 1 A3. Other nearby notes remain unmodified where the window had insufficient voiced frames or polyphonic ambiguity. Targeted opening pitch correction on 2026-12-15: events 3, 4, and 5 were corrected to C4, A#3, and C4 respectively. Independent short-window FFT peaks and local pYIN agreed (approximately 263–266Hz, 238–241Hz, and 263–266Hz). This establishes pitch for these three windows only; it does not validate their boundaries or the remaining melody. The chart remains a draft and must not be marked release-ready.",
+    "notes": "This chart remains a transcription draft. The opening event is charted as A3 on the chorus-instrumental timeline (instrumental time zero); Praat F0 around that onset is approximately 219.8Hz (A3). The previous global keyShift -5 would lower that event to D3, contradicting this opening source measurement, so keyShift is 0. The chorus instrumental was compared directly with the previous instrumental: it is shifted 2.000s earlier, with 0.930 waveform correlation in a 5s sample and 0.986 correlation over the aligned full overlap. Combining this with the previous +2.624s vocal-to-instrumental estimate gives a provisional +0.624s offset for the chorus instrumental. All event startSec values were moved 2.000s earlier to match that timeline. This timing is strongly supported by the source-to-source comparison but still requires rendered-output verification. The full melody remains unverified: 66 adjacent note transitions jump by at least an octave, and consonant, vowel and release boundaries are not yet populated. Renderer review on 2026-12-12 confirmed that per-phoneme timing is derived from oto.ini preutterance/overlap in phrase-timeline.js and consonant/cutoff in the WORLD resampler; null custom consonantStartSec/vowelStartSec/releaseSec fields are not required by the current renderer and are not counted as missing. This does not verify that the source oto.ini timing itself matches the recording. The chart time axis is explicitly referenced to the chorus instrumental at 0.000s. Added explicit silent coverage from 0.000s to the first vocal event and from the final vocal event to the 232.000s instrumental end; these preserve the instrumental intro/outro without generating voice. A separate 10ms RMS-envelope derivative cross-correlation peaks at +0.63s (correlation 0.335), independently supporting the provisional +0.624s vocal-to-instrumental offset. The chart remains a draft because lead melody verification and the 66 octave-scale transitions are unresolved. Independent full-track 10ms log-RMS derivative cross-correlation gives +0.619s (normalized correlation 0.692), confirming the sign and magnitude of the vocal-to-instrumental delay. Existing event timestamps remain on the chorus-instrumental timeline; the offset must not be applied a second time. This does not validate note-level timing or pitch. Targeted opening audit: event 2 (long vowel) changed from A#3 to A3; local pYIN median 217.5Hz (MIDI 56.8) after subtracting +0.619s instrumental delay, consistent with event 1 A3. Other nearby notes remain unmodified where the window had insufficient voiced frames or polyphonic ambiguity. Targeted opening pitch correction on 2026-12-15: events 3, 4, and 5 were corrected to C4, A#3, and C4 respectively. Independent short-window FFT peaks and local pYIN agreed (approximately 263–266Hz, 238–241Hz, and 263–266Hz). This establishes pitch for these three windows only; it does not validate their boundaries or the remaining melody. The chart remains a draft and must not be marked release-ready. Additional full-track targeted correction pass on 2026-12-15: eight octave/large-jump events were corrected only where the supplied vocal MP3 showed a clear harmonic series supporting the new fundamental (events 249, 283, 323, 567, 568, 586, 600, 642). Remaining flagged transitions are not auto-corrected where simultaneous voices, accompaniment leakage, or weak fundamentals make the lead pitch ambiguous; chart is not release-ready pending rendered A/B verification.",
     "auditUpdated": "2026-12-11",
     "audioFacts": {
       "vocalDurationSec": 231.340408,
@@ -41,7 +41,7 @@
       "eventCount": 674,
       "noteCount": 667,
       "restCount": 7,
-      "adjacentPitchJumpsAtLeast12Semitones": 67,
+      "adjacentPitchJumpsAtLeast12Semitones": 63,
       "missingArticulationBoundaryEvents": 0,
       "releaseReady": false,
       "otoIniDrivenArticulationEvents": 667
@@ -5559,7 +5559,7 @@
       "startSec": 80.518318,
       "durationSec": 0.049994,
       "phoneme": "も",
-      "pitch": "C#3",
+      "pitch": "G#4",
       "alias": "o もA2",
       "cutBefore": false,
       "velocity": 100,
@@ -5573,7 +5573,15 @@
         "verifiedAlias": true
       },
       "pronunciation": "も",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "pitchEvidence": {
+        "method": "source-vocal FFT harmonic-series verification",
+        "medianOrPeakHz": 411,
+        "confidence": "high; harmonic series supports corrected fundamental",
+        "details": "Vocal MP3 FFT: harmonic series near 411/821/1236Hz (fundamental + 2nd + 3rd harmonic); chart's C#3 is inconsistent. Vocal window 79.899–79.937s after +0.619s offset.",
+        "previousPitch": "C#3",
+        "verifiedAt": "2026-12-15"
+      }
     },
     {
       "id": 250,
@@ -6307,7 +6315,7 @@
       "startSec": 87.868318,
       "durationSec": 0.510227,
       "phoneme": "れ",
-      "pitch": "G3",
+      "pitch": "A4",
       "alias": "- れD#3",
       "cutBefore": true,
       "velocity": 100,
@@ -6321,7 +6329,15 @@
         "verifiedAlias": true
       },
       "pronunciation": "れ",
-      "sourceSamplePitch": "D#3"
+      "sourceSamplePitch": "D#3",
+      "pitchEvidence": {
+        "method": "source-vocal FFT harmonic-series verification",
+        "medianOrPeakHz": 440,
+        "confidence": "high; harmonic series supports corrected fundamental",
+        "details": "Vocal MP3 FFT: strong harmonic series near 440/880/1320Hz; chart's G3 is inconsistent. Vocal window 87.351–87.759s after +0.619s offset.",
+        "previousPitch": "G3",
+        "verifiedAt": "2026-12-15"
+      }
     },
     {
       "id": 284,
@@ -7186,7 +7202,7 @@
       "startSec": 98.058091,
       "durationSec": 0.05,
       "phoneme": "で",
-      "pitch": "D4",
+      "pitch": "G4",
       "alias": "- でA3",
       "cutBefore": true,
       "velocity": 100,
@@ -7200,7 +7216,15 @@
         "verifiedAlias": true
       },
       "pronunciation": "で",
-      "sourceSamplePitch": "A3"
+      "sourceSamplePitch": "A3",
+      "pitchEvidence": {
+        "method": "source-vocal FFT harmonic-series verification",
+        "medianOrPeakHz": 395,
+        "confidence": "high; harmonic series supports corrected fundamental",
+        "details": "Vocal MP3 FFT: harmonic series near 395/790/1180Hz; chart's D4 is inconsistent. Vocal window 97.449–97.479s after +0.619s offset.",
+        "previousPitch": "D4",
+        "verifiedAt": "2026-12-15"
+      }
     },
     {
       "id": 324,
@@ -12553,7 +12577,7 @@
       "startSec": 192.408091,
       "durationSec": 0.070455,
       "phoneme": "か",
-      "pitch": "C5",
+      "pitch": "A#4",
       "alias": "- かD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -12567,7 +12591,15 @@
         "verifiedAlias": true
       },
       "pronunciation": "か",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "pitchEvidence": {
+        "method": "source-vocal FFT harmonic-series verification",
+        "medianOrPeakHz": 468,
+        "confidence": "high; harmonic series supports corrected fundamental",
+        "details": "Vocal MP3 FFT: harmonic series near 468/933/1404Hz; chart's C5 is inconsistent. Vocal window 191.803–191.859s after +0.619s offset.",
+        "previousPitch": "C5",
+        "verifiedAt": "2026-12-15"
+      }
     },
     {
       "id": 568,
@@ -12575,7 +12607,7 @@
       "startSec": 192.647864,
       "durationSec": 0.05,
       "phoneme": "か",
-      "pitch": "A2",
+      "pitch": "A#4",
       "alias": "a かA2",
       "cutBefore": false,
       "velocity": 100,
@@ -12589,7 +12621,15 @@
         "verifiedAlias": true
       },
       "pronunciation": "か",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "pitchEvidence": {
+        "method": "source-vocal FFT harmonic-series verification",
+        "medianOrPeakHz": 466,
+        "confidence": "high; harmonic series supports corrected fundamental",
+        "details": "Vocal MP3 FFT: strong component near 465Hz with corresponding upper harmonic near 954Hz; chart's A2 is inconsistent. Vocal window 192.039–192.064s after +0.619s offset.",
+        "previousPitch": "A2",
+        "verifiedAt": "2026-12-15"
+      }
     },
     {
       "id": 569,
@@ -12971,7 +13011,7 @@
       "startSec": 198.728546,
       "durationSec": 0.060227,
       "phoneme": "こ",
-      "pitch": "A#3",
+      "pitch": "A#4",
       "alias": "o こF#3",
       "cutBefore": false,
       "velocity": 100,
@@ -12985,7 +13025,15 @@
         "verifiedAlias": true
       },
       "pronunciation": "こ",
-      "sourceSamplePitch": "F#3"
+      "sourceSamplePitch": "F#3",
+      "pitchEvidence": {
+        "method": "source-vocal FFT harmonic-series verification",
+        "medianOrPeakHz": 467,
+        "confidence": "high; harmonic series supports corrected fundamental",
+        "details": "Vocal MP3 FFT: harmonic series near 467/935/1402Hz; chart's A#3 is an octave low. Vocal window 198.121–198.169s after +0.619s offset.",
+        "previousPitch": "A#3",
+        "verifiedAt": "2026-12-15"
+      }
     },
     {
       "id": 587,
@@ -13279,7 +13327,7 @@
       "startSec": 201.508091,
       "durationSec": 0.160227,
       "phoneme": "め",
-      "pitch": "G#3",
+      "pitch": "G#4",
       "alias": "- めD#3",
       "cutBefore": false,
       "velocity": 100,
@@ -13293,7 +13341,15 @@
         "verifiedAlias": true
       },
       "pronunciation": "め",
-      "sourceSamplePitch": "D#3"
+      "sourceSamplePitch": "D#3",
+      "pitchEvidence": {
+        "method": "source-vocal FFT harmonic-series verification",
+        "medianOrPeakHz": 415,
+        "confidence": "high; harmonic series supports corrected fundamental",
+        "details": "Vocal MP3 FFT: strong harmonic pair near 415/832Hz; chart's G#3 is an octave low. Vocal window 200.921–201.049s after +0.619s offset.",
+        "previousPitch": "G#3",
+        "verifiedAt": "2026-12-15"
+      }
     },
     {
       "id": 601,
@@ -14202,7 +14258,7 @@
       "startSec": 212.197864,
       "durationSec": 0.139773,
       "phoneme": "ず",
-      "pitch": "G#3",
+      "pitch": "G#4",
       "alias": "- ずD#3",
       "cutBefore": false,
       "velocity": 100,
@@ -14216,7 +14272,15 @@
         "verifiedAlias": true
       },
       "pronunciation": "ず",
-      "sourceSamplePitch": "D#3"
+      "sourceSamplePitch": "D#3",
+      "pitchEvidence": {
+        "method": "source-vocal FFT harmonic-series verification",
+        "medianOrPeakHz": 415,
+        "confidence": "high; harmonic series supports corrected fundamental",
+        "details": "Vocal MP3 FFT: harmonic series near 415/831/1243Hz; chart's G#3 is an octave low. Vocal window 211.579–211.699s after +0.619s offset.",
+        "previousPitch": "G#3",
+        "verifiedAt": "2026-12-15"
+      }
     },
     {
       "id": 643,
