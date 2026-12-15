@@ -135,14 +135,6 @@
       "atSec": 78.273863
     },
     {
-      "fromEventId": 248,
-      "toEventId": 249,
-      "fromPitch": "G4",
-      "toPitch": "C#3",
-      "semitoneDelta": -18,
-      "atSec": 79.894318
-    },
-    {
       "fromEventId": 255,
       "toEventId": 256,
       "fromPitch": "C3",
@@ -207,14 +199,6 @@
       "atSec": 86.704545
     },
     {
-      "fromEventId": 282,
-      "toEventId": 283,
-      "fromPitch": "A#4",
-      "toPitch": "G3",
-      "semitoneDelta": -15,
-      "atSec": 87.244318
-    },
-    {
       "fromEventId": 292,
       "toEventId": 293,
       "fromPitch": "B2",
@@ -253,14 +237,6 @@
       "toPitch": "B2",
       "semitoneDelta": -22,
       "atSec": 97.023863
-    },
-    {
-      "fromEventId": 322,
-      "toEventId": 323,
-      "fromPitch": "B2",
-      "toPitch": "D4",
-      "semitoneDelta": 15,
-      "atSec": 97.434091
     },
     {
       "fromEventId": 336,
@@ -407,36 +383,12 @@
       "atSec": 191.063636
     },
     {
-      "fromEventId": 566,
-      "toEventId": 567,
-      "fromPitch": "C3",
-      "toPitch": "C5",
-      "semitoneDelta": 24,
-      "atSec": 191.784091
-    },
-    {
-      "fromEventId": 567,
-      "toEventId": 568,
-      "fromPitch": "C5",
-      "toPitch": "A2",
-      "semitoneDelta": -27,
-      "atSec": 192.023864
-    },
-    {
       "fromEventId": 583,
       "toEventId": 584,
       "fromPitch": "G#3",
       "toPitch": "G#4",
       "semitoneDelta": 12,
       "atSec": 197.944318
-    },
-    {
-      "fromEventId": 585,
-      "toEventId": 586,
-      "fromPitch": "A#4",
-      "toPitch": "A#3",
-      "semitoneDelta": -12,
-      "atSec": 198.104546
     },
     {
       "fromEventId": 590,
@@ -461,14 +413,6 @@
       "toPitch": "A4",
       "semitoneDelta": 13,
       "atSec": 200.513636
-    },
-    {
-      "fromEventId": 599,
-      "toEventId": 600,
-      "fromPitch": "G#4",
-      "toPitch": "G#3",
-      "semitoneDelta": -12,
-      "atSec": 200.884091
     },
     {
       "fromEventId": 611,
@@ -525,14 +469,6 @@
       "toPitch": "A4",
       "semitoneDelta": 13,
       "atSec": 211.163636
-    },
-    {
-      "fromEventId": 641,
-      "toEventId": 642,
-      "fromPitch": "G#4",
-      "toPitch": "G#3",
-      "semitoneDelta": -12,
-      "atSec": 211.573864
     },
     {
       "fromEventId": 648,
@@ -623,7 +559,7 @@
     ],
     "verifiedSubVocalNotes": false
   },
-  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison.Opening events 3–5 corrected using matching FFT fundamental peaks and local pYIN cross-check. These three pitch corrections do not validate note boundaries or the remaining melody; releaseReady remains false.",
+  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison.Opening events 3–5 corrected using matching FFT fundamental peaks and local pYIN cross-check. These three pitch corrections do not validate note boundaries or the remaining melody; releaseReady remains false. On 2026-12-15, a full-track FFT review corrected eight additional high-confidence pitch events using explicit harmonic-series evidence. Ambiguous events remain flagged; no forced octave smoothing was applied.",
   "pitchCorrections": [
     {
       "eventId": 3,
@@ -645,13 +581,77 @@
       "measuredHz": 265.8,
       "method": "FFT peak 265.8Hz and local pYIN median 262.9Hz; vocal window 28.8391–28.9186s.",
       "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 249,
+      "correctedPitch": "G#4",
+      "measuredHz": 411,
+      "method": "Vocal MP3 FFT harmonic-series verification",
+      "details": "Vocal MP3 FFT: harmonic series near 411/821/1236Hz (fundamental + 2nd + 3rd harmonic); chart's C#3 is inconsistent. Vocal window 79.899–79.937s after +0.619s offset.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 283,
+      "correctedPitch": "A4",
+      "measuredHz": 440,
+      "method": "Vocal MP3 FFT harmonic-series verification",
+      "details": "Vocal MP3 FFT: strong harmonic series near 440/880/1320Hz; chart's G3 is inconsistent. Vocal window 87.351–87.759s after +0.619s offset.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 323,
+      "correctedPitch": "G4",
+      "measuredHz": 395,
+      "method": "Vocal MP3 FFT harmonic-series verification",
+      "details": "Vocal MP3 FFT: harmonic series near 395/790/1180Hz; chart's D4 is inconsistent. Vocal window 97.449–97.479s after +0.619s offset.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 567,
+      "correctedPitch": "A#4",
+      "measuredHz": 468,
+      "method": "Vocal MP3 FFT harmonic-series verification",
+      "details": "Vocal MP3 FFT: harmonic series near 468/933/1404Hz; chart's C5 is inconsistent. Vocal window 191.803–191.859s after +0.619s offset.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 568,
+      "correctedPitch": "A#4",
+      "measuredHz": 466,
+      "method": "Vocal MP3 FFT harmonic-series verification",
+      "details": "Vocal MP3 FFT: strong component near 465Hz with corresponding upper harmonic near 954Hz; chart's A2 is inconsistent. Vocal window 192.039–192.064s after +0.619s offset.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 586,
+      "correctedPitch": "A#4",
+      "measuredHz": 467,
+      "method": "Vocal MP3 FFT harmonic-series verification",
+      "details": "Vocal MP3 FFT: harmonic series near 467/935/1402Hz; chart's A#3 is an octave low. Vocal window 198.121–198.169s after +0.619s offset.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 600,
+      "correctedPitch": "G#4",
+      "measuredHz": 415,
+      "method": "Vocal MP3 FFT harmonic-series verification",
+      "details": "Vocal MP3 FFT: strong harmonic pair near 415/832Hz; chart's G#3 is an octave low. Vocal window 200.921–201.049s after +0.619s offset.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 642,
+      "correctedPitch": "G#4",
+      "measuredHz": 415,
+      "method": "Vocal MP3 FFT harmonic-series verification",
+      "details": "Vocal MP3 FFT: harmonic series near 415/831/1243Hz; chart's G#3 is an octave low. Vocal window 211.579–211.699s after +0.619s offset.",
+      "verifiedAt": "2026-12-15"
     }
   ],
   "qualityAudit": {
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 67,
+    "adjacentPitchJumpsAtLeast12Semitones": 63,
     "missingArticulationBoundaryEvents": 0,
     "releaseReady": false,
     "otoIniDrivenArticulationEvents": 667
