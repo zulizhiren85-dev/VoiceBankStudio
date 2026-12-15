@@ -11,16 +11,38 @@
     "alignmentVerified": false,
     "alignmentEstimate": {
       "method": "Full-track 10ms log-RMS envelope derivative cross-correlation between vocal MP3 and chorus instrumental WAV",
-      "instrumentalDelayRelativeToVocalSec": 0.619,
-      "measuredPeakSec": 0.619,
+      "instrumentalDelayRelativeToVocalSec": 0.6237,
+      "measuredPeakSec": 0.6237,
       "peakCorrelation": 0.692,
-      "interpretation": "Peak lag +0.619s; instrumental features occur later than vocal features. Existing event timestamps are already on chorus-instrumental timeline; do not apply offset a second time. Correlation is an envelope-level alignment metric, not proof of phoneme-level alignment.",
+      "interpretation": "Sample-waveform alignment is stable at +0.6237s across seven representative windows. Event times remain on the chorus-instrumental timeline; this offset is used only to map vocal analysis windows. This does not establish phoneme-boundary accuracy.",
       "verifiedByRenderedOutput": false,
       "independentEnvelopeCheck": {
         "method": "Full-track 10ms log-RMS derivative cross-correlation",
         "peakSec": 0.619,
         "peakCorrelation": 0.692,
         "interpretation": "Supports +0.619s vocal-to-instrumental delay; does not verify individual note timing."
+      },
+      "waveformCrossCorrelation": {
+        "method": "Sample-waveform normalized cross-correlation between full-mix vocal MP3 and chorus instrumental WAV, resampled to 11025Hz",
+        "windowsStartSec": [
+          30,
+          45,
+          70,
+          90,
+          125,
+          175,
+          200
+        ],
+        "localNormalizedCorrelations": [
+          0.5577,
+          0.5139,
+          0.6286,
+          0.651,
+          0.6584,
+          0.5237,
+          0.6388
+        ],
+        "offsetSec": 0.6237
       }
     },
     "instrumentalComparison": {
@@ -41,24 +63,23 @@
       "residualInterpretation": "After gain-matched subtraction of the previous instrumental shifted by 2.000s, the residual contains additional melodic content. It is not a clean isolated vocal stem; accompaniment differences and harmonic tracking remain possible."
     },
     "leadPitchDiagnostic": {
-      "method": "Praat autocorrelation F0 on the supplied vocal MP3; inspect 95ms after each of the 66 flagged transition onsets",
-      "pitchFloorHz": 65,
-      "pitchCeilingHz": 1100,
-      "timeStepMs": 5,
-      "voicedFramesAtLeast5": 25,
-      "unvoicedWindows": 37,
-      "windowsWith1To4VoicedFrames": 4,
-      "interpretation": "A single-F0 tracker does not provide sufficient evidence to correct all flagged notes: 37 of 66 windows have no voiced estimate and several voiced estimates are low or inconsistent. Do not apply automatic octave correction from this diagnostic alone; use multi-pitch/harmonic evidence and source listening.",
-      "verifiedLeadMelody": false
+      "method": "Smoothed per-second least-squares instrumental-reference cancellation followed by Praat autocorrelation",
+      "correctedResidualPitchEvents": 48,
+      "highConfidenceCorrections": 34,
+      "mediumConfidenceCorrections": 14,
+      "remainingLargeTransitions": 36,
+      "limitation": "Gain-matched residual is not a clean source-separated vocal stem; harmonics and overlapping voices remain possible."
     },
     "timeReference": "chorus-instrumental",
-    "timeOriginSec": 0
+    "timeOriginSec": 0,
+    "waveformAlignmentVerified": true,
+    "noteLevelAlignmentVerified": false
   },
   "summary": {
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 66,
+    "adjacentPitchJumpsAtLeast12Semitones": 36,
     "missingArticulationBoundaryEvents": 0,
     "otoIniDrivenArticulationEvents": 667,
     "timelineCoverage": {
@@ -67,17 +88,9 @@
       "explicitIntroRestSec": 28.528545,
       "explicitOutroRestSec": 12.852137
     },
-    "pitchAndTimingStatus": "not_verified_against_rendered_output"
+    "pitchAndTimingStatus": "residual-pitch-refined; rendered-output-comparison-required"
   },
   "pitchJumpReview": [
-    {
-      "fromEventId": 97,
-      "toEventId": 98,
-      "fromPitch": "F4",
-      "toPitch": "D#3",
-      "semitoneDelta": -14,
-      "atSec": 45.613205
-    },
     {
       "fromEventId": 211,
       "toEventId": 212,
@@ -103,12 +116,12 @@
       "atSec": 72.443318
     },
     {
-      "fromEventId": 222,
-      "toEventId": 223,
+      "fromEventId": 223,
+      "toEventId": 224,
       "fromPitch": "G4",
       "toPitch": "C3",
       "semitoneDelta": -19,
-      "atSec": 72.668318
+      "atSec": 72.927977
     },
     {
       "fromEventId": 226,
@@ -121,50 +134,34 @@
     {
       "fromEventId": 239,
       "toEventId": 240,
-      "fromPitch": "F4",
+      "fromPitch": "G4",
       "toPitch": "A2",
-      "semitoneDelta": -20,
+      "semitoneDelta": -22,
       "atSec": 77.723432
     },
     {
       "fromEventId": 241,
       "toEventId": 242,
       "fromPitch": "A#2",
-      "toPitch": "E4",
-      "semitoneDelta": 18,
+      "toPitch": "A4",
+      "semitoneDelta": 23,
       "atSec": 78.51775
     },
     {
-      "fromEventId": 249,
-      "toEventId": 250,
-      "fromPitch": "G#4",
-      "toPitch": "C3",
-      "semitoneDelta": -20,
-      "atSec": 80.543318
-    },
-    {
-      "fromEventId": 255,
-      "toEventId": 256,
-      "fromPitch": "C3",
-      "toPitch": "A4",
-      "semitoneDelta": 21,
-      "atSec": 81.358091
-    },
-    {
-      "fromEventId": 259,
-      "toEventId": 260,
+      "fromEventId": 242,
+      "toEventId": 243,
       "fromPitch": "A4",
-      "toPitch": "B2",
-      "semitoneDelta": -22,
-      "atSec": 82.213205
+      "toPitch": "A3",
+      "semitoneDelta": -12,
+      "atSec": 78.983091
     },
     {
-      "fromEventId": 263,
-      "toEventId": 264,
-      "fromPitch": "G#3",
-      "toPitch": "A4",
-      "semitoneDelta": 13,
-      "atSec": 83.197863
+      "fromEventId": 254,
+      "toEventId": 255,
+      "fromPitch": "B2",
+      "toPitch": "D#4",
+      "semitoneDelta": 16,
+      "atSec": 81.112636
     },
     {
       "fromEventId": 266,
@@ -177,18 +174,10 @@
     {
       "fromEventId": 269,
       "toEventId": 270,
-      "fromPitch": "B2",
-      "toPitch": "D4",
-      "semitoneDelta": 15,
-      "atSec": 84.008091
-    },
-    {
-      "fromEventId": 277,
-      "toEventId": 278,
-      "fromPitch": "C3",
-      "toPitch": "C4",
+      "fromPitch": "G3",
+      "toPitch": "G4",
       "semitoneDelta": 12,
-      "atSec": 85.708091
+      "atSec": 84.008091
     },
     {
       "fromEventId": 278,
@@ -197,30 +186,6 @@
       "toPitch": "B2",
       "semitoneDelta": -13,
       "atSec": 85.952978
-    },
-    {
-      "fromEventId": 281,
-      "toEventId": 282,
-      "fromPitch": "A3",
-      "toPitch": "A#4",
-      "semitoneDelta": 13,
-      "atSec": 87.183091
-    },
-    {
-      "fromEventId": 292,
-      "toEventId": 293,
-      "fromPitch": "B2",
-      "toPitch": "G4",
-      "semitoneDelta": 20,
-      "atSec": 92.197864
-    },
-    {
-      "fromEventId": 297,
-      "toEventId": 298,
-      "fromPitch": "G3",
-      "toPitch": "G#4",
-      "semitoneDelta": 13,
-      "atSec": 93.002977
     },
     {
       "fromEventId": 301,
@@ -234,25 +199,9 @@
       "fromEventId": 312,
       "toEventId": 313,
       "fromPitch": "D3",
-      "toPitch": "E4",
-      "semitoneDelta": 14,
+      "toPitch": "D#4",
+      "semitoneDelta": 13,
       "atSec": 95.293318
-    },
-    {
-      "fromEventId": 321,
-      "toEventId": 322,
-      "fromPitch": "A4",
-      "toPitch": "B2",
-      "semitoneDelta": -22,
-      "atSec": 97.413205
-    },
-    {
-      "fromEventId": 322,
-      "toEventId": 323,
-      "fromPitch": "B2",
-      "toPitch": "G4",
-      "semitoneDelta": 20,
-      "atSec": 97.852977
     },
     {
       "fromEventId": 336,
@@ -261,14 +210,6 @@
       "toPitch": "B2",
       "semitoneDelta": -20,
       "atSec": 100.043318
-    },
-    {
-      "fromEventId": 350,
-      "toEventId": 351,
-      "fromPitch": "F#4",
-      "toPitch": "A#2",
-      "semitoneDelta": -20,
-      "atSec": 124.627977
     },
     {
       "fromEventId": 366,
@@ -282,8 +223,8 @@
       "fromEventId": 368,
       "toEventId": 369,
       "fromPitch": "A#2",
-      "toPitch": "B3",
-      "semitoneDelta": 13,
+      "toPitch": "D#4",
+      "semitoneDelta": 17,
       "atSec": 132.148432
     },
     {
@@ -327,19 +268,11 @@
       "atSec": 178.477978
     },
     {
-      "fromEventId": 520,
-      "toEventId": 521,
-      "fromPitch": "C3",
-      "toPitch": "G4",
-      "semitoneDelta": 19,
-      "atSec": 180.158091
-    },
-    {
       "fromEventId": 523,
       "toEventId": 524,
-      "fromPitch": "G4",
+      "fromPitch": "G#4",
       "toPitch": "C3",
-      "semitoneDelta": -19,
+      "semitoneDelta": -20,
       "atSec": 180.688204
     },
     {
@@ -359,14 +292,6 @@
       "atSec": 185.677977
     },
     {
-      "fromEventId": 540,
-      "toEventId": 541,
-      "fromPitch": "B2",
-      "toPitch": "C4",
-      "semitoneDelta": 13,
-      "atSec": 186.177977
-    },
-    {
       "fromEventId": 546,
       "toEventId": 547,
       "fromPitch": "G#4",
@@ -375,44 +300,12 @@
       "atSec": 187.717751
     },
     {
-      "fromEventId": 549,
-      "toEventId": 550,
-      "fromPitch": "G#4",
-      "toPitch": "D3",
-      "semitoneDelta": -18,
-      "atSec": 188.352978
-    },
-    {
-      "fromEventId": 561,
-      "toEventId": 562,
-      "fromPitch": "A3",
-      "toPitch": "A#4",
-      "semitoneDelta": 13,
-      "atSec": 191.19275
-    },
-    {
       "fromEventId": 564,
       "toEventId": 565,
       "fromPitch": "C#5",
-      "toPitch": "D#3",
-      "semitoneDelta": -22,
+      "toPitch": "A#3",
+      "semitoneDelta": -15,
       "atSec": 191.602977
-    },
-    {
-      "fromEventId": 566,
-      "toEventId": 567,
-      "fromPitch": "C3",
-      "toPitch": "A#4",
-      "semitoneDelta": 22,
-      "atSec": 192.138205
-    },
-    {
-      "fromEventId": 568,
-      "toEventId": 569,
-      "fromPitch": "A#4",
-      "toPitch": "G#3",
-      "semitoneDelta": -14,
-      "atSec": 192.69275
     },
     {
       "fromEventId": 583,
@@ -421,30 +314,6 @@
       "toPitch": "G#4",
       "semitoneDelta": 12,
       "atSec": 198.393318
-    },
-    {
-      "fromEventId": 590,
-      "toEventId": 591,
-      "fromPitch": "C3",
-      "toPitch": "G4",
-      "semitoneDelta": 19,
-      "atSec": 200.043318
-    },
-    {
-      "fromEventId": 595,
-      "toEventId": 596,
-      "fromPitch": "F4",
-      "toPitch": "C#3",
-      "semitoneDelta": -16,
-      "atSec": 200.79275
-    },
-    {
-      "fromEventId": 597,
-      "toEventId": 598,
-      "fromPitch": "G#3",
-      "toPitch": "A4",
-      "semitoneDelta": 13,
-      "atSec": 201.087636
     },
     {
       "fromEventId": 600,
@@ -463,44 +332,12 @@
       "atSec": 203.263205
     },
     {
-      "fromEventId": 617,
-      "toEventId": 618,
-      "fromPitch": "G#4",
-      "toPitch": "G#3",
-      "semitoneDelta": -12,
-      "atSec": 204.352978
-    },
-    {
-      "fromEventId": 619,
-      "toEventId": 620,
-      "fromPitch": "D3",
-      "toPitch": "G#4",
-      "semitoneDelta": 18,
-      "atSec": 204.722864
-    },
-    {
       "fromEventId": 631,
       "toEventId": 632,
       "fromPitch": "G#4",
-      "toPitch": "G3",
-      "semitoneDelta": -13,
+      "toPitch": "G#3",
+      "semitoneDelta": -12,
       "atSec": 207.36775
-    },
-    {
-      "fromEventId": 633,
-      "toEventId": 634,
-      "fromPitch": "G#3",
-      "toPitch": "C5",
-      "semitoneDelta": 16,
-      "atSec": 207.947864
-    },
-    {
-      "fromEventId": 635,
-      "toEventId": 636,
-      "fromPitch": "B4",
-      "toPitch": "A#2",
-      "semitoneDelta": -25,
-      "atSec": 208.323431
     },
     {
       "fromEventId": 650,
@@ -544,30 +381,30 @@
     }
   ],
   "limitations": [
-    "The +0.624s vocal-to-chorus-instrumental offset is inferred from direct comparison with the previous instrumental and still requires verification against rendered output.",
-    "The added melodic layer has not yet been isolated as a clean sub-vocal stem; pitch tracking of the difference signal is affected by accompaniment and harmonics.",
-    "The current draft pitch contour has not been verified for all events against the vocal stem.",
-    "The WAV filename references inside the nested ZIP banks have not yet been fully validated against ZIP filename encoding.",
-    "Per-phoneme timing is supplied by oto.ini preutterance/overlap and consonant/cutoff values in the current renderer; custom chart boundary overrides are not populated, and the source oto.ini timing still needs audio verification.",
-    "64 octave-or-greater transitions remain after the high-confidence corrections and require lead-vocal/source separation review."
+    "The instrumental-reference residual is gain-matched, not a clean source-separated vocal stem; some overlapping voices and harmonic ambiguities remain.",
+    "36 adjacent transitions of at least 12 semitones remain unresolved; do not force octave smoothing without lead-vocal evidence.",
+    "Pitch corrections are based on local residual F0 evidence and have not yet been verified by listening to a complete rendered chart against the source.",
+    "The WAV filename references inside nested ZIP voicebanks have not yet been fully validated against ZIP filename encoding.",
+    "Per-phoneme timing still depends on oto.ini preutterance/overlap and WORLD consonant/cutoff; source boundaries have not been fully verified.",
+    "The full 232-second chart has not yet passed rendered-output A/B comparison; releaseReady remains false."
   ],
   "nextPass": [
-    "Use the chorus instrumental and its added melodic layer to identify sub-vocal passages without mistaking harmonics for independent notes.",
-    "Refine the lead-vocal F0 track using multi-pitch evidence and manually review backing-vocal overlaps.",
-    "Review all 66 octave-or-greater pitch transitions against source audio; do not apply automatic octave correction.",
-    "Populate consonantStartSec, vowelStartSec and releaseSec from actual phoneme boundaries and selected oto.ini records.",
-    "Render the full chart, align the generated vocal with the chorus instrumental, and compare timing, pitch, phoneme boundaries and rests before marking release-ready."
+    "Resolve the remaining large transitions using a clean lead-vocal/sub-vocal separation or manual source review; preserve genuinely large melodic leaps.",
+    "Validate each selected alias against the actual WAV filename and oto.ini entry in the supplied pitch-bank ZIPs.",
+    "Verify consonant onset, vowel center, release and crossfade against the source audio.",
+    "Render the complete chart and compare it with the chorus instrumental and vocal source for timing, pitch, phoneme boundaries, rests and phrase transitions.",
+    "Only then mark the chart release-ready."
   ],
   "secondaryVocalReview": {
-    "status": "candidate-layer-detected-not-isolated",
+    "status": "instrumental-reference-residual-analyzed-not-cleanly-separated",
     "findings": [
-      "The new file is stereo and contains additional melodic content relative to the previous instrumental.",
-      "The gain-matched difference signal is audible and has an RMS level about 16.7% of the chorus-instrumental mix.",
-      "Pitch tracking of the difference signal is polyphonic and frequently locks to octave or harmonic intervals; it cannot yet be treated as a reliable sub-vocal melody transcription."
+      "The full-mix vocal MP3 and chorus instrumental align by sample-waveform correlation at +0.6237s across seven representative sections.",
+      "A smoothed per-second least-squares gain-matched residual was used for local pitch analysis; it improves pitch evidence in several sections but is not a clean separated stem.",
+      "No independent sub-vocal melody is declared verified; overlapping components can still affect F0 estimates."
     ],
     "verifiedSubVocalNotes": false
   },
-  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison.Opening events 3–5 corrected using matching FFT fundamental peaks and local pYIN cross-check. These three pitch corrections do not validate note boundaries or the remaining melody; releaseReady remains false. On 2026-12-15, a full-track FFT review corrected eight additional high-confidence pitch events using explicit harmonic-series evidence. Ambiguous events remain flagged; no forced octave smoothing was applied.",
+  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison.Opening events 3–5 corrected using matching FFT fundamental peaks and local pYIN cross-check. These three pitch corrections do not validate note boundaries or the remaining melody; releaseReady remains false. On 2026-12-15, a full-track FFT review corrected eight additional high-confidence pitch events using explicit harmonic-series evidence. Ambiguous events remain flagged; no forced octave smoothing was applied. On 2026-12-15, sample-waveform alignment refined the vocal-to-chorus-instrumental delay to +0.6237s. Full-track residual analysis added 48 event-level pitch corrections (high/medium confidence recorded in pitchCorrections), with corresponding alias-bank reselection. The current adjacent >=12-semitone transition count is 36. Remaining transitions and the full rendered output still require review; releaseReady remains false.",
   "pitchCorrections": [
     {
       "eventId": 3,
@@ -596,7 +433,9 @@
       "measuredHz": 411,
       "method": "Vocal MP3 FFT harmonic-series verification",
       "details": "Vocal MP3 FFT: harmonic series near 411/821/1236Hz (fundamental + 2nd + 3rd harmonic); chart's C#3 is inconsistent. Vocal window 79.899–79.937s after +0.619s offset.",
-      "verifiedAt": "2026-12-15"
+      "verifiedAt": "2026-12-15",
+      "status": "superseded",
+      "supersededBy": "2026-12-15 instrumental-reference residual correction"
     },
     {
       "eventId": 283,
@@ -620,7 +459,9 @@
       "measuredHz": 468,
       "method": "Vocal MP3 FFT harmonic-series verification",
       "details": "Vocal MP3 FFT: harmonic series near 468/933/1404Hz; chart's C5 is inconsistent. Vocal window 191.803–191.859s after +0.619s offset.",
-      "verifiedAt": "2026-12-15"
+      "verifiedAt": "2026-12-15",
+      "status": "superseded",
+      "supersededBy": "2026-12-15 instrumental-reference residual correction"
     },
     {
       "eventId": 568,
@@ -628,7 +469,9 @@
       "measuredHz": 466,
       "method": "Vocal MP3 FFT harmonic-series verification",
       "details": "Vocal MP3 FFT: strong component near 465Hz with corresponding upper harmonic near 954Hz; chart's A2 is inconsistent. Vocal window 192.039–192.064s after +0.619s offset.",
-      "verifiedAt": "2026-12-15"
+      "verifiedAt": "2026-12-15",
+      "status": "superseded",
+      "supersededBy": "2026-12-15 instrumental-reference residual correction"
     },
     {
       "eventId": 586,
@@ -698,13 +541,445 @@
       "method": "Vocal MP3 FFT peak/harmonic review",
       "details": "Vocal MP3 FFT shows a harmonic pair near 450/909Hz, supporting A4 rather than G#4. Vocal window 215.249–215.289s.",
       "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 98,
+      "correctedPitch": "C4",
+      "measuredHz": 265.8,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "13 voiced frames; median strength 0.95; pitch spread 4.6Hz; source window 45.0832–45.1856s; selected oto.ini bank C4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 223,
+      "correctedPitch": "G4",
+      "measuredHz": 384,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.66; pitch spread 8.9Hz; source window 72.1797–72.2697s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 239,
+      "correctedPitch": "G4",
+      "measuredHz": 388.7,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.62; pitch spread 1Hz; source window 76.9297–77.0197s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 242,
+      "correctedPitch": "A4",
+      "measuredHz": 445.2,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.69; pitch spread 3.4Hz; source window 78.2644–78.3544s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 249,
+      "correctedPitch": "G#3",
+      "measuredHz": 205.6,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.87; pitch spread 1.5Hz; source window 79.8746–79.9646s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 250,
+      "correctedPitch": "G#3",
+      "measuredHz": 208.2,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.78; pitch spread 3.3Hz; source window 79.9246–80.0146s; selected oto.ini bank A3.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 255,
+      "correctedPitch": "D#4",
+      "measuredHz": 617.1,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "12 voiced frames; median strength 0.84; pitch spread 6.9Hz; source window 80.5737–80.6838s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 256,
+      "correctedPitch": "D4",
+      "measuredHz": 300.4,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.8; pitch spread 3.7Hz; source window 80.8996–80.9896s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 258,
+      "correctedPitch": "B3",
+      "measuredHz": 246.5,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.67; pitch spread 4.9Hz; source window 81.1797–81.2697s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 259,
+      "correctedPitch": "G3",
+      "measuredHz": 192.5,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.83; pitch spread 1.5Hz; source window 81.2547–81.3447s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 260,
+      "correctedPitch": "G#3",
+      "measuredHz": 206.1,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.77; pitch spread 4.3Hz; source window 81.9093–81.9993s; selected oto.ini bank A3.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 261,
+      "correctedPitch": "A3",
+      "measuredHz": 220,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.94; pitch spread 0.5Hz; source window 82.1047–82.1947s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 264,
+      "correctedPitch": "C4",
+      "measuredHz": 262.6,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.95; pitch spread 1.3Hz; source window 82.6144–82.7044s; selected oto.ini bank C4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 268,
+      "correctedPitch": "A3",
+      "measuredHz": 220.8,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "12 voiced frames; median strength 0.93; pitch spread 1.3Hz; source window 83.0839–83.194s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 269,
+      "correctedPitch": "G3",
+      "measuredHz": 199,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.66; pitch spread 2.5Hz; source window 83.2844–83.4844s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 270,
+      "correctedPitch": "G4",
+      "measuredHz": 386.7,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.69; pitch spread 4.6Hz; source window 83.524–83.614s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 277,
+      "correctedPitch": "G3",
+      "measuredHz": 194.7,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "33 voiced frames; median strength 0.82; pitch spread 2.8Hz; source window 84.9441–85.1441s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 282,
+      "correctedPitch": "D4",
+      "measuredHz": 300,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.84; pitch spread 2.8Hz; source window 86.6996–86.7896s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 292,
+      "correctedPitch": "B3",
+      "measuredHz": 246.4,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "8 voiced frames; median strength 0.78; pitch spread 2.3Hz; source window 91.4843–91.5743s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 293,
+      "correctedPitch": "A3",
+      "measuredHz": 219.5,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.64; pitch spread 2.2Hz; source window 91.6439–91.7339s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 297,
+      "correctedPitch": "G4",
+      "measuredHz": 391,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "28 voiced frames; median strength 0.84; pitch spread 2.1Hz; source window 92.2797–92.4584s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 313,
+      "correctedPitch": "D#4",
+      "measuredHz": 308.9,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.7; pitch spread 6.4Hz; source window 94.7496–94.8396s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 322,
+      "correctedPitch": "A#4",
+      "measuredHz": 467,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.81; pitch spread 7.5Hz; source window 97.0042–97.0942s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 351,
+      "correctedPitch": "C4",
+      "measuredHz": 268.4,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "20 voiced frames; median strength 0.91; pitch spread 6Hz; source window 124.1066–124.2428s; selected oto.ini bank C4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 369,
+      "correctedPitch": "D#4",
+      "measuredHz": 310.6,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.84; pitch spread 0.4Hz; source window 131.7445–131.8345s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 520,
+      "correctedPitch": "G4",
+      "measuredHz": 386.9,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.72; pitch spread 2.2Hz; source window 179.2991–179.3891s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 521,
+      "correctedPitch": "G#4",
+      "measuredHz": 415,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.8; pitch spread 1.2Hz; source window 179.7598–179.8498s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 523,
+      "correctedPitch": "G#4",
+      "measuredHz": 415,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.76; pitch spread 0.5Hz; source window 179.9093–179.9993s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 540,
+      "correctedPitch": "D#3",
+      "measuredHz": 152.7,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.95; pitch spread 1.6Hz; source window 185.5042–185.5942s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 550,
+      "correctedPitch": "A3",
+      "measuredHz": 217.8,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.88; pitch spread 1.2Hz; source window 187.8797–187.9697s; selected oto.ini bank A3.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 562,
+      "correctedPitch": "C#4",
+      "measuredHz": 277.1,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.84; pitch spread 0.6Hz; source window 190.6138–190.7038s; selected oto.ini bank C4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 565,
+      "correctedPitch": "A#3",
+      "measuredHz": 234,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "12 voiced frames; median strength 0.79; pitch spread 0.9Hz; source window 191.0737–191.1838s; selected oto.ini bank A3.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 567,
+      "correctedPitch": "A#3",
+      "measuredHz": 233.8,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.79; pitch spread 2Hz; source window 191.7746–191.8646s; selected oto.ini bank A3.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 568,
+      "correctedPitch": "A#3",
+      "measuredHz": 239,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.65; pitch spread 4.1Hz; source window 192.0042–192.0942s; selected oto.ini bank A3.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 569,
+      "correctedPitch": "B3",
+      "measuredHz": 241.8,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.73; pitch spread 3.8Hz; source window 192.0939–192.1839s; selected oto.ini bank C4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 570,
+      "correctedPitch": "G#3",
+      "measuredHz": 209,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.81; pitch spread 0.5Hz; source window 192.2292–192.3192s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 589,
+      "correctedPitch": "C#4",
+      "measuredHz": 276.7,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.89; pitch spread 0.4Hz; source window 198.9689–199.0589s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 590,
+      "correctedPitch": "C#4",
+      "measuredHz": 276.7,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.83; pitch spread 1.6Hz; source window 199.2695–199.3595s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 596,
+      "correctedPitch": "G#4",
+      "measuredHz": 412.8,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "18 voiced frames; median strength 0.74; pitch spread 8.5Hz; source window 200.2752–200.4027s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 597,
+      "correctedPitch": "G#4",
+      "measuredHz": 409.7,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.71; pitch spread 0.8Hz; source window 200.4042–200.4942s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 598,
+      "correctedPitch": "G#4",
+      "measuredHz": 427.3,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.77; pitch spread 22Hz; source window 200.5138–200.6038s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 617,
+      "correctedPitch": "A4",
+      "measuredHz": 438.8,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "21 voiced frames; median strength 0.92; pitch spread 16.7Hz; source window 203.5574–203.7023s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 618,
+      "correctedPitch": "A4",
+      "measuredHz": 445.3,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "4 voiced frames; median strength 0.71; pitch spread 2.3Hz; source window 203.8939–203.9839s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 619,
+      "correctedPitch": "G#4",
+      "measuredHz": 415.8,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.73; pitch spread 3.9Hz; source window 203.9439–204.0339s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 632,
+      "correctedPitch": "G#3",
+      "measuredHz": 208.9,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.82; pitch spread 0.4Hz; source window 206.9222–207.0159s; selected oto.ini bank A3.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 634,
+      "correctedPitch": "G#3",
+      "measuredHz": 207,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.73; pitch spread 0.6Hz; source window 207.5689–207.6589s; selected oto.ini bank A3.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 635,
+      "correctedPitch": "G#3",
+      "measuredHz": 205.4,
+      "confidence": "high",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.74; pitch spread 1.7Hz; source window 207.6348–207.7248s; selected oto.ini bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 636,
+      "correctedPitch": "D#3",
+      "measuredHz": 155.5,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.56; pitch spread 1.6Hz; source window 207.7496–207.8396s; selected oto.ini bank A2.",
+      "verifiedAt": "2026-12-15"
     }
   ],
   "qualityAudit": {
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 59,
+    "adjacentPitchJumpsAtLeast12Semitones": 36,
     "missingArticulationBoundaryEvents": 0,
     "releaseReady": false,
     "otoIniDrivenArticulationEvents": 667
