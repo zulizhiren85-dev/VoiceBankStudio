@@ -14,7 +14,7 @@
       "instrumentalDelayRelativeToVocalSec": 0.6237,
       "measuredPeakSec": 0.6237,
       "peakCorrelation": 0.692,
-      "interpretation": "Sample-waveform alignment is stable at +0.6237s across seven representative windows. Event times remain on the chorus-instrumental timeline; this offset is used only to map vocal analysis windows. This does not establish phoneme-boundary accuracy.",
+      "interpretation": "Stable sample-waveform alignment at +0.6237s across seven representative windows. Event timestamps remain on the chorus-instrumental timeline; offset is used only to map vocal-analysis windows. Does not prove phoneme-boundary accuracy.",
       "verifiedByRenderedOutput": false,
       "independentEnvelopeCheck": {
         "method": "Full-track 10ms log-RMS derivative cross-correlation",
@@ -23,7 +23,7 @@
         "interpretation": "Supports +0.619s vocal-to-instrumental delay; does not verify individual note timing."
       },
       "waveformCrossCorrelation": {
-        "method": "Sample-waveform normalized cross-correlation between full-mix vocal MP3 and chorus instrumental WAV, resampled to 11025Hz",
+        "method": "Sample-waveform normalized cross-correlation, full-mix vocal MP3 versus chorus instrumental at 11025Hz",
         "windowsStartSec": [
           30,
           45,
@@ -63,12 +63,12 @@
       "residualInterpretation": "After gain-matched subtraction of the previous instrumental shifted by 2.000s, the residual contains additional melodic content. It is not a clean isolated vocal stem; accompaniment differences and harmonic tracking remain possible."
     },
     "leadPitchDiagnostic": {
-      "method": "Smoothed per-second least-squares instrumental-reference cancellation followed by Praat autocorrelation",
-      "correctedResidualPitchEvents": 48,
+      "method": "Smoothed per-second least-squares instrumental-reference cancellation followed by Praat autocorrelation and harmonic-profile review",
+      "correctedResidualPitchEvents": 53,
       "highConfidenceCorrections": 34,
-      "mediumConfidenceCorrections": 14,
-      "remainingLargeTransitions": 36,
-      "limitation": "Gain-matched residual is not a clean source-separated vocal stem; harmonics and overlapping voices remain possible."
+      "mediumConfidenceCorrections": 19,
+      "remainingLargeTransitions": 34,
+      "limitation": "Gain-matched residual is not a clean source-separated vocal stem; overlapping voices and harmonics remain possible."
     },
     "timeReference": "chorus-instrumental",
     "timeOriginSec": 0,
@@ -79,7 +79,7 @@
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 36,
+    "adjacentPitchJumpsAtLeast12Semitones": 34,
     "missingArticulationBoundaryEvents": 0,
     "otoIniDrivenArticulationEvents": 667,
     "timelineCoverage": {
@@ -135,8 +135,8 @@
       "fromEventId": 239,
       "toEventId": 240,
       "fromPitch": "G4",
-      "toPitch": "A2",
-      "semitoneDelta": -22,
+      "toPitch": "G3",
+      "semitoneDelta": -12,
       "atSec": 77.723432
     },
     {
@@ -182,9 +182,9 @@
     {
       "fromEventId": 278,
       "toEventId": 279,
-      "fromPitch": "C4",
+      "fromPitch": "E4",
       "toPitch": "B2",
-      "semitoneDelta": -13,
+      "semitoneDelta": -17,
       "atSec": 85.952978
     },
     {
@@ -228,22 +228,6 @@
       "atSec": 132.148432
     },
     {
-      "fromEventId": 378,
-      "toEventId": 379,
-      "fromPitch": "F4",
-      "toPitch": "A#2",
-      "semitoneDelta": -19,
-      "atSec": 135.318319
-    },
-    {
-      "fromEventId": 379,
-      "toEventId": 380,
-      "fromPitch": "A#2",
-      "toPitch": "F4",
-      "semitoneDelta": 19,
-      "atSec": 135.583091
-    },
-    {
       "fromEventId": 511,
       "toEventId": 512,
       "fromPitch": "G4",
@@ -276,20 +260,20 @@
       "atSec": 180.688204
     },
     {
-      "fromEventId": 526,
-      "toEventId": 527,
-      "fromPitch": "C#3",
+      "fromEventId": 527,
+      "toEventId": 528,
+      "fromPitch": "D#3",
       "toPitch": "G#4",
-      "semitoneDelta": 19,
-      "atSec": 181.677977
+      "semitoneDelta": 17,
+      "atSec": 182.058091
     },
     {
-      "fromEventId": 536,
-      "toEventId": 537,
-      "fromPitch": "G#4",
-      "toPitch": "G#3",
+      "fromEventId": 537,
+      "toEventId": 538,
+      "fromPitch": "A4",
+      "toPitch": "A3",
       "semitoneDelta": -12,
-      "atSec": 185.677977
+      "atSec": 185.777977
     },
     {
       "fromEventId": 546,
@@ -381,30 +365,30 @@
     }
   ],
   "limitations": [
-    "The instrumental-reference residual is gain-matched, not a clean source-separated vocal stem; some overlapping voices and harmonic ambiguities remain.",
-    "36 adjacent transitions of at least 12 semitones remain unresolved; do not force octave smoothing without lead-vocal evidence.",
-    "Pitch corrections are based on local residual F0 evidence and have not yet been verified by listening to a complete rendered chart against the source.",
+    "The instrumental-reference residual is gain-matched, not a clean source-separated vocal stem; overlapping voices and harmonic ambiguities remain.",
+    "34 adjacent transitions of at least 12 semitones remain unresolved; some may be genuine melodic leaps, so no forced octave smoothing was applied.",
+    "53 event-level pitch corrections have residual evidence recorded, but the full chart has not yet been verified by listening to a complete rendered output against the source.",
     "The WAV filename references inside nested ZIP voicebanks have not yet been fully validated against ZIP filename encoding.",
     "Per-phoneme timing still depends on oto.ini preutterance/overlap and WORLD consonant/cutoff; source boundaries have not been fully verified.",
-    "The full 232-second chart has not yet passed rendered-output A/B comparison; releaseReady remains false."
+    "The full 232-second chart has not passed rendered-output A/B comparison; releaseReady remains false."
   ],
   "nextPass": [
-    "Resolve the remaining large transitions using a clean lead-vocal/sub-vocal separation or manual source review; preserve genuinely large melodic leaps.",
+    "Review the remaining 34 large transitions using a clean lead-vocal/sub-vocal separation or manual source review; preserve genuine leaps.",
     "Validate each selected alias against the actual WAV filename and oto.ini entry in the supplied pitch-bank ZIPs.",
-    "Verify consonant onset, vowel center, release and crossfade against the source audio.",
-    "Render the complete chart and compare it with the chorus instrumental and vocal source for timing, pitch, phoneme boundaries, rests and phrase transitions.",
+    "Verify consonant onset, vowel center, release and crossfade against source audio.",
+    "Render the complete chart and compare timing, pitch, phoneme boundaries, rests and phrase transitions with the source.",
     "Only then mark the chart release-ready."
   ],
   "secondaryVocalReview": {
     "status": "instrumental-reference-residual-analyzed-not-cleanly-separated",
     "findings": [
       "The full-mix vocal MP3 and chorus instrumental align by sample-waveform correlation at +0.6237s across seven representative sections.",
-      "A smoothed per-second least-squares gain-matched residual was used for local pitch analysis; it improves pitch evidence in several sections but is not a clean separated stem.",
+      "A smoothed per-second least-squares gain-matched residual was used for local pitch analysis; it improves pitch evidence but is not a clean separated stem.",
       "No independent sub-vocal melody is declared verified; overlapping components can still affect F0 estimates."
     ],
     "verifiedSubVocalNotes": false
   },
-  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison.Opening events 3–5 corrected using matching FFT fundamental peaks and local pYIN cross-check. These three pitch corrections do not validate note boundaries or the remaining melody; releaseReady remains false. On 2026-12-15, a full-track FFT review corrected eight additional high-confidence pitch events using explicit harmonic-series evidence. Ambiguous events remain flagged; no forced octave smoothing was applied. On 2026-12-15, sample-waveform alignment refined the vocal-to-chorus-instrumental delay to +0.6237s. Full-track residual analysis added 48 event-level pitch corrections (high/medium confidence recorded in pitchCorrections), with corresponding alias-bank reselection. The current adjacent >=12-semitone transition count is 36. Remaining transitions and the full rendered output still require review; releaseReady remains false.",
+  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison.Opening events 3–5 corrected using matching FFT fundamental peaks and local pYIN cross-check. These three pitch corrections do not validate note boundaries or the remaining melody; releaseReady remains false. On 2026-12-15, a full-track FFT review corrected eight additional high-confidence pitch events using explicit harmonic-series evidence. Ambiguous events remain flagged; no forced octave smoothing was applied. On 2026-12-15, sample-waveform alignment refined the vocal-to-chorus-instrumental delay to +0.6237s. Full-track residual analysis added 48 event-level pitch corrections (high/medium confidence recorded in pitchCorrections), with corresponding alias-bank reselection. The current adjacent >=12-semitone transition count is 36. Remaining transitions and the full rendered output still require review; releaseReady remains false. Final residual spot-checks on 2026-12-15 corrected five further events after the 48-event pass. Total residual-evidence corrections: 53 (high: 34, medium: 19). Remaining adjacent >=12-semitone transitions: 34. Rendered-output comparison is still required.",
   "pitchCorrections": [
     {
       "eventId": 3,
@@ -973,13 +957,58 @@
       "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
       "details": "10 voiced frames; median strength 0.56; pitch spread 1.6Hz; source window 207.7496–207.8396s; selected oto.ini bank A2.",
       "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 240,
+      "correctedPitch": "G3",
+      "measuredHz": 192.2,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "33 voiced frames; median strength 0.52; spread 9.1Hz; vocal window 77.2844–77.4844s; alias bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 278,
+      "correctedPitch": "E4",
+      "measuredHz": 332.2,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.46; spread 3.8Hz; vocal window 85.2529–85.3466s; alias bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 379,
+      "correctedPitch": "A3",
+      "measuredHz": 221.8,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "11 voiced frames; median strength 0.53; spread 3.6Hz; vocal window 134.8183–134.9709s; alias bank D#4.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 527,
+      "correctedPitch": "D#3",
+      "measuredHz": 155.7,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "12 voiced frames; median strength 0.43; spread 0.2Hz; vocal window 181.1407–181.3281s; alias bank A2.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 537,
+      "correctedPitch": "A4",
+      "measuredHz": 426.1,
+      "confidence": "medium",
+      "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
+      "details": "10 voiced frames; median strength 0.64; spread 4.2Hz; vocal window 185.0848–185.1748s; alias bank D#4.",
+      "verifiedAt": "2026-12-15"
     }
   ],
   "qualityAudit": {
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 36,
+    "adjacentPitchJumpsAtLeast12Semitones": 34,
     "missingArticulationBoundaryEvents": 0,
     "releaseReady": false,
     "otoIniDrivenArticulationEvents": 667
