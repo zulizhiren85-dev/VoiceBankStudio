@@ -623,5 +623,38 @@
     ],
     "verifiedSubVocalNotes": false
   },
-  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison."
+  "notes": " Chart time axis is chorus-instrumental time (0.000s). Explicit intro and outro silence events extend voice timeline coverage to the full 232.000s instrumental duration. Melody verification remains incomplete; 66 adjacent transitions still require source-level review. Fresh full-track envelope cross-correlation from the uploaded archive refines the instrumental delay to +0.619s (normalized correlation 0.692). The existing chart event timestamps are retained as chorus-instrumental time; no second offset is applied. Lead-note pitches and phoneme-level timing still require source/render comparison.Opening events 3–5 corrected using matching FFT fundamental peaks and local pYIN cross-check. These three pitch corrections do not validate note boundaries or the remaining melody; releaseReady remains false.",
+  "pitchCorrections": [
+    {
+      "eventId": 3,
+      "correctedPitch": "C4",
+      "measuredHz": 265.5,
+      "method": "FFT peak 265.5Hz and local pYIN median 262.9Hz; vocal window 28.1289–28.2084s.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 4,
+      "correctedPitch": "A#3",
+      "measuredHz": 237.9,
+      "method": "FFT fundamental 237.9Hz with harmonics near 704/938/1171Hz; local pYIN median 241.1Hz; vocal window 28.2493–28.8391s.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "eventId": 5,
+      "correctedPitch": "C4",
+      "measuredHz": 265.8,
+      "method": "FFT peak 265.8Hz and local pYIN median 262.9Hz; vocal window 28.8391–28.9186s.",
+      "verifiedAt": "2026-12-15"
+    }
+  ],
+  "qualityAudit": {
+    "eventCount": 674,
+    "noteCount": 667,
+    "restCount": 7,
+    "adjacentPitchJumpsAtLeast12Semitones": 67,
+    "missingArticulationBoundaryEvents": 0,
+    "releaseReady": false,
+    "otoIniDrivenArticulationEvents": 667
+  },
+  "updatedAt": "2026-12-15"
 }
