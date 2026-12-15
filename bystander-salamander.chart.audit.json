@@ -76,7 +76,7 @@
       "fromPitch": "F4",
       "toPitch": "D#3",
       "semitoneDelta": -14,
-      "atSec": 45.073864
+      "atSec": 45.613205
     },
     {
       "fromEventId": 211,
@@ -84,7 +84,7 @@
       "fromPitch": "F4",
       "toPitch": "D3",
       "semitoneDelta": -15,
-      "atSec": 67.913636
+      "atSec": 68.502977
     },
     {
       "fromEventId": 218,
@@ -92,7 +92,7 @@
       "fromPitch": "G4",
       "toPitch": "D3",
       "semitoneDelta": -17,
-      "atSec": 70.194318
+      "atSec": 70.608091
     },
     {
       "fromEventId": 221,
@@ -100,7 +100,7 @@
       "fromPitch": "G3",
       "toPitch": "G4",
       "semitoneDelta": 12,
-      "atSec": 71.894318
+      "atSec": 72.443318
     },
     {
       "fromEventId": 222,
@@ -108,7 +108,7 @@
       "fromPitch": "G4",
       "toPitch": "C3",
       "semitoneDelta": -19,
-      "atSec": 72.194318
+      "atSec": 72.668318
     },
     {
       "fromEventId": 226,
@@ -116,7 +116,7 @@
       "fromPitch": "G3",
       "toPitch": "G4",
       "semitoneDelta": 12,
-      "atSec": 73.254545
+      "atSec": 73.728545
     },
     {
       "fromEventId": 239,
@@ -124,7 +124,7 @@
       "fromPitch": "F4",
       "toPitch": "A2",
       "semitoneDelta": -20,
-      "atSec": 77.254545
+      "atSec": 77.723432
     },
     {
       "fromEventId": 241,
@@ -132,7 +132,15 @@
       "fromPitch": "A#2",
       "toPitch": "E4",
       "semitoneDelta": 18,
-      "atSec": 78.273863
+      "atSec": 78.51775
+    },
+    {
+      "fromEventId": 249,
+      "toEventId": 250,
+      "fromPitch": "G#4",
+      "toPitch": "C3",
+      "semitoneDelta": -20,
+      "atSec": 80.543318
     },
     {
       "fromEventId": 255,
@@ -140,7 +148,7 @@
       "fromPitch": "C3",
       "toPitch": "A4",
       "semitoneDelta": 21,
-      "atSec": 80.904545
+      "atSec": 81.358091
     },
     {
       "fromEventId": 259,
@@ -148,7 +156,7 @@
       "fromPitch": "A4",
       "toPitch": "B2",
       "semitoneDelta": -22,
-      "atSec": 81.923864
+      "atSec": 82.213205
     },
     {
       "fromEventId": 263,
@@ -156,7 +164,7 @@
       "fromPitch": "G#3",
       "toPitch": "A4",
       "semitoneDelta": 13,
-      "atSec": 82.623863
+      "atSec": 83.197863
     },
     {
       "fromEventId": 266,
@@ -164,7 +172,7 @@
       "fromPitch": "C#5",
       "toPitch": "C#4",
       "semitoneDelta": -12,
-      "atSec": 83.004545
+      "atSec": 83.58309
     },
     {
       "fromEventId": 269,
@@ -172,7 +180,7 @@
       "fromPitch": "B2",
       "toPitch": "D4",
       "semitoneDelta": 15,
-      "atSec": 83.523863
+      "atSec": 84.008091
     },
     {
       "fromEventId": 277,
@@ -180,7 +188,7 @@
       "fromPitch": "C3",
       "toPitch": "C4",
       "semitoneDelta": 12,
-      "atSec": 85.244318
+      "atSec": 85.708091
     },
     {
       "fromEventId": 278,
@@ -188,7 +196,7 @@
       "fromPitch": "C4",
       "toPitch": "B2",
       "semitoneDelta": -13,
-      "atSec": 85.413637
+      "atSec": 85.952978
     },
     {
       "fromEventId": 281,
@@ -196,7 +204,7 @@
       "fromPitch": "A3",
       "toPitch": "A#4",
       "semitoneDelta": 13,
-      "atSec": 86.704545
+      "atSec": 87.183091
     },
     {
       "fromEventId": 292,
@@ -204,7 +212,7 @@
       "fromPitch": "B2",
       "toPitch": "G4",
       "semitoneDelta": 20,
-      "atSec": 91.663636
+      "atSec": 92.197864
     },
     {
       "fromEventId": 297,
@@ -212,7 +220,7 @@
       "fromPitch": "G3",
       "toPitch": "G#4",
       "semitoneDelta": 13,
-      "atSec": 92.494318
+      "atSec": 93.002977
     },
     {
       "fromEventId": 301,
@@ -220,7 +228,7 @@
       "fromPitch": "G4",
       "toPitch": "C#3",
       "semitoneDelta": -18,
-      "atSec": 93.223864
+      "atSec": 93.688204
     },
     {
       "fromEventId": 312,
@@ -228,7 +236,7 @@
       "fromPitch": "D3",
       "toPitch": "E4",
       "semitoneDelta": 14,
-      "atSec": 94.754546
+      "atSec": 95.293318
     },
     {
       "fromEventId": 321,
@@ -236,7 +244,15 @@
       "fromPitch": "A4",
       "toPitch": "B2",
       "semitoneDelta": -22,
-      "atSec": 97.023863
+      "atSec": 97.413205
+    },
+    {
+      "fromEventId": 322,
+      "toEventId": 323,
+      "fromPitch": "B2",
+      "toPitch": "G4",
+      "semitoneDelta": 20,
+      "atSec": 97.852977
     },
     {
       "fromEventId": 336,
@@ -244,7 +260,7 @@
       "fromPitch": "G4",
       "toPitch": "B2",
       "semitoneDelta": -20,
-      "atSec": 99.584091
+      "atSec": 100.043318
     },
     {
       "fromEventId": 350,
@@ -252,7 +268,7 @@
       "fromPitch": "F#4",
       "toPitch": "A#2",
       "semitoneDelta": -20,
-      "atSec": 124.094318
+      "atSec": 124.627977
     },
     {
       "fromEventId": 366,
@@ -260,7 +276,7 @@
       "fromPitch": "A#3",
       "toPitch": "A#2",
       "semitoneDelta": -12,
-      "atSec": 130.813636
+      "atSec": 130.647863
     },
     {
       "fromEventId": 368,
@@ -268,7 +284,7 @@
       "fromPitch": "A#2",
       "toPitch": "B3",
       "semitoneDelta": 13,
-      "atSec": 131.744318
+      "atSec": 132.148432
     },
     {
       "fromEventId": 378,
@@ -276,7 +292,7 @@
       "fromPitch": "F4",
       "toPitch": "A#2",
       "semitoneDelta": -19,
-      "atSec": 134.804546
+      "atSec": 135.318319
     },
     {
       "fromEventId": 379,
@@ -284,7 +300,7 @@
       "fromPitch": "A#2",
       "toPitch": "F4",
       "semitoneDelta": 19,
-      "atSec": 135.113636
+      "atSec": 135.583091
     },
     {
       "fromEventId": 511,
@@ -292,7 +308,7 @@
       "fromPitch": "G4",
       "toPitch": "C#3",
       "semitoneDelta": -18,
-      "atSec": 174.363637
+      "atSec": 174.558091
     },
     {
       "fromEventId": 515,
@@ -300,7 +316,7 @@
       "fromPitch": "A2",
       "toPitch": "C4",
       "semitoneDelta": 15,
-      "atSec": 177.404546
+      "atSec": 177.178545
     },
     {
       "fromEventId": 517,
@@ -308,7 +324,7 @@
       "fromPitch": "D4",
       "toPitch": "D3",
       "semitoneDelta": -12,
-      "atSec": 178.194318
+      "atSec": 178.477978
     },
     {
       "fromEventId": 520,
@@ -316,7 +332,7 @@
       "fromPitch": "C3",
       "toPitch": "G4",
       "semitoneDelta": 19,
-      "atSec": 179.754545
+      "atSec": 180.158091
     },
     {
       "fromEventId": 523,
@@ -324,7 +340,7 @@
       "fromPitch": "G4",
       "toPitch": "C3",
       "semitoneDelta": -19,
-      "atSec": 180.204545
+      "atSec": 180.688204
     },
     {
       "fromEventId": 526,
@@ -332,7 +348,7 @@
       "fromPitch": "C#3",
       "toPitch": "G#4",
       "semitoneDelta": 19,
-      "atSec": 181.123864
+      "atSec": 181.677977
     },
     {
       "fromEventId": 536,
@@ -340,7 +356,7 @@
       "fromPitch": "G#4",
       "toPitch": "G#3",
       "semitoneDelta": -12,
-      "atSec": 185.094318
+      "atSec": 185.677977
     },
     {
       "fromEventId": 540,
@@ -348,7 +364,7 @@
       "fromPitch": "B2",
       "toPitch": "C4",
       "semitoneDelta": 13,
-      "atSec": 185.584091
+      "atSec": 186.177977
     },
     {
       "fromEventId": 546,
@@ -356,7 +372,7 @@
       "fromPitch": "G#4",
       "toPitch": "G#3",
       "semitoneDelta": -12,
-      "atSec": 187.263637
+      "atSec": 187.717751
     },
     {
       "fromEventId": 549,
@@ -364,7 +380,7 @@
       "fromPitch": "G#4",
       "toPitch": "D3",
       "semitoneDelta": -18,
-      "atSec": 187.894318
+      "atSec": 188.352978
     },
     {
       "fromEventId": 561,
@@ -372,7 +388,7 @@
       "fromPitch": "A3",
       "toPitch": "A#4",
       "semitoneDelta": 13,
-      "atSec": 190.613636
+      "atSec": 191.19275
     },
     {
       "fromEventId": 564,
@@ -380,7 +396,23 @@
       "fromPitch": "C#5",
       "toPitch": "D#3",
       "semitoneDelta": -22,
-      "atSec": 191.063636
+      "atSec": 191.602977
+    },
+    {
+      "fromEventId": 566,
+      "toEventId": 567,
+      "fromPitch": "C3",
+      "toPitch": "A#4",
+      "semitoneDelta": 22,
+      "atSec": 192.138205
+    },
+    {
+      "fromEventId": 568,
+      "toEventId": 569,
+      "fromPitch": "A#4",
+      "toPitch": "G#3",
+      "semitoneDelta": -14,
+      "atSec": 192.69275
     },
     {
       "fromEventId": 583,
@@ -388,7 +420,7 @@
       "fromPitch": "G#3",
       "toPitch": "G#4",
       "semitoneDelta": 12,
-      "atSec": 197.944318
+      "atSec": 198.393318
     },
     {
       "fromEventId": 590,
@@ -396,7 +428,7 @@
       "fromPitch": "C3",
       "toPitch": "G4",
       "semitoneDelta": 19,
-      "atSec": 199.554545
+      "atSec": 200.043318
     },
     {
       "fromEventId": 595,
@@ -404,7 +436,7 @@
       "fromPitch": "F4",
       "toPitch": "C#3",
       "semitoneDelta": -16,
-      "atSec": 200.263636
+      "atSec": 200.79275
     },
     {
       "fromEventId": 597,
@@ -412,7 +444,15 @@
       "fromPitch": "G#3",
       "toPitch": "A4",
       "semitoneDelta": 13,
-      "atSec": 200.513636
+      "atSec": 201.087636
+    },
+    {
+      "fromEventId": 600,
+      "toEventId": 601,
+      "fromPitch": "G#4",
+      "toPitch": "D3",
+      "semitoneDelta": -18,
+      "atSec": 201.677977
     },
     {
       "fromEventId": 611,
@@ -420,7 +460,7 @@
       "fromPitch": "D#3",
       "toPitch": "F#4",
       "semitoneDelta": 15,
-      "atSec": 202.704545
+      "atSec": 203.263205
     },
     {
       "fromEventId": 617,
@@ -428,7 +468,7 @@
       "fromPitch": "G#4",
       "toPitch": "G#3",
       "semitoneDelta": -12,
-      "atSec": 203.913637
+      "atSec": 204.352978
     },
     {
       "fromEventId": 619,
@@ -436,7 +476,7 @@
       "fromPitch": "D3",
       "toPitch": "G#4",
       "semitoneDelta": 18,
-      "atSec": 204.234091
+      "atSec": 204.722864
     },
     {
       "fromEventId": 631,
@@ -444,7 +484,7 @@
       "fromPitch": "G#4",
       "toPitch": "G3",
       "semitoneDelta": -13,
-      "atSec": 206.913637
+      "atSec": 207.36775
     },
     {
       "fromEventId": 633,
@@ -452,7 +492,7 @@
       "fromPitch": "G#3",
       "toPitch": "C5",
       "semitoneDelta": 16,
-      "atSec": 207.573863
+      "atSec": 207.947864
     },
     {
       "fromEventId": 635,
@@ -460,7 +500,7 @@
       "fromPitch": "B4",
       "toPitch": "A#2",
       "semitoneDelta": -25,
-      "atSec": 207.744318
+      "atSec": 208.323431
     },
     {
       "fromEventId": 639,
@@ -468,7 +508,7 @@
       "fromPitch": "G#3",
       "toPitch": "A4",
       "semitoneDelta": 13,
-      "atSec": 211.163636
+      "atSec": 211.672864
     },
     {
       "fromEventId": 648,
@@ -476,7 +516,7 @@
       "fromPitch": "G4",
       "toPitch": "C#3",
       "semitoneDelta": -18,
-      "atSec": 213.934091
+      "atSec": 214.472863
     },
     {
       "fromEventId": 649,
@@ -484,7 +524,15 @@
       "fromPitch": "C#3",
       "toPitch": "G#4",
       "semitoneDelta": 19,
-      "atSec": 214.173863
+      "atSec": 214.677977
+    },
+    {
+      "fromEventId": 650,
+      "toEventId": 652,
+      "fromPitch": "G#4",
+      "toPitch": "F3",
+      "semitoneDelta": -15,
+      "atSec": 214.888204
     },
     {
       "fromEventId": 652,
@@ -492,7 +540,7 @@
       "fromPitch": "F3",
       "toPitch": "A4",
       "semitoneDelta": 16,
-      "atSec": 214.513636
+      "atSec": 215.05809
     },
     {
       "fromEventId": 653,
@@ -500,7 +548,7 @@
       "fromPitch": "A4",
       "toPitch": "C#3",
       "semitoneDelta": -20,
-      "atSec": 214.604546
+      "atSec": 215.183091
     },
     {
       "fromEventId": 654,
@@ -508,7 +556,7 @@
       "fromPitch": "C#3",
       "toPitch": "G#4",
       "semitoneDelta": 19,
-      "atSec": 215.244318
+      "atSec": 215.548432
     },
     {
       "fromEventId": 668,
@@ -516,7 +564,7 @@
       "fromPitch": "A#4",
       "toPitch": "C#3",
       "semitoneDelta": -21,
-      "atSec": 218.104545
+      "atSec": 218.628546
     },
     {
       "fromEventId": 669,
@@ -524,7 +572,7 @@
       "fromPitch": "C#3",
       "toPitch": "C5",
       "semitoneDelta": 23,
-      "atSec": 218.244318
+      "atSec": 218.798431
     },
     {
       "fromEventId": 671,
@@ -532,16 +580,16 @@
       "fromPitch": "B4",
       "toPitch": "A#2",
       "semitoneDelta": -25,
-      "atSec": 218.413636
+      "atSec": 218.99275
     }
   ],
   "limitations": [
     "The +0.624s vocal-to-chorus-instrumental offset is inferred from direct comparison with the previous instrumental and still requires verification against rendered output.",
     "The added melodic layer has not yet been isolated as a clean sub-vocal stem; pitch tracking of the difference signal is affected by accompaniment and harmonics.",
     "The current draft pitch contour has not been verified for all events against the vocal stem.",
-    "66 octave-or-greater pitch transitions still require source-audio review.",
     "The WAV filename references inside the nested ZIP banks have not yet been fully validated against ZIP filename encoding.",
-    "Per-phoneme timing is supplied by oto.ini preutterance/overlap and consonant/cutoff values in the current renderer; custom chart boundary overrides are not populated, and the source oto.ini timing still needs audio verification."
+    "Per-phoneme timing is supplied by oto.ini preutterance/overlap and consonant/cutoff values in the current renderer; custom chart boundary overrides are not populated, and the source oto.ini timing still needs audio verification.",
+    "64 octave-or-greater transitions remain after the high-confidence corrections and require lead-vocal/source separation review."
   ],
   "nextPass": [
     "Use the chorus instrumental and its added melodic layer to identify sub-vocal passages without mistaking harmonics for independent notes.",
@@ -651,7 +699,7 @@
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 63,
+    "adjacentPitchJumpsAtLeast12Semitones": 64,
     "missingArticulationBoundaryEvents": 0,
     "releaseReady": false,
     "otoIniDrivenArticulationEvents": 667
