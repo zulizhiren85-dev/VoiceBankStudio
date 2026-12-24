@@ -7,6 +7,7 @@ function resetRowIndexes(){rowIndexes=null;}
 function buildRowIndexes(){
  const byAlias=new Map(),byPitchedAlias=new Map(),phonemizerOtos=new Map();
  for(const row of state.rows){
+  if(!state.files.has(row.file)&&!state.entries.has(row.file))continue;
   const key=aliasKey(row.alias);
   if(!byAlias.has(key))byAlias.set(key,[]);
   byAlias.get(key).push(row);
@@ -192,9 +193,11 @@ async function loadFiles(files,mode,options={}){
   if(pm)parsePrefixMap(await readText(pm));
  }
  if(!state.rows.length)throw Error("oto.iniは見つかりましたが、有効な設定行がありません。");
+ const usableRows=state.rows.filter(r=>state.files.has(r.file)||state.entries.has(r.file)).length;
+ if(!usableRows)throw Error("oto.iniは見つかりましたが、対応するWAVがありません。oto.iniのみのZIPではなく、WAV入りのピッチ別ZIPを選択してください。");
  buildRowIndexes();
- const missing=state.rows.filter(r=>!state.files.has(r.file)&&!state.entries.has(r.file)).length;render();
- $("vbStatus").textContent="読み込み完了！ oto.ini "+state.rows.length+"件 / WAV "+(state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length)+"件 / WAV欠損参照 "+missing+"件。音源データは端末内で処理され、サーバーには送信されません。\n診断コード: 20261202-debug1";
+ const missing=state.rows.length-usableRows;render();
+ $("vbStatus").textContent="読み込み完了！ oto.ini "+state.rows.length+"件 / WAV "+(state.files.size+[...state.entries.keys()].filter(x=>x.toLowerCase().endsWith(".wav")).length)+"件 / WAV欠損参照 "+missing+"件（欠損参照は歌唱候補から除外）。音源データは端末内で処理され、サーバーには送信されません。\n診断コード: 20261202-debug1";
  if(mode==="zip"&&options.persist!==false&&list.length===1){
   $("vbStatus").textContent+="\n端末内ストレージへ音源ZIPを保存しています…";
   try{await saveVoicebankArchive(list[0]);$("vbStatus").textContent+="\n端末内保存完了。次回起動時に自動復元します。";}
