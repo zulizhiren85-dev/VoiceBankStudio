@@ -76,7 +76,7 @@ async function deleteVoicebankArchive(){
  try{await new Promise((resolve,reject)=>{const tx=db.transaction(VOICEBANK_STORE,"readwrite");tx.objectStore(VOICEBANK_STORE).delete("active");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error("保存音源を削除できません。"));});}
  finally{db.close();}
 }
-const norm=s=>String(s||"").replace(/\\/g,"/").replace(/^\/+/,"");
+const norm=s=>String(s||"").normalize("NFC").replace(/\\/g,"/").replace(/^\/+/, "");
 
 async function readBlobArrayBuffer(blob,label){
  let lastError=null;
