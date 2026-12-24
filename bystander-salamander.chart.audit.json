@@ -373,12 +373,13 @@
     "The complete rendered output has not been A/B compared with the source audio; releaseReady remains false.",
     "Reference CSV timing and durations closely match the chart, but 100 pitch values still differ; the remaining 67 are tagged with pitchEvidence and require acoustic adjudication against the original vocal recording.",
     "The 490 unique chart aliases now pass exact expected-pitch-bank oto.ini and WAV-file existence validation. The app ZIP filename decoder was fixed because all 14 supplied nested ZIPs use UTF-8 filenames without the UTF-8 flag.",
-    "67 pitch corrections remain supported by pitchEvidence but still need full rendered-output A/B review; 34 adjacent transitions of at least 12 semitones remain and have not been automatically smoothed."
+    "67 pitch corrections remain supported by pitchEvidence but still need full rendered-output A/B review; 34 adjacent transitions of at least 12 semitones remain and have not been automatically smoothed.",
+    "All 490 chart aliases now pass an app-style ZIP/oto parser simulation after UTF-8-first decoding and NFC normalization; all referenced WAV paths resolve. Actual device/browser playback and full rendered-output A/B remain untested."
   ],
   "nextPass": [
-    "Load the supplied pitch-bank ZIPs in the deployed app and confirm that all WAV references resolve in the browser after the UTF-8 filename decoder fix.",
-    "Render the full 232-second chart with the supplied voicebank and compare the rendered output against the source vocal and chorus instrumental.",
-    "Review the 67 evidence-tagged pitch differences and 34 remaining large jumps against the rendered/source audio before marking release-ready."
+    "Load the 14 supplied pitch-bank ZIPs in the deployed app; the app-style parser simulation now resolves all 490 aliases and WAV paths.",
+    "Render the full 232-second chart in the browser and compare the generated WAV against the source vocal and chorus instrumental.",
+    "Review remaining pitch-evidence differences and large jumps against the rendered output before marking release-ready."
   ],
   "secondaryVocalReview": {
     "status": "instrumental-reference-residual-analyzed-not-cleanly-separated",
@@ -1309,7 +1310,7 @@
     "method": "Matched by event id; chart startSec compared with reference instrumental_time_sec; pitch compared as MIDI semitone values; phonemes compared after katakana-to-hiragana normalization."
   },
   "voicebankAliasValidation": {
-    "status": "passed",
+    "status": "passed-in-app-parser-simulation",
     "validatedAt": "2026-12-24",
     "sourceArchives": [
       "原音のzipまとめ用.zip",
@@ -1332,7 +1333,16 @@
     "aliasesMissingFromExpectedPitchBankOtoIni": 0,
     "aliasesReferencingMissingWav": 0,
     "invalidOtoNumericParameterSets": 0,
-    "note": "All unique chart aliases were matched against the corresponding pitch bank oto.ini. Every referenced WAV exists in that same nested ZIP; the first four oto numeric parameters parse as finite numbers."
+    "note": "All unique chart aliases were matched against the corresponding pitch bank oto.ini. Every referenced WAV exists in that same nested ZIP; the first four oto numeric parameters parse as finite numbers.",
+    "unicodeNormalization": "NFC applied to ZIP paths and oto.ini WAV paths",
+    "appParserSimulation": {
+      "chartUniqueAliases": 490,
+      "aliasesMatched": 490,
+      "missingAliases": 0,
+      "missingWavReferences": 0,
+      "method": "Node TextDecoder + exact ZIP UTF-8/Shift-JIS fallback + NFC path normalization + namespaced ZIP paths + parseOto-compatible parsing."
+    },
+    "unicodeNormalizationFixCommit": "69b12efe62fdb1d72f8100620772a1d0de0c3369"
   },
   "zipFilenameEncoding": {
     "status": "decoder-fixed",
@@ -1343,7 +1353,13 @@
     "oldDecoder": "The app treated every unflagged ZIP filename as Shift-JIS.",
     "newDecoder": "For unflagged entries, try strict UTF-8 first and fall back to Shift-JIS only if UTF-8 decoding fails.",
     "codeCommit": "3a0eeae35c88b1dbe6c396c1f2611c3a9d04b187",
-    "note": "All 14 supplied pitch ZIPs contain UTF-8 filenames without the ZIP UTF-8 flag; the previous decoder would misdecode them."
+    "note": "All supplied pitch ZIP entries decode as UTF-8 despite missing the UTF-8 flag. Their WAV filenames use decomposed Unicode while oto.ini filenames use composed Unicode; NFC normalization is now applied before path matching.",
+    "unicodeNormalizationFixCommit": "69b12efe62fdb1d72f8100620772a1d0de0c3369",
+    "nodeDecoderTest": {
+      "entries": 1236,
+      "utf8Decoded": 1236,
+      "mismatches": 0
+    }
   },
   "csvReferenceVerification": {
     "referenceFile": "バイスタンダーサラマンダー_音程解析一覧.csv",
