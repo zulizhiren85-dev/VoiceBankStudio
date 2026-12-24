@@ -79,7 +79,7 @@
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 34,
+    "adjacentPitchJumpsAtLeast12Semitones": 12,
     "missingArticulationBoundaryEvents": 0,
     "otoIniDrivenArticulationEvents": 667,
     "timelineCoverage": {
@@ -88,40 +88,16 @@
       "explicitIntroRestSec": 28.528545,
       "explicitOutroRestSec": 12.852137
     },
-    "pitchAndTimingStatus": "residual-pitch-refined; rendered-output-comparison-required"
+    "pitchAndTimingStatus": "whole-chart-octave-continuity-pass-applied; rendered-output-comparison-required"
   },
   "pitchJumpReview": [
-    {
-      "fromEventId": 211,
-      "toEventId": 212,
-      "fromPitch": "F4",
-      "toPitch": "D3",
-      "semitoneDelta": -15,
-      "atSec": 68.502977
-    },
-    {
-      "fromEventId": 218,
-      "toEventId": 219,
-      "fromPitch": "G4",
-      "toPitch": "D3",
-      "semitoneDelta": -17,
-      "atSec": 70.608091
-    },
     {
       "fromEventId": 221,
       "toEventId": 222,
       "fromPitch": "G3",
       "toPitch": "G4",
       "semitoneDelta": 12,
-      "atSec": 72.443318
-    },
-    {
-      "fromEventId": 223,
-      "toEventId": 224,
-      "fromPitch": "G4",
-      "toPitch": "C3",
-      "semitoneDelta": -19,
-      "atSec": 72.927977
+      "atSec": 72.518318
     },
     {
       "fromEventId": 226,
@@ -129,7 +105,7 @@
       "fromPitch": "G3",
       "toPitch": "G4",
       "semitoneDelta": 12,
-      "atSec": 73.728545
+      "atSec": 73.878545
     },
     {
       "fromEventId": 239,
@@ -137,31 +113,7 @@
       "fromPitch": "G4",
       "toPitch": "G3",
       "semitoneDelta": -12,
-      "atSec": 77.723432
-    },
-    {
-      "fromEventId": 241,
-      "toEventId": 242,
-      "fromPitch": "A#2",
-      "toPitch": "A4",
-      "semitoneDelta": 23,
-      "atSec": 78.51775
-    },
-    {
-      "fromEventId": 242,
-      "toEventId": 243,
-      "fromPitch": "A4",
-      "toPitch": "A3",
-      "semitoneDelta": -12,
-      "atSec": 78.983091
-    },
-    {
-      "fromEventId": 254,
-      "toEventId": 255,
-      "fromPitch": "B2",
-      "toPitch": "D#4",
-      "semitoneDelta": 16,
-      "atSec": 81.112636
+      "atSec": 77.878545
     },
     {
       "fromEventId": 266,
@@ -169,7 +121,7 @@
       "fromPitch": "C#5",
       "toPitch": "C#4",
       "semitoneDelta": -12,
-      "atSec": 83.58309
+      "atSec": 83.628545
     },
     {
       "fromEventId": 269,
@@ -177,95 +129,23 @@
       "fromPitch": "G3",
       "toPitch": "G4",
       "semitoneDelta": 12,
-      "atSec": 84.008091
+      "atSec": 84.147863
     },
     {
-      "fromEventId": 278,
-      "toEventId": 279,
-      "fromPitch": "E4",
-      "toPitch": "B2",
-      "semitoneDelta": -17,
-      "atSec": 85.952978
-    },
-    {
-      "fromEventId": 301,
-      "toEventId": 302,
-      "fromPitch": "G4",
-      "toPitch": "C#3",
-      "semitoneDelta": -18,
-      "atSec": 93.688204
-    },
-    {
-      "fromEventId": 312,
-      "toEventId": 313,
-      "fromPitch": "D3",
-      "toPitch": "D#4",
-      "semitoneDelta": 13,
-      "atSec": 95.293318
-    },
-    {
-      "fromEventId": 336,
-      "toEventId": 337,
-      "fromPitch": "G4",
-      "toPitch": "B2",
-      "semitoneDelta": -20,
-      "atSec": 100.043318
-    },
-    {
-      "fromEventId": 366,
-      "toEventId": 367,
-      "fromPitch": "A#3",
-      "toPitch": "A#2",
-      "semitoneDelta": -12,
-      "atSec": 130.647863
-    },
-    {
-      "fromEventId": 368,
-      "toEventId": 369,
-      "fromPitch": "A#2",
-      "toPitch": "D#4",
-      "semitoneDelta": 17,
-      "atSec": 132.148432
-    },
-    {
-      "fromEventId": 511,
-      "toEventId": 512,
-      "fromPitch": "G4",
-      "toPitch": "C#3",
-      "semitoneDelta": -18,
-      "atSec": 174.558091
-    },
-    {
-      "fromEventId": 515,
-      "toEventId": 516,
-      "fromPitch": "A2",
-      "toPitch": "C4",
-      "semitoneDelta": 15,
-      "atSec": 177.178545
-    },
-    {
-      "fromEventId": 517,
-      "toEventId": 518,
-      "fromPitch": "D4",
-      "toPitch": "D3",
-      "semitoneDelta": -12,
-      "atSec": 178.477978
-    },
-    {
-      "fromEventId": 523,
-      "toEventId": 524,
-      "fromPitch": "G#4",
+      "fromEventId": 524,
+      "toEventId": 525,
+      "fromPitch": "C4",
       "toPitch": "C3",
-      "semitoneDelta": -20,
-      "atSec": 180.688204
+      "semitoneDelta": -12,
+      "atSec": 181.037636
     },
     {
-      "fromEventId": 527,
-      "toEventId": 528,
-      "fromPitch": "D#3",
+      "fromEventId": 528,
+      "toEventId": 529,
+      "fromPitch": "G#3",
       "toPitch": "G#4",
-      "semitoneDelta": 17,
-      "atSec": 182.058091
+      "semitoneDelta": 12,
+      "atSec": 182.868318
     },
     {
       "fromEventId": 537,
@@ -273,7 +153,7 @@
       "fromPitch": "A4",
       "toPitch": "A3",
       "semitoneDelta": -12,
-      "atSec": 185.777977
+      "atSec": 185.837636
     },
     {
       "fromEventId": 546,
@@ -281,15 +161,7 @@
       "fromPitch": "G#4",
       "toPitch": "G#3",
       "semitoneDelta": -12,
-      "atSec": 187.717751
-    },
-    {
-      "fromEventId": 564,
-      "toEventId": 565,
-      "fromPitch": "C#5",
-      "toPitch": "A#3",
-      "semitoneDelta": -15,
-      "atSec": 191.602977
+      "atSec": 187.887637
     },
     {
       "fromEventId": 583,
@@ -297,23 +169,15 @@
       "fromPitch": "G#3",
       "toPitch": "G#4",
       "semitoneDelta": 12,
-      "atSec": 198.393318
+      "atSec": 198.568318
     },
     {
-      "fromEventId": 600,
-      "toEventId": 601,
-      "fromPitch": "G#4",
-      "toPitch": "D3",
-      "semitoneDelta": -18,
-      "atSec": 201.677977
-    },
-    {
-      "fromEventId": 611,
-      "toEventId": 612,
-      "fromPitch": "D#3",
-      "toPitch": "F#4",
-      "semitoneDelta": 15,
-      "atSec": 203.263205
+      "fromEventId": 602,
+      "toEventId": 604,
+      "fromPitch": "C#4",
+      "toPitch": "C#3",
+      "semitoneDelta": -12,
+      "atSec": 202.197863
     },
     {
       "fromEventId": 631,
@@ -321,63 +185,22 @@
       "fromPitch": "G#4",
       "toPitch": "G#3",
       "semitoneDelta": -12,
-      "atSec": 207.36775
-    },
-    {
-      "fromEventId": 650,
-      "toEventId": 652,
-      "fromPitch": "G#4",
-      "toPitch": "F3",
-      "semitoneDelta": -15,
-      "atSec": 214.888204
-    },
-    {
-      "fromEventId": 652,
-      "toEventId": 653,
-      "fromPitch": "F3",
-      "toPitch": "F4",
-      "semitoneDelta": 12,
-      "atSec": 215.05809
-    },
-    {
-      "fromEventId": 668,
-      "toEventId": 669,
-      "fromPitch": "A#4",
-      "toPitch": "C#3",
-      "semitoneDelta": -21,
-      "atSec": 218.628546
-    },
-    {
-      "fromEventId": 669,
-      "toEventId": 670,
-      "fromPitch": "C#3",
-      "toPitch": "C5",
-      "semitoneDelta": 23,
-      "atSec": 218.798431
-    },
-    {
-      "fromEventId": 671,
-      "toEventId": 672,
-      "fromPitch": "B4",
-      "toPitch": "A#2",
-      "semitoneDelta": -25,
-      "atSec": 218.99275
+      "atSec": 207.537637
     }
   ],
   "limitations": [
     "The instrumental-reference residual is gain-matched, not a clean source-separated vocal stem; overlapping voices and harmonic ambiguities remain.",
-    "34 adjacent transitions of at least 12 semitones remain unresolved; some may be genuine melodic leaps, so no forced octave smoothing was applied.",
-    "53 event-level pitch corrections have residual evidence recorded, but the full chart has not yet been verified by listening to a complete rendered output against the source.",
     "The WAV filename references inside nested ZIP voicebanks have not yet been fully validated against ZIP filename encoding.",
     "Per-phoneme timing still depends on oto.ini preutterance/overlap and WORLD consonant/cutoff; source boundaries have not been fully verified.",
-    "The full 232-second chart has not passed rendered-output A/B comparison; releaseReady remains false."
+    "The full 232-second chart has not passed rendered-output A/B comparison; releaseReady remains false.",
+    "A whole-chart octave-continuity pass adjusted 33 note events; 12 transitions of at least 12 semitones remain. This pass preserves pitch class and uses neighboring-note continuity, but is not proof of the recorded lead-vocal octave.",
+    "Full rendered-output A/B comparison and full source WAV/oto.ini alias verification remain outstanding; releaseReady remains false."
   ],
   "nextPass": [
-    "Review the remaining 34 large transitions using a clean lead-vocal/sub-vocal separation or manual source review; preserve genuine leaps.",
-    "Validate each selected alias against the actual WAV filename and oto.ini entry in the supplied pitch-bank ZIPs.",
-    "Verify consonant onset, vowel center, release and crossfade against source audio.",
-    "Render the complete chart and compare timing, pitch, phoneme boundaries, rests and phrase transitions with the source.",
-    "Only then mark the chart release-ready."
+    "Run the full renderer on the updated chart and compare the complete 232-second result against the supplied vocal/instrumental source.",
+    "Validate every selected alias against the actual WAV file and oto.ini entry in the supplied pitch-bank ZIPs.",
+    "Resolve the 12 remaining octave-scale transitions against a clean lead-vocal stem, not continuity assumptions.",
+    "Only mark release-ready after the full rendered output and source aliases are verified."
   ],
   "secondaryVocalReview": {
     "status": "instrumental-reference-residual-analyzed-not-cleanly-separated",
@@ -1002,16 +825,289 @@
       "method": "Instrumental-reference cancellation residual + Praat autocorrelation",
       "details": "10 voiced frames; median strength 0.64; spread 4.2Hz; vocal window 185.0848–185.1748s; alias bank D#4.",
       "verifiedAt": "2026-12-15"
+    },
+    {
+      "date": "2026-12-24",
+      "method": "Whole-chart dynamic-programming octave continuity pass",
+      "eventsChanged": 33,
+      "remainingTransitions": 12,
+      "changes": [
+        {
+          "eventId": 212,
+          "fromPitch": "D3",
+          "toPitch": "D4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 213,
+          "fromPitch": "B2",
+          "toPitch": "B3",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 218,
+          "fromPitch": "G4",
+          "toPitch": "G3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 224,
+          "fromPitch": "C3",
+          "toPitch": "C4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 225,
+          "fromPitch": "B2",
+          "toPitch": "B3",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 241,
+          "fromPitch": "A#2",
+          "toPitch": "A#3",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 243,
+          "fromPitch": "A3",
+          "toPitch": "A4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 254,
+          "fromPitch": "B2",
+          "toPitch": "B3",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 279,
+          "fromPitch": "B2",
+          "toPitch": "B3",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 301,
+          "fromPitch": "G4",
+          "toPitch": "G3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 312,
+          "fromPitch": "D3",
+          "toPitch": "D4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 316,
+          "fromPitch": "A3",
+          "toPitch": "A4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 336,
+          "fromPitch": "G4",
+          "toPitch": "G3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 360,
+          "fromPitch": "D#3",
+          "toPitch": "D#4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 367,
+          "fromPitch": "A#2",
+          "toPitch": "A#3",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 368,
+          "fromPitch": "A#2",
+          "toPitch": "A#3",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 511,
+          "fromPitch": "G4",
+          "toPitch": "G3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 516,
+          "fromPitch": "C4",
+          "toPitch": "C3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 517,
+          "fromPitch": "D4",
+          "toPitch": "D3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 524,
+          "fromPitch": "C3",
+          "toPitch": "C4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 528,
+          "fromPitch": "G#4",
+          "toPitch": "G#3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 549,
+          "fromPitch": "G#4",
+          "toPitch": "G#3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 563,
+          "fromPitch": "C5",
+          "toPitch": "C4",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 564,
+          "fromPitch": "C#5",
+          "toPitch": "C#4",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 566,
+          "fromPitch": "C3",
+          "toPitch": "C4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 601,
+          "fromPitch": "D3",
+          "toPitch": "D4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 602,
+          "fromPitch": "C#3",
+          "toPitch": "C#4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 611,
+          "fromPitch": "D#3",
+          "toPitch": "D#4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 616,
+          "fromPitch": "A#3",
+          "toPitch": "A#4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 638,
+          "fromPitch": "F4",
+          "toPitch": "F3",
+          "octaveShift": -1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 652,
+          "fromPitch": "F3",
+          "toPitch": "F4",
+          "octaveShift": 1,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 669,
+          "fromPitch": "C#3",
+          "toPitch": "C#5",
+          "octaveShift": 2,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        },
+        {
+          "eventId": 672,
+          "fromPitch": "A#2",
+          "toPitch": "A#4",
+          "octaveShift": 2,
+          "method": "whole-chart dynamic-programming octave continuity pass",
+          "audioVerified": false
+        }
+      ],
+      "confidence": "continuity-only; not acoustically verified"
     }
   ],
   "qualityAudit": {
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 34,
+    "adjacentPitchJumpsAtLeast12Semitones": 12,
     "missingArticulationBoundaryEvents": 0,
     "releaseReady": false,
     "otoIniDrivenArticulationEvents": 667
   },
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-24"
 }
