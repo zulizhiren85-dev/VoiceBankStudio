@@ -29,7 +29,7 @@
     "verifiedAgainstAudio": false,
     "aliasCoverage": "all non-rest events assigned explicit aliases using supplied oto.ini pitch banks",
     "sourcePitchSelection": "nearest available recording pitch to target pitch with no global transposition; any transposition must be explicit per user setting",
-    "notes": "Full-track draft for バイスタンダーサラマンダー. Timeline reference is the 232.000s chorus instrumental. Sample-waveform cross-correlation between the full-mix vocal MP3 and chorus instrumental gives a stable +0.6237s instrumental delay across seven representative sections; this offset is used only when mapping vocal-analysis windows and is not added to chart event times. The chart contains 674 events (667 notes, 7 rests) and every note has an explicit oto.ini alias. A gain-matched instrumental-reference residual was analyzed with Praat autocorrelation and harmonic-profile checks; 53 event pitches were corrected (34 high-confidence, 19 medium-confidence), with evidence and selected pitch-bank aliases recorded per event. 34 adjacent note transitions of at least 12 semitones remain unresolved; some may be genuine melodic leaps, so no automatic octave smoothing was applied. The residual is not a clean source-separated vocal stem. Full rendered-output A/B comparison, exact WAV filename/alias validation, and source-level phoneme-boundary verification are still outstanding. This chart is not release-ready. Whole-chart octave-continuity correction pass on 2026-12-24: dynamic programming selected octave placements across all 667 note events while preserving pitch class and strongly anchoring events with existing pitchEvidence. 33 octave placements changed; residual >=12-semitone transitions: 12. This is a continuity-based octave correction, not an acoustic lead-vocal verification. Rendered A/B and source alias validation remain required; releaseReady remains false. Reference comparison against the existing full-song pitch CSV found 100/667 pitch disagreements: 67 events have separate pitchEvidence and 33 were changed only by the unverified octave-continuity pass. On 2026-12-24, those 33 unsupported octave changes were reverted to the reference CSV pitch values; this does not verify the audio and the remaining evidence-based disagreements still require review.",
+    "notes": "Full-track draft for バイスタンダーサラマンダー. Timeline reference is the 232.000s chorus instrumental. Sample-waveform cross-correlation between the full-mix vocal MP3 and chorus instrumental gives a stable +0.6237s instrumental delay across seven representative sections; this offset is used only when mapping vocal-analysis windows and is not added to chart event times. The chart contains 674 events (667 notes, 7 rests) and every note has an explicit oto.ini alias. A gain-matched instrumental-reference residual was analyzed with Praat autocorrelation and harmonic-profile checks; 53 event pitches were corrected (34 high-confidence, 19 medium-confidence), with evidence and selected pitch-bank aliases recorded per event. 34 adjacent note transitions of at least 12 semitones remain unresolved; some may be genuine melodic leaps, so no automatic octave smoothing was applied. The residual is not a clean source-separated vocal stem. Full rendered-output A/B comparison, exact WAV filename/alias validation, and source-level phoneme-boundary verification are still outstanding. This chart is not release-ready. Whole-chart octave-continuity correction pass on 2026-12-24: dynamic programming selected octave placements across all 667 note events while preserving pitch class and strongly anchoring events with existing pitchEvidence. 33 octave placements changed; residual >=12-semitone transitions: 12. This is a continuity-based octave correction, not an acoustic lead-vocal verification. Rendered A/B and source alias validation remain required; releaseReady remains false. Reference comparison against the existing full-song pitch CSV found 100/667 pitch disagreements: 67 events have separate pitchEvidence and 33 were changed only by the unverified octave-continuity pass. On 2026-12-24, those 33 unsupported octave changes were reverted to the reference CSV pitch values; this does not verify the audio and the remaining evidence-based disagreements still require review. Alias verification completed on 2026-12-24: all 490 unique aliases across 667 note events exist in the expected pitch-bank oto.ini, and every referenced WAV exists with valid oto numeric parameters. The ZIP filename decoder was fixed to try strict UTF-8 for unflagged entries before Shift-JIS fallback. This resolves the supplied ZIP filename encoding mismatch but does not substitute for full rendered-output A/B verification.",
     "auditUpdated": "2026-12-11",
     "audioFacts": {
       "vocalDurationSec": 231.340408,
@@ -46,7 +46,34 @@
       "releaseReady": false,
       "otoIniDrivenArticulationEvents": 667
     },
-    "lastTargetedPitchCorrection": "2026-12-15 full-track instrumental-reference residual pitch pass"
+    "lastTargetedPitchCorrection": "2026-12-15 full-track instrumental-reference residual pitch pass",
+    "aliasValidation": {
+      "status": "passed",
+      "noteEvents": 667,
+      "uniqueAliases": 490,
+      "aliasesFoundInExpectedPitchBankOtoIni": 490,
+      "aliasesWithExistingWav": 490,
+      "missingAliases": 0,
+      "missingWavFiles": 0,
+      "otoNumericParametersValid": true,
+      "verifiedAgainst": [
+        "原音のzipまとめ用.zip",
+        "原音のzipまとめ用 2.zip",
+        "otoiniまとめ.zip"
+      ]
+    },
+    "zipFilenameDecoderFixCommit": "3a0eeae35c88b1dbe6c396c1f2611c3a9d04b187",
+    "pitchReferenceComparison": {
+      "referenceRows": 672,
+      "matchedNotes": 667,
+      "exactPitchMatches": 567,
+      "pitchDisagreements": 100,
+      "remainingEvidenceTaggedDisagreements": 67,
+      "unsupportedOctaveEditsReverted": 33,
+      "timingMedianResidualSec": 0.624091,
+      "durationAbsoluteErrorMedianSec": 0.000227,
+      "phonemeMatches": 651
+    }
   },
   "events": [
     {
