@@ -79,7 +79,7 @@
     "eventCount": 674,
     "noteCount": 667,
     "restCount": 7,
-    "adjacentPitchJumpsAtLeast12Semitones": 12,
+    "adjacentPitchJumpsAtLeast12Semitones": 34,
     "missingArticulationBoundaryEvents": 0,
     "otoIniDrivenArticulationEvents": 667,
     "timelineCoverage": {
@@ -88,9 +88,25 @@
       "explicitIntroRestSec": 28.528545,
       "explicitOutroRestSec": 12.852137
     },
-    "pitchAndTimingStatus": "whole-chart-octave-continuity-pass-applied; rendered-output-comparison-required"
+    "pitchAndTimingStatus": "33 unsupported octave-continuity edits reverted against the full-song pitch reference CSV; 100 total pitch disagreements remain for evidence review; rendered-output-comparison-required"
   },
   "pitchJumpReview": [
+    {
+      "fromEventId": 211,
+      "toEventId": 212,
+      "fromPitch": "F4",
+      "toPitch": "D3",
+      "semitoneDelta": -15,
+      "atSec": 68.537636
+    },
+    {
+      "fromEventId": 218,
+      "toEventId": 219,
+      "fromPitch": "G4",
+      "toPitch": "D3",
+      "semitoneDelta": -17,
+      "atSec": 70.818318
+    },
     {
       "fromEventId": 221,
       "toEventId": 222,
@@ -98,6 +114,14 @@
       "toPitch": "G4",
       "semitoneDelta": 12,
       "atSec": 72.518318
+    },
+    {
+      "fromEventId": 223,
+      "toEventId": 224,
+      "fromPitch": "G4",
+      "toPitch": "C3",
+      "semitoneDelta": -19,
+      "atSec": 73.037636
     },
     {
       "fromEventId": 226,
@@ -116,6 +140,30 @@
       "atSec": 77.878545
     },
     {
+      "fromEventId": 241,
+      "toEventId": 242,
+      "fromPitch": "A#2",
+      "toPitch": "A4",
+      "semitoneDelta": 23,
+      "atSec": 78.897863
+    },
+    {
+      "fromEventId": 242,
+      "toEventId": 243,
+      "fromPitch": "A4",
+      "toPitch": "A3",
+      "semitoneDelta": -12,
+      "atSec": 79.068318
+    },
+    {
+      "fromEventId": 254,
+      "toEventId": 255,
+      "fromPitch": "B2",
+      "toPitch": "D#4",
+      "semitoneDelta": 16,
+      "atSec": 81.187636
+    },
+    {
       "fromEventId": 266,
       "toEventId": 267,
       "fromPitch": "C#5",
@@ -132,20 +180,92 @@
       "atSec": 84.147863
     },
     {
-      "fromEventId": 524,
-      "toEventId": 525,
-      "fromPitch": "C4",
-      "toPitch": "C3",
-      "semitoneDelta": -12,
-      "atSec": 181.037636
+      "fromEventId": 278,
+      "toEventId": 279,
+      "fromPitch": "E4",
+      "toPitch": "B2",
+      "semitoneDelta": -17,
+      "atSec": 86.037637
     },
     {
-      "fromEventId": 528,
-      "toEventId": 529,
-      "fromPitch": "G#3",
+      "fromEventId": 301,
+      "toEventId": 302,
+      "fromPitch": "G4",
+      "toPitch": "C#3",
+      "semitoneDelta": -18,
+      "atSec": 93.847864
+    },
+    {
+      "fromEventId": 312,
+      "toEventId": 313,
+      "fromPitch": "D3",
+      "toPitch": "D#4",
+      "semitoneDelta": 13,
+      "atSec": 95.378546
+    },
+    {
+      "fromEventId": 336,
+      "toEventId": 337,
+      "fromPitch": "G4",
+      "toPitch": "B2",
+      "semitoneDelta": -20,
+      "atSec": 100.208091
+    },
+    {
+      "fromEventId": 366,
+      "toEventId": 367,
+      "fromPitch": "A#3",
+      "toPitch": "A#2",
+      "semitoneDelta": -12,
+      "atSec": 131.437636
+    },
+    {
+      "fromEventId": 368,
+      "toEventId": 369,
+      "fromPitch": "A#2",
+      "toPitch": "D#4",
+      "semitoneDelta": 17,
+      "atSec": 132.368318
+    },
+    {
+      "fromEventId": 511,
+      "toEventId": 512,
+      "fromPitch": "G4",
+      "toPitch": "C#3",
+      "semitoneDelta": -18,
+      "atSec": 174.987637
+    },
+    {
+      "fromEventId": 515,
+      "toEventId": 516,
+      "fromPitch": "A2",
+      "toPitch": "C4",
+      "semitoneDelta": 15,
+      "atSec": 178.028546
+    },
+    {
+      "fromEventId": 517,
+      "toEventId": 518,
+      "fromPitch": "D4",
+      "toPitch": "D3",
+      "semitoneDelta": -12,
+      "atSec": 178.818318
+    },
+    {
+      "fromEventId": 523,
+      "toEventId": 524,
+      "fromPitch": "G#4",
+      "toPitch": "C3",
+      "semitoneDelta": -20,
+      "atSec": 180.828545
+    },
+    {
+      "fromEventId": 527,
+      "toEventId": 528,
+      "fromPitch": "D#3",
       "toPitch": "G#4",
-      "semitoneDelta": 12,
-      "atSec": 182.868318
+      "semitoneDelta": 17,
+      "atSec": 182.368318
     },
     {
       "fromEventId": 537,
@@ -164,6 +284,14 @@
       "atSec": 187.887637
     },
     {
+      "fromEventId": 564,
+      "toEventId": 565,
+      "fromPitch": "C#5",
+      "toPitch": "A#3",
+      "semitoneDelta": -15,
+      "atSec": 191.687636
+    },
+    {
       "fromEventId": 583,
       "toEventId": 584,
       "fromPitch": "G#3",
@@ -172,12 +300,20 @@
       "atSec": 198.568318
     },
     {
-      "fromEventId": 602,
-      "toEventId": 604,
-      "fromPitch": "C#4",
-      "toPitch": "C#3",
-      "semitoneDelta": -12,
-      "atSec": 202.197863
+      "fromEventId": 600,
+      "toEventId": 601,
+      "fromPitch": "G#4",
+      "toPitch": "D3",
+      "semitoneDelta": -18,
+      "atSec": 201.847864
+    },
+    {
+      "fromEventId": 611,
+      "toEventId": 612,
+      "fromPitch": "D#3",
+      "toPitch": "F#4",
+      "semitoneDelta": 15,
+      "atSec": 203.328545
     },
     {
       "fromEventId": 631,
@@ -186,6 +322,46 @@
       "toPitch": "G#3",
       "semitoneDelta": -12,
       "atSec": 207.537637
+    },
+    {
+      "fromEventId": 650,
+      "toEventId": 652,
+      "fromPitch": "G#4",
+      "toPitch": "F3",
+      "semitoneDelta": -15,
+      "atSec": 214.978545
+    },
+    {
+      "fromEventId": 652,
+      "toEventId": 653,
+      "fromPitch": "F3",
+      "toPitch": "F4",
+      "semitoneDelta": 12,
+      "atSec": 215.137636
+    },
+    {
+      "fromEventId": 668,
+      "toEventId": 669,
+      "fromPitch": "A#4",
+      "toPitch": "C#3",
+      "semitoneDelta": -21,
+      "atSec": 218.728545
+    },
+    {
+      "fromEventId": 669,
+      "toEventId": 670,
+      "fromPitch": "C#3",
+      "toPitch": "C5",
+      "semitoneDelta": 23,
+      "atSec": 218.868318
+    },
+    {
+      "fromEventId": 671,
+      "toEventId": 672,
+      "fromPitch": "B4",
+      "toPitch": "A#2",
+      "semitoneDelta": -25,
+      "atSec": 219.037636
     }
   ],
   "limitations": [
@@ -193,14 +369,15 @@
     "The WAV filename references inside nested ZIP voicebanks have not yet been fully validated against ZIP filename encoding.",
     "Per-phoneme timing still depends on oto.ini preutterance/overlap and WORLD consonant/cutoff; source boundaries have not been fully verified.",
     "The full 232-second chart has not passed rendered-output A/B comparison; releaseReady remains false.",
-    "A whole-chart octave-continuity pass adjusted 33 note events; 12 transitions of at least 12 semitones remain. This pass preserves pitch class and uses neighboring-note continuity, but is not proof of the recorded lead-vocal octave.",
-    "Full rendered-output A/B comparison and full source WAV/oto.ini alias verification remain outstanding; releaseReady remains false."
+    "Full rendered-output A/B comparison and full source WAV/oto.ini alias verification remain outstanding; releaseReady remains false.",
+    "The existing full-song pitch-reference CSV disagrees with 100 of 667 chart note pitches: 67 have independent pitchEvidence and 33 had only octave-continuity changes. The 33 unsupported octave edits were reverted; all remaining disagreements still need source-audio review.",
+    "The complete rendered output has not been A/B compared with the source audio; releaseReady remains false."
   ],
   "nextPass": [
+    "Review the 67 chart pitch changes that have pitchEvidence against the full-song reference CSV and source audio; do not smooth octaves by continuity alone.",
     "Run the full renderer on the updated chart and compare the complete 232-second result against the supplied vocal/instrumental source.",
     "Validate every selected alias against the actual WAV file and oto.ini entry in the supplied pitch-bank ZIPs.",
-    "Resolve the 12 remaining octave-scale transitions against a clean lead-vocal stem, not continuity assumptions.",
-    "Only mark release-ready after the full rendered output and source aliases are verified."
+    "Only mark release-ready after full rendered-output A/B comparison and source alias verification."
   ],
   "secondaryVocalReview": {
     "status": "instrumental-reference-residual-analyzed-not-cleanly-separated",
