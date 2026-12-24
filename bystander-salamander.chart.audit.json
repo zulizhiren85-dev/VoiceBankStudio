@@ -374,12 +374,11 @@
     "Reference CSV timing and durations closely match the chart, but 100 pitch values still differ; the remaining 67 are tagged with pitchEvidence and require acoustic adjudication against the original vocal recording.",
     "The 490 unique chart aliases now pass exact expected-pitch-bank oto.ini and WAV-file existence validation. The app ZIP filename decoder was fixed because all 14 supplied nested ZIPs use UTF-8 filenames without the UTF-8 flag.",
     "67 pitch corrections remain supported by pitchEvidence but still need full rendered-output A/B review; 34 adjacent transitions of at least 12 semitones remain and have not been automatically smoothed.",
-    "All 490 chart aliases now pass an app-style ZIP/oto parser simulation after UTF-8-first decoding and NFC normalization; all referenced WAV paths resolve. Actual device/browser playback and full rendered-output A/B remain untested."
+    "App-style parser simulation including the standalone oto.ini-only archive resolves all 490 chart aliases, excludes 11,097 rows without WAV files, and has zero missing WAV references. Full browser render/A-B remains untested."
   ],
   "nextPass": [
-    "Load the 14 supplied pitch-bank ZIPs in the deployed app; the app-style parser simulation now resolves all 490 aliases and WAV paths.",
-    "Render the full 232-second chart in the browser and compare the generated WAV against the source vocal and chorus instrumental.",
-    "Review remaining pitch-evidence differences and large jumps against the rendered output before marking release-ready."
+    "Run the full 232-second chart in the browser and compare the generated WAV against the supplied source vocal and chorus instrumental.",
+    "Review the 67 remaining evidence-tagged pitch differences and 34 large adjacent pitch jumps against the rendered output before marking release-ready."
   ],
   "secondaryVocalReview": {
     "status": "instrumental-reference-residual-analyzed-not-cleanly-separated",
@@ -1333,14 +1332,21 @@
     "aliasesMissingFromExpectedPitchBankOtoIni": 0,
     "aliasesReferencingMissingWav": 0,
     "invalidOtoNumericParameterSets": 0,
-    "note": "All unique chart aliases were matched against the corresponding pitch bank oto.ini. Every referenced WAV exists in that same nested ZIP; the first four oto numeric parameters parse as finite numbers.",
+    "note": "The separate oto.ini-only archive contributes 11,097 rows without WAV files; the app now excludes those rows from the singer alias index. The 14 WAV-containing pitch ZIPs provide 11,088 usable oto rows and resolve all 490 chart aliases.",
     "unicodeNormalization": "NFC applied to ZIP paths and oto.ini WAV paths",
     "appParserSimulation": {
+      "archivesSimulated": 15,
+      "nestedPitchBanks": 14,
+      "standaloneOtoIniOnlyArchiveIncluded": 1,
+      "totalOtoRowsParsed": 22185,
+      "rowsWithExistingWav": 11088,
+      "missingWavRowsExcludedFromIndex": 11097,
       "chartUniqueAliases": 490,
       "aliasesMatched": 490,
       "missingAliases": 0,
       "missingWavReferences": 0,
-      "method": "Node TextDecoder + exact ZIP UTF-8/Shift-JIS fallback + NFC path normalization + namespaced ZIP paths + parseOto-compatible parsing."
+      "duplicateIndexedAliases": 0,
+      "method": "Node simulation of the app's ZIP filename decoder, NFC path normalization, ZIP namespacing, oto.ini parser, WAV existence filter, and alias index."
     },
     "unicodeNormalizationFixCommit": "69b12efe62fdb1d72f8100620772a1d0de0c3369"
   },
