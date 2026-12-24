@@ -1337,9 +1337,9 @@
   "zipFilenameEncoding": {
     "status": "decoder-fixed",
     "nestedPitchZipCount": 14,
-    "entriesTested": 1206,
-    "utf8DecodableEntries": 1206,
-    "entriesWithoutUtf8Flag": 1206,
+    "entriesTested": 1236,
+    "utf8DecodableEntries": 1236,
+    "entriesWithoutUtf8Flag": 1236,
     "oldDecoder": "The app treated every unflagged ZIP filename as Shift-JIS.",
     "newDecoder": "For unflagged entries, try strict UTF-8 first and fall back to Shift-JIS only if UTF-8 decoding fails.",
     "codeCommit": "3a0eeae35c88b1dbe6c396c1f2611c3a9d04b187",
