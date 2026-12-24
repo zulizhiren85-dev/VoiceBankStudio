@@ -1,0 +1,33 @@
+name: OpenUtau Browser Phonemizer Tests
+
+on:
+  push:
+    branches:
+      - feature/openutau-safari-rebuild
+    paths:
+      - "openutau-browser/**"
+      - "tests/openutau-browser/**"
+      - ".github/workflows/openutau-browser-phonemizer.yml"
+  pull_request:
+    branches:
+      - feature/openutau-safari-rebuild
+    paths:
+      - "openutau-browser/**"
+      - "tests/openutau-browser/**"
+      - ".github/workflows/openutau-browser-phonemizer.yml"
+  workflow_dispatch:
+
+jobs:
+  japanese-vcv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run browser phonemizer unit tests
+        run: node --test tests/openutau-browser/*.test.cjs

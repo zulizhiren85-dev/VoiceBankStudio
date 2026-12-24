@@ -5,11 +5,17 @@ on:
     paths:
       - "index.html"
       - "voicebank.js"
+      - "voicebank-create.js"
+      - "openutau-browser/**"
+      - "tests/openutau-browser/**"
+      - "ipad-test.html"
+      - "assets/worldline/**"
       - ".github/workflows/web-checks.yml"
   pull_request:
     paths:
       - "index.html"
       - "voicebank.js"
+      - "voicebank-create.js"
       - ".github/workflows/web-checks.yml"
 
 jobs:
@@ -21,7 +27,21 @@ jobs:
         with:
           node-version: "22"
       - name: Check JavaScript syntax
-        run: node --check voicebank.js
+        run: |
+          node --check voicebank.js
+          node --check voicebank-create.js
+          node --check openutau-browser/worldline-dsp.js
+          node --check openutau-browser/japanese-vcv.js
+          node --check openutau-browser/japanese-cvvc.js
+          node --check openutau-browser/worldline-worker.js
+          node --check openutau-browser/worldline-worker-client.js
+          node --check openutau-browser/worldline-resampler.js
+          node --check openutau-browser/phrase-timeline.js
+      - name: Test browser-side OpenUtau audio engine
+        run: node --test tests/openutau-browser/*.test.cjs
+      - name: Verify Worldline WASM binary signature
+        run: |
+          node -e "const fs=require('node:fs');const b=fs.readFileSync('assets/worldline/worldline_wasm_api_binary.wasm');if(b.length<8||!b.subarray(0,4).equals(Buffer.from([0,97,115,109])))throw new Error('Invalid WASM binary');console.log('Worldline WASM magic and size verified:',b.length,'bytes')"
       - name: Check inline app JavaScript
         run: |
           python - <<'PY'
@@ -32,15 +52,33 @@ jobs:
           Path("/tmp/voicebankstudio-inline.js").write_text(html[start:end], encoding="utf-8")
           PY
           node --check /tmp/voicebankstudio-inline.js
+      - name: Test automatic VCV and CVVC detection
+        run: |
+          node <<'JS'
+          const fs = require("node:fs");
+          const vm = require("node:vm");
+          const assert = require("node:assert/strict");
+          const html = fs.readFileSync("index.html", "utf8");
+          const start = html.indexOf("function detectLocalPhonemizer");
+          const end = html.indexOf("\n}", start) + 2;
+          if (start < 0 || end < 2) throw new Error("detectLocalPhonemizer was not found");
+          const detect = vm.runInNewContext(html.slice(start, end) + "; detectLocalPhonemizer");
+          assert.equal(detect(["あ", "a か"]).mode, "ja-vcv");
+          assert.equal(detect(["あ", "a k"]).mode, "ja-cvvc");
+          assert.equal(detect(["あ", "か"]).mode, "ja-vcv");
+          console.log("Automatic VCV/CVVC detection tests passed.");
+          JS
       - name: Check required beta UI hooks
         run: |
           python - <<'PY'
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
           js = Path("voicebank.js").read_text(encoding="utf-8")
-          required_html = ["id=\"voicebankBeta\"", "id=\"vbZip\"", "id=\"vbFolder\"", "src=\"voicebank.js?v=vcb-20261122-05\"", "id=\"voicePlay\"", "id=\"analysisToSong\"", "端末内で簡易解析（通信なし）", "Peak：", "pitchFrames", "count=Math.min(240", "multiple", "id=\"serverAnalyzeBatch\"", "function refreshBatchPicker", "uploadAudioFile(f,false,resolve)"]
-          required_js = ["oto.ini", "preutterance", "overlap", "DecompressionStream", "webkitRelativePath", "playNotes", "VoiceBankStudioVoicebank", "function aliasKey", "function chooseRow", "// Beta playback is monophonic", "const endAt=next?Math.min(nominalEnd,nextStart):nominalEnd;", "\"* \"+target", "\"- \"+target", "\"ん\""]
-          missing = [item for item in required_html if item not in html] + [item for item in required_js if item not in js]
+          creator_js = Path("voicebank-create.js").read_text(encoding="utf-8")
+          required_html = ["id=\"voicebankBeta\"", "id=\"vbZip\"", "id=\"vbFolder\"", "src=\"voicebank.js?v=20261206-parallelanalysis2\"", "assets/worldline/worldline_wasm_api_binary.js", "openutau-browser/worldline-dsp.js?v=20261130-01", "openutau-browser/worldline-worker-client.js?v=20261202-fast3", "openutau-browser/worldline-resampler.js?v=20261203-neutralcurve1", "openutau-browser/phrase-timeline.js?v=20261130-03", "id=\"voicePlay\"", "id=\"downloadRender\"", "api.playNotes(songNotes", "encodePcm16Wav", "id=\"phonemizer\"", "OPENUTAU_ENGINE_API", "notesJson", "id=\"voicebankCreate\"", "id=\"vbCreateRecord\"", "id=\"vbCreateStop\"", "id=\"vbCreateImport\"", "id=\"vbCreateAdd\"", "id=\"vbCreateDownloadOto\"", "src=\"voicebank-create.js?v=20261123-01\"", "multiple", ]
+          required_js = ["oto.ini", "preutterance", "overlap", "DecompressionStream", "webkitRelativePath", "playNotes", "getArchiveFile", "VoiceBankStudioVoicebank", "function aliasKey", "function chooseRow", "function spokenLyricForNote", "function audioBufferToMono44100", "resampleWorldline", "VBSOpenUtauPhraseTimeline", "engine:\"独自処理\"", "\"* \"+target", "\"- \"+target", "\"ん\""]
+          required_creator_js = ["function encodeMonoWav", "function makeOtoIni"]
+          missing = [item for item in required_html if item not in html] + [item for item in required_js if item not in js] + [item for item in required_creator_js if item not in creator_js]
           if missing:
               raise SystemExit("Missing beta integration items: " + ", ".join(missing))
           print("VCV alias, pitch, syntax, and integration checks passed.")
