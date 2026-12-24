@@ -371,7 +371,8 @@
     "The full 232-second chart has not passed rendered-output A/B comparison; releaseReady remains false.",
     "Full rendered-output A/B comparison and full source WAV/oto.ini alias verification remain outstanding; releaseReady remains false.",
     "The existing full-song pitch-reference CSV disagrees with 100 of 667 chart note pitches: 67 have independent pitchEvidence and 33 had only octave-continuity changes. The 33 unsupported octave edits were reverted; all remaining disagreements still need source-audio review.",
-    "The complete rendered output has not been A/B compared with the source audio; releaseReady remains false."
+    "The complete rendered output has not been A/B compared with the source audio; releaseReady remains false.",
+    "Reference CSV timing and durations closely match the chart, but 100 pitch values still differ; the remaining 67 are tagged with pitchEvidence and require acoustic adjudication against the original vocal recording."
   ],
   "nextPass": [
     "Review the 67 chart pitch changes that have pitchEvidence against the full-song reference CSV and source audio; do not smooth octaves by continuity alone.",
@@ -1286,5 +1287,25 @@
     "releaseReady": false,
     "otoIniDrivenArticulationEvents": 667
   },
-  "updatedAt": "2026-12-24"
+  "updatedAt": "2026-12-24",
+  "referenceCsvComparison": {
+    "fileName": "バイスタンダーサラマンダー_音程解析一覧.csv",
+    "referenceRows": 672,
+    "matchedChartNotes": 667,
+    "intentionallyUnvoicedSokuonEvents": 5,
+    "pitchExactMatches": 567,
+    "pitchDisagreements": 100,
+    "unsupportedContinuityEditsReverted": 33,
+    "remainingEvidenceTaggedPitchDisagreements": 67,
+    "medianChartStartMinusReferenceInstrumentalSec": 0.624091,
+    "chartStartOffsetRangeSec": [
+      0.623636,
+      0.624546
+    ],
+    "medianAbsoluteDurationDifferenceSec": 0.000227,
+    "p95AbsoluteDurationDifferenceSec": 0.000455,
+    "phonemeMatchesAfterKanaNormalization": 651,
+    "conventionalParticlePronunciationDifferences": 16,
+    "method": "Matched by event id; chart startSec compared with reference instrumental_time_sec; pitch compared as MIDI semitone values; phonemes compared after katakana-to-hiragana normalization."
+  }
 }
