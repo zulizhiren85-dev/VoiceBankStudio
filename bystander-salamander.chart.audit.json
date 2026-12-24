@@ -366,19 +366,19 @@
   ],
   "limitations": [
     "The instrumental-reference residual is gain-matched, not a clean source-separated vocal stem; overlapping voices and harmonic ambiguities remain.",
-    "The WAV filename references inside nested ZIP voicebanks have not yet been fully validated against ZIP filename encoding.",
     "Per-phoneme timing still depends on oto.ini preutterance/overlap and WORLD consonant/cutoff; source boundaries have not been fully verified.",
     "The full 232-second chart has not passed rendered-output A/B comparison; releaseReady remains false.",
     "Full rendered-output A/B comparison and full source WAV/oto.ini alias verification remain outstanding; releaseReady remains false.",
     "The existing full-song pitch-reference CSV disagrees with 100 of 667 chart note pitches: 67 have independent pitchEvidence and 33 had only octave-continuity changes. The 33 unsupported octave edits were reverted; all remaining disagreements still need source-audio review.",
     "The complete rendered output has not been A/B compared with the source audio; releaseReady remains false.",
-    "Reference CSV timing and durations closely match the chart, but 100 pitch values still differ; the remaining 67 are tagged with pitchEvidence and require acoustic adjudication against the original vocal recording."
+    "Reference CSV timing and durations closely match the chart, but 100 pitch values still differ; the remaining 67 are tagged with pitchEvidence and require acoustic adjudication against the original vocal recording.",
+    "The 490 unique chart aliases now pass exact expected-pitch-bank oto.ini and WAV-file existence validation. The app ZIP filename decoder was fixed because all 14 supplied nested ZIPs use UTF-8 filenames without the UTF-8 flag.",
+    "67 pitch corrections remain supported by pitchEvidence but still need full rendered-output A/B review; 34 adjacent transitions of at least 12 semitones remain and have not been automatically smoothed."
   ],
   "nextPass": [
-    "Review the 67 chart pitch changes that have pitchEvidence against the full-song reference CSV and source audio; do not smooth octaves by continuity alone.",
-    "Run the full renderer on the updated chart and compare the complete 232-second result against the supplied vocal/instrumental source.",
-    "Validate every selected alias against the actual WAV file and oto.ini entry in the supplied pitch-bank ZIPs.",
-    "Only mark release-ready after full rendered-output A/B comparison and source alias verification."
+    "Load the supplied pitch-bank ZIPs in the deployed app and confirm that all WAV references resolve in the browser after the UTF-8 filename decoder fix.",
+    "Render the full 232-second chart with the supplied voicebank and compare the rendered output against the source vocal and chorus instrumental.",
+    "Review the 67 evidence-tagged pitch differences and 34 remaining large jumps against the rendered/source audio before marking release-ready."
   ],
   "secondaryVocalReview": {
     "status": "instrumental-reference-residual-analyzed-not-cleanly-separated",
@@ -1307,5 +1307,60 @@
     "phonemeMatchesAfterKanaNormalization": 651,
     "conventionalParticlePronunciationDifferences": 16,
     "method": "Matched by event id; chart startSec compared with reference instrumental_time_sec; pitch compared as MIDI semitone values; phonemes compared after katakana-to-hiragana normalization."
+  },
+  "voicebankAliasValidation": {
+    "status": "passed",
+    "validatedAt": "2026-12-24",
+    "sourceArchives": [
+      "原音のzipまとめ用.zip",
+      "原音のzipまとめ用 2.zip",
+      "otoiniまとめ.zip"
+    ],
+    "nestedPitchZipCount": 14,
+    "mainPitchBanks": [
+      "A2",
+      "C3",
+      "D#3",
+      "F#3",
+      "A3",
+      "C4",
+      "D#4"
+    ],
+    "chartNoteEvents": 667,
+    "uniqueChartAliases": 490,
+    "aliasesPresentInExpectedPitchBankOtoIni": 490,
+    "aliasesMissingFromExpectedPitchBankOtoIni": 0,
+    "aliasesReferencingMissingWav": 0,
+    "invalidOtoNumericParameterSets": 0,
+    "note": "All unique chart aliases were matched against the corresponding pitch bank oto.ini. Every referenced WAV exists in that same nested ZIP; the first four oto numeric parameters parse as finite numbers."
+  },
+  "zipFilenameEncoding": {
+    "status": "decoder-fixed",
+    "nestedPitchZipCount": 14,
+    "entriesTested": 1206,
+    "utf8DecodableEntries": 1206,
+    "entriesWithoutUtf8Flag": 1206,
+    "oldDecoder": "The app treated every unflagged ZIP filename as Shift-JIS.",
+    "newDecoder": "For unflagged entries, try strict UTF-8 first and fall back to Shift-JIS only if UTF-8 decoding fails.",
+    "codeCommit": "3a0eeae35c88b1dbe6c396c1f2611c3a9d04b187",
+    "note": "All 14 supplied pitch ZIPs contain UTF-8 filenames without the ZIP UTF-8 flag; the previous decoder would misdecode them."
+  },
+  "csvReferenceVerification": {
+    "referenceFile": "バイスタンダーサラマンダー_音程解析一覧.csv",
+    "referenceRows": 672,
+    "matchedChartNoteEvents": 667,
+    "unvoicedSokuonRestEvents": 5,
+    "pitchExactMatches": 567,
+    "pitchDisagreements": 100,
+    "unsupportedContinuityEditsReverted": 33,
+    "remainingEvidenceTaggedPitchDisagreements": 67,
+    "medianChartStartMinusReferenceInstrumentalSec": 0.624091,
+    "chartStartOffsetRangeSec": [
+      0.623636,
+      0.624546
+    ],
+    "medianAbsoluteDurationDifferenceSec": 0.000227,
+    "p95AbsoluteDurationDifferenceSec": 0.000455,
+    "phonemeMatchesAfterKanaNormalization": 651
   }
 }
