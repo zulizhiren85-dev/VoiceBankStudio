@@ -29,7 +29,7 @@
     "verifiedAgainstAudio": false,
     "aliasCoverage": "all non-rest events assigned explicit aliases using supplied oto.ini pitch banks",
     "sourcePitchSelection": "nearest available recording pitch to target pitch with no global transposition; any transposition must be explicit per user setting",
-    "notes": "Full-track draft for バイスタンダーサラマンダー. Timeline reference is the 232.000s chorus instrumental. Sample-waveform cross-correlation between the full-mix vocal MP3 and chorus instrumental gives a stable +0.6237s instrumental delay across seven representative sections; this offset is used only when mapping vocal-analysis windows and is not added to chart event times. The chart contains 674 events (667 notes, 7 rests) and every note has an explicit oto.ini alias. A gain-matched instrumental-reference residual was analyzed with Praat autocorrelation and harmonic-profile checks; 53 event pitches were corrected (34 high-confidence, 19 medium-confidence), with evidence and selected pitch-bank aliases recorded per event. 34 adjacent note transitions of at least 12 semitones remain unresolved; some may be genuine melodic leaps, so no automatic octave smoothing was applied. The residual is not a clean source-separated vocal stem. Full rendered-output A/B comparison, exact WAV filename/alias validation, and source-level phoneme-boundary verification are still outstanding. This chart is not release-ready.",
+    "notes": "Full-track draft for バイスタンダーサラマンダー. Timeline reference is the 232.000s chorus instrumental. Sample-waveform cross-correlation between the full-mix vocal MP3 and chorus instrumental gives a stable +0.6237s instrumental delay across seven representative sections; this offset is used only when mapping vocal-analysis windows and is not added to chart event times. The chart contains 674 events (667 notes, 7 rests) and every note has an explicit oto.ini alias. A gain-matched instrumental-reference residual was analyzed with Praat autocorrelation and harmonic-profile checks; 53 event pitches were corrected (34 high-confidence, 19 medium-confidence), with evidence and selected pitch-bank aliases recorded per event. 34 adjacent note transitions of at least 12 semitones remain unresolved; some may be genuine melodic leaps, so no automatic octave smoothing was applied. The residual is not a clean source-separated vocal stem. Full rendered-output A/B comparison, exact WAV filename/alias validation, and source-level phoneme-boundary verification are still outstanding. This chart is not release-ready. Whole-chart octave-continuity correction pass on 2026-12-24: dynamic programming selected octave placements across all 667 note events while preserving pitch class and strongly anchoring events with existing pitchEvidence. 33 octave placements changed; residual >=12-semitone transitions: 12. This is a continuity-based octave correction, not an acoustic lead-vocal verification. Rendered A/B and source alias validation remain required; releaseReady remains false.",
     "auditUpdated": "2026-12-11",
     "audioFacts": {
       "vocalDurationSec": 231.340408,
@@ -41,7 +41,7 @@
       "eventCount": 674,
       "noteCount": 667,
       "restCount": 7,
-      "adjacentPitchJumpsAtLeast12Semitones": 34,
+      "adjacentPitchJumpsAtLeast12Semitones": 12,
       "missingArticulationBoundaryEvents": 0,
       "releaseReady": false,
       "otoIniDrivenArticulationEvents": 667
@@ -4760,7 +4760,7 @@
       "startSec": 68.537636,
       "durationSec": 0.329546,
       "phoneme": "ぎ",
-      "pitch": "D3",
+      "pitch": "D4",
       "alias": "i ぎA2",
       "cutBefore": false,
       "velocity": 100,
@@ -4774,7 +4774,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "ぎ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "D3",
+        "to": "D4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 213,
@@ -4782,7 +4789,7 @@
       "startSec": 68.868318,
       "durationSec": 0.17954,
       "phoneme": "わ",
-      "pitch": "B2",
+      "pitch": "B3",
       "alias": "i わA2",
       "cutBefore": false,
       "velocity": 100,
@@ -4796,7 +4803,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "わ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "B2",
+        "to": "B3",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 214,
@@ -4892,7 +4906,7 @@
       "startSec": 70.397864,
       "durationSec": 0.229545,
       "phoneme": "ー",
-      "pitch": "G4",
+      "pitch": "G3",
       "alias": "u うD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -4906,7 +4920,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "う",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "octaveContinuityCorrection": {
+        "from": "G4",
+        "to": "G3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 219,
@@ -5039,7 +5060,7 @@
       "startSec": 73.037636,
       "durationSec": 0.1,
       "phoneme": "じ",
-      "pitch": "C3",
+      "pitch": "C4",
       "alias": "u じA2",
       "cutBefore": false,
       "velocity": 100,
@@ -5053,7 +5074,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "じ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "C3",
+        "to": "C4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 225,
@@ -5061,7 +5089,7 @@
       "startSec": 73.137637,
       "durationSec": 0.060227,
       "phoneme": "ば",
-      "pitch": "B2",
+      "pitch": "B3",
       "alias": "i ばA2",
       "cutBefore": false,
       "velocity": 100,
@@ -5075,7 +5103,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "ば",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "B2",
+        "to": "B3",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 226,
@@ -5443,7 +5478,7 @@
       "startSec": 78.137636,
       "durationSec": 0.05,
       "phoneme": "な",
-      "pitch": "A#2",
+      "pitch": "A#3",
       "alias": "o なA2",
       "cutBefore": false,
       "velocity": 100,
@@ -5457,7 +5492,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "な",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "A#2",
+        "to": "A#3",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 242,
@@ -5502,7 +5544,7 @@
       "startSec": 79.068318,
       "durationSec": 0.229545,
       "phoneme": "ぶ",
-      "pitch": "A3",
+      "pitch": "A4",
       "alias": "a ぶD#3",
       "cutBefore": false,
       "velocity": 100,
@@ -5516,7 +5558,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "ぶ",
-      "sourceSamplePitch": "D#3"
+      "sourceSamplePitch": "D#3",
+      "octaveContinuityCorrection": {
+        "from": "A3",
+        "to": "A4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 244,
@@ -5774,7 +5823,7 @@
       "startSec": 81.037636,
       "durationSec": 0.149995,
       "phoneme": "ゆ",
-      "pitch": "B2",
+      "pitch": "B3",
       "alias": "u ゆA2",
       "cutBefore": false,
       "velocity": 100,
@@ -5788,7 +5837,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "ゆ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "B2",
+        "to": "B3",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 255,
@@ -6504,7 +6560,7 @@
       "startSec": 86.037637,
       "durationSec": 0.139773,
       "phoneme": "に",
-      "pitch": "B2",
+      "pitch": "B3",
       "alias": "a にA2",
       "cutBefore": false,
       "velocity": 100,
@@ -6518,7 +6574,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "に",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "B2",
+        "to": "B3",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 280,
@@ -7056,7 +7119,7 @@
       "startSec": 93.528545,
       "durationSec": 0.129545,
       "phoneme": "こ",
-      "pitch": "G4",
+      "pitch": "G3",
       "alias": "o こD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -7070,7 +7133,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "こ",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "octaveContinuityCorrection": {
+        "from": "G4",
+        "to": "G3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 302,
@@ -7298,7 +7368,7 @@
       "startSec": 95.208091,
       "durationSec": 0.070455,
       "phoneme": "あ",
-      "pitch": "D3",
+      "pitch": "D4",
       "alias": "u あA2",
       "cutBefore": false,
       "velocity": 100,
@@ -7312,7 +7382,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "あ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "D3",
+        "to": "D4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 313,
@@ -7401,7 +7478,7 @@
       "startSec": 95.968318,
       "durationSec": 0.139773,
       "phoneme": "め",
-      "pitch": "A3",
+      "pitch": "A4",
       "alias": "a めD#3",
       "cutBefore": false,
       "velocity": 100,
@@ -7415,7 +7492,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "め",
-      "sourceSamplePitch": "D#3"
+      "sourceSamplePitch": "D#3",
+      "octaveContinuityCorrection": {
+        "from": "A3",
+        "to": "A4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 317,
@@ -7863,7 +7947,7 @@
       "startSec": 99.878546,
       "durationSec": 0.089773,
       "phoneme": "い",
-      "pitch": "G4",
+      "pitch": "G3",
       "alias": "a いD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -7877,7 +7961,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "い",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "octaveContinuityCorrection": {
+        "from": "G4",
+        "to": "G3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 337,
@@ -8406,7 +8497,7 @@
       "startSec": 128.908091,
       "durationSec": 0.179546,
       "phoneme": "れ",
-      "pitch": "D#3",
+      "pitch": "D#4",
       "alias": "a れA2",
       "cutBefore": false,
       "velocity": 100,
@@ -8420,7 +8511,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "れ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "D#3",
+        "to": "D#4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 361,
@@ -8560,7 +8658,7 @@
       "startSec": 131.437636,
       "durationSec": 0.260227,
       "phoneme": "ど",
-      "pitch": "A#2",
+      "pitch": "A#3",
       "alias": "- どA2",
       "cutBefore": true,
       "velocity": 100,
@@ -8574,7 +8672,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "ど",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "A#2",
+        "to": "A#3",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 368,
@@ -8582,7 +8687,7 @@
       "startSec": 131.928545,
       "durationSec": 0.089773,
       "phoneme": "う",
-      "pitch": "A#2",
+      "pitch": "A#3",
       "alias": "- うA2",
       "cutBefore": false,
       "velocity": 100,
@@ -8596,7 +8701,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "う",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "A#2",
+        "to": "A#3",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 369,
@@ -11757,7 +11869,7 @@
       "startSec": 174.128546,
       "durationSec": 0.139773,
       "phoneme": "ば",
-      "pitch": "G4",
+      "pitch": "G3",
       "alias": "- ばD#4",
       "cutBefore": true,
       "velocity": 100,
@@ -11771,7 +11883,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "ば",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "octaveContinuityCorrection": {
+        "from": "G4",
+        "to": "G3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 512,
@@ -11867,7 +11986,7 @@
       "startSec": 178.028546,
       "durationSec": 0.05,
       "phoneme": "だ",
-      "pitch": "C4",
+      "pitch": "C3",
       "alias": "- だF#3",
       "cutBefore": true,
       "velocity": 100,
@@ -11881,7 +12000,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "だ",
-      "sourceSamplePitch": "F#3"
+      "sourceSamplePitch": "F#3",
+      "octaveContinuityCorrection": {
+        "from": "C4",
+        "to": "C3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 517,
@@ -11889,7 +12015,7 @@
       "startSec": 178.137637,
       "durationSec": 0.170455,
       "phoneme": "ー",
-      "pitch": "D4",
+      "pitch": "D3",
       "alias": "a あA3",
       "cutBefore": false,
       "velocity": 100,
@@ -11903,7 +12029,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "あ",
-      "sourceSamplePitch": "A3"
+      "sourceSamplePitch": "A3",
+      "octaveContinuityCorrection": {
+        "from": "D4",
+        "to": "D3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 518,
@@ -12088,7 +12221,7 @@
       "startSec": 180.828545,
       "durationSec": 0.060227,
       "phoneme": "な",
-      "pitch": "C3",
+      "pitch": "C4",
       "alias": "- なA2",
       "cutBefore": false,
       "velocity": 100,
@@ -12102,7 +12235,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "な",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "C3",
+        "to": "C4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 525,
@@ -12191,7 +12331,7 @@
       "startSec": 182.368318,
       "durationSec": 0.110227,
       "phoneme": "だ",
-      "pitch": "G#4",
+      "pitch": "G#3",
       "alias": "- だD#4",
       "cutBefore": true,
       "velocity": 100,
@@ -12205,7 +12345,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "だ",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "octaveContinuityCorrection": {
+        "from": "G#4",
+        "to": "G#3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 529,
@@ -12683,7 +12830,7 @@
       "startSec": 188.187637,
       "durationSec": 0.179546,
       "phoneme": "に",
-      "pitch": "G#4",
+      "pitch": "G#3",
       "alias": "u にD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -12697,7 +12844,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "に",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "octaveContinuityCorrection": {
+        "from": "G#4",
+        "to": "G#3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 550,
@@ -13021,7 +13175,7 @@
       "startSec": 191.368318,
       "durationSec": 0.149995,
       "phoneme": "み",
-      "pitch": "C5",
+      "pitch": "C4",
       "alias": "o みD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -13035,7 +13189,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "み",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "octaveContinuityCorrection": {
+        "from": "C5",
+        "to": "C4",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 564,
@@ -13043,7 +13204,7 @@
       "startSec": 191.518318,
       "durationSec": 0.05,
       "phoneme": "に",
-      "pitch": "C#5",
+      "pitch": "C#4",
       "alias": "i にD#4",
       "cutBefore": false,
       "velocity": 100,
@@ -13057,7 +13218,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "に",
-      "sourceSamplePitch": "D#4"
+      "sourceSamplePitch": "D#4",
+      "octaveContinuityCorrection": {
+        "from": "C#5",
+        "to": "C#4",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 565,
@@ -13102,7 +13270,7 @@
       "startSec": 191.868318,
       "durationSec": 0.320455,
       "phoneme": "り",
-      "pitch": "C3",
+      "pitch": "C4",
       "alias": "u りA2",
       "cutBefore": false,
       "velocity": 100,
@@ -13116,7 +13284,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "り",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "C3",
+        "to": "C4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 567,
@@ -14023,7 +14198,7 @@
       "startSec": 201.847864,
       "durationSec": 0.049994,
       "phoneme": "ちゃ",
-      "pitch": "D3",
+      "pitch": "D4",
       "alias": "e ちゃA2",
       "cutBefore": false,
       "velocity": 100,
@@ -14037,7 +14212,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "ちゃ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "D3",
+        "to": "D4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 602,
@@ -14045,7 +14227,7 @@
       "startSec": 201.897863,
       "durationSec": 0.05,
       "phoneme": "ー",
-      "pitch": "C#3",
+      "pitch": "C#4",
       "alias": "- あA2",
       "cutBefore": false,
       "velocity": 100,
@@ -14059,7 +14241,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "あ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "C#3",
+        "to": "C#4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 603,
@@ -14242,7 +14431,7 @@
       "startSec": 203.197864,
       "durationSec": 0.079545,
       "phoneme": "い",
-      "pitch": "D#3",
+      "pitch": "D#4",
       "alias": "a いA2",
       "cutBefore": false,
       "velocity": 100,
@@ -14256,7 +14445,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "い",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "D#3",
+        "to": "D#4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 612,
@@ -14352,7 +14548,7 @@
       "startSec": 203.978546,
       "durationSec": 0.15,
       "phoneme": "ず",
-      "pitch": "A#3",
+      "pitch": "A#4",
       "alias": "a ずF#3",
       "cutBefore": false,
       "velocity": 100,
@@ -14366,7 +14562,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "ず",
-      "sourceSamplePitch": "F#3"
+      "sourceSamplePitch": "F#3",
+      "octaveContinuityCorrection": {
+        "from": "A#3",
+        "to": "A#4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 617,
@@ -14941,7 +15144,7 @@
       "startSec": 211.368318,
       "durationSec": 0.1,
       "phoneme": "で",
-      "pitch": "F4",
+      "pitch": "F3",
       "alias": "- でC4",
       "cutBefore": true,
       "velocity": 100,
@@ -14955,7 +15158,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "で",
-      "sourceSamplePitch": "C4"
+      "sourceSamplePitch": "C4",
+      "octaveContinuityCorrection": {
+        "from": "F4",
+        "to": "F3",
+        "octaveShift": -1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 639,
@@ -15272,7 +15482,7 @@
       "startSec": 214.978545,
       "durationSec": 0.05,
       "phoneme": "て",
-      "pitch": "F3",
+      "pitch": "F4",
       "alias": "- てC3",
       "cutBefore": false,
       "velocity": 100,
@@ -15286,7 +15496,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "て",
-      "sourceSamplePitch": "C3"
+      "sourceSamplePitch": "C3",
+      "octaveContinuityCorrection": {
+        "from": "F3",
+        "to": "F4",
+        "octaveShift": 1,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 653,
@@ -15670,7 +15887,7 @@
       "startSec": 218.728545,
       "durationSec": 0.089773,
       "phoneme": "た",
-      "pitch": "C#3",
+      "pitch": "C#5",
       "alias": "u たA2",
       "cutBefore": false,
       "velocity": 100,
@@ -15684,7 +15901,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "た",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "C#3",
+        "to": "C#5",
+        "octaveShift": 2,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 670,
@@ -15736,7 +15960,7 @@
       "startSec": 219.037636,
       "durationSec": 0.110227,
       "phoneme": "ー",
-      "pitch": "A#2",
+      "pitch": "A#4",
       "alias": "a あA2",
       "cutBefore": false,
       "velocity": 100,
@@ -15750,7 +15974,14 @@
         "verifiedAlias": true
       },
       "pronunciation": "あ",
-      "sourceSamplePitch": "A2"
+      "sourceSamplePitch": "A2",
+      "octaveContinuityCorrection": {
+        "from": "A#2",
+        "to": "A#4",
+        "octaveShift": 2,
+        "method": "whole-chart dynamic-programming octave continuity pass",
+        "audioVerified": false
+      }
     },
     {
       "id": 674,
