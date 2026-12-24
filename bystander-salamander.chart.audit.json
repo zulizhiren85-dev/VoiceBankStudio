@@ -1377,6 +1377,17 @@
     ],
     "medianAbsoluteDurationDifferenceSec": 0.000227,
     "p95AbsoluteDurationDifferenceSec": 0.000455,
-    "phonemeMatchesAfterKanaNormalization": 651
+    "phonemeMatchesAfterKanaNormalization": 651,
+    "preReversion": {
+      "exactPitchMatches": 567,
+      "pitchDisagreements": 100
+    },
+    "finalAfterReversion": {
+      "exactPitchMatches": 600,
+      "pitchDisagreements": 67,
+      "evidenceTaggedPitchDisagreements": 67
+    },
+    "unsupportedOctaveEditsReverted": 33,
+    "note": "The 100 disagreements were counted before reverting 33 continuity-only octave edits. Current chart state has 67 remaining evidence-tagged pitch differences and 600 pitches matching the reference CSV."
   }
 }
