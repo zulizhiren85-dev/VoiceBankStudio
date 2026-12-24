@@ -120,7 +120,10 @@ async function readZip(blob){
  for(let n=0;n<count;n++){
   if(d.getUint32(p,true)!==0x02014b50)throw Error("ZIPの目次データが不正です。");
   const flags=d.getUint16(p+8,true),method=d.getUint16(p+10,true),csize=d.getUint32(p+20,true),usize=d.getUint32(p+24,true),nl=d.getUint16(p+28,true),el=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),local=d.getUint32(p+42,true);
-  const nameBytes=b.slice(p+46,p+46+nl),name=norm(new TextDecoder((flags&0x800)?"utf-8":"shift_jis").decode(nameBytes));
+  const nameBytes=b.slice(p+46,p+46+nl);let decodedName;
+  if(flags&0x800){decodedName=new TextDecoder("utf-8",{fatal:true}).decode(nameBytes);}
+  else{try{decodedName=new TextDecoder("utf-8",{fatal:true}).decode(nameBytes);}catch(_){decodedName=new TextDecoder("shift_jis").decode(nameBytes);}}
+  const name=norm(decodedName);
   if(name&&!name.endsWith("/")){
    if(name.split("/").some(x=>x===".."||x==="."))throw Error("不正なファイルパスを含むZIPです。");
    if(flags&1)throw Error("暗号化ZIPには対応していません。");
